@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Build & sync the unified 8-Book Executive Digital Books PWA Shelf for GitHub Pages.
+"""Build & sync the Executive Digital Books PWA Shelf for GitHub Pages.
 
-Reads manifest.json + compiled index.html from all 8 local digital book repos,
-injects a crisp native '← Shelf' navigation button into each book's masthead,
-and generates the mobile-first Executive Books Shelf (index.html), PWA manifest,
-and .nojekyll ready for instant GitHub Pages deployment & iPhone Add-to-Home-Screen.
+Auto-discovers every *-digital-book folder under sources/ (so you can add as
+many companies as you wish without editing this script), builds any missing
+book HTML, injects a crisp '← Shelf' navigation button and iOS PNG icons into
+each hosted book, and generates a clean Company-Name-Only Bookshelf (index.html),
+PWA manifest, PNG icons, and .nojekyll ready for GitHub Pages & iPhone Home Screen.
 """
 
 from __future__ import annotations
@@ -23,82 +24,37 @@ HOME = Path.home()
 SITE_DIR = Path(__file__).resolve().parent
 SOURCES_DIR = SITE_DIR / "sources"
 
+PREFERRED_ORDER = [
+    "nvidia",
+    "amd",
+    "microsoft",
+    "aws",
+    "anthropic",
+    "spacex",
+    "dell",
+    "paloalto",
+]
 
-def resolve_book_dir(folder_name: str) -> Path:
-    """Prefer in-repo sources/<folder_name>, falling back to ~/<folder_name>."""
-    in_repo = SOURCES_DIR / folder_name
-    if in_repo.is_dir():
-        return in_repo
-    return HOME / folder_name
+KNOWN_ACCENTS: dict[str, tuple[str, str]] = {
+    "nvidia": ("#3D7A00", "#84CC16"),
+    "amd": ("#B91C1C", "#F87171"),
+    "microsoft": ("#0067B8", "#60A5FA"),
+    "aws": ("#B45309", "#FBBF24"),
+    "anthropic": ("#A84A28", "#FB923C"),
+    "spacex": ("#1D4ED8", "#60A5FA"),
+    "dell": ("#0076CE", "#38BDF8"),
+    "paloalto": ("#C2410C", "#FB923C"),
+}
 
-
-BOOKS = [
-    {
-        "slug": "nvidia",
-        "folder": "nvidia-digital-book",
-        "company": "NVIDIA",
-        "leader": "Jensen Huang",
-        "ticker": "NASDAQ: NVDA",
-        "accent": "#3D7A00",
-        "accent_dark": "#84CC16",
-        "tagline": "Accelerated Computing & AI Factories",
-    },
-    {
-        "slug": "amd",
-        "folder": "amd-digital-book",
-        "ticker": "NASDAQ: AMD",
-        "accent": "#B91C1C",
-        "accent_dark": "#F87171",
-        "tagline": "Open Ecosystem, Chiplets & Helios AI",
-    },
-    {
-        "slug": "microsoft",
-        "folder": "microsoft-digital-book",
-        "ticker": "NASDAQ: MSFT",
-        "accent": "#0067B8",
-        "accent_dark": "#60A5FA",
-        "tagline": "Agents & Infra, Azure & Multi-Model Foundry",
-    },
-    {
-        "slug": "aws",
-        "folder": "aws-digital-book",
-        "ticker": "NASDAQ: AMZN",
-        "accent": "#B45309",
-        "accent_dark": "#FBBF24",
-        "tagline": "Capacity, Inference & Deterministic Trust",
-    },
-    {
-        "slug": "anthropic",
-        "folder": "anthropic-digital-book",
-        "ticker": "NASDAQ: ANT",
-        "accent": "#A84A28",
-        "accent_dark": "#FB923C",
-        "tagline": "Empirical Scaling, Claude & Safety Stewardship",
-    },
-    {
-        "slug": "spacex",
-        "folder": "spacex-digital-book",
-        "ticker": "NASDAQ: SPCX",
-        "accent": "#1D4ED8",
-        "accent_dark": "#60A5FA",
-        "tagline": "Super Intelligence, Starlink & Starship",
-    },
-    {
-        "slug": "dell",
-        "folder": "dell-digital-book",
-        "ticker": "NYSE: DELL",
-        "accent": "#0076CE",
-        "accent_dark": "#38BDF8",
-        "tagline": "Dell AI Factory & Turnkey Rack Velocity",
-    },
-    {
-        "slug": "paloalto",
-        "folder": "paloalto-digital-book",
-        "ticker": "NASDAQ: PANW",
-        "accent": "#C2410C",
-        "accent_dark": "#FB923C",
-        "tagline": "Platformization, Cortex & Idira Identity",
-    },
+FALLBACK_ACCENTS: list[tuple[str, str]] = [
+    ("#0F766E", "#2DD4BF"),
+    ("#4338CA", "#818CF8"),
+    ("#9333EA", "#C084FC"),
+    ("#BE123C", "#FB7185"),
+    ("#15803D", "#4ADE80"),
+    ("#0369A1", "#38BDF8"),
+    ("#B45309", "#FBBF24"),
+    ("#334155", "#94A3B8"),
 ]
 
 SHELF_ICON_SVG = (
@@ -140,6 +96,35 @@ BACK_BUTTON_CSS = """
 """
 
 
+def discover_book_dirs() -> list[tuple[str, Path]]:
+    """Auto-discover all *-digital-book directories under sources/ (or fallback to ~/)."""
+    found: dict[str, Path] = {}
+    search_roots = [SOURCES_DIR] if SOURCES_DIR.is_dir() else [HOME]
+    for root in search_roots:
+        for mf_path in sorted(root.glob("*-digital-book/manifest.json")):
+            book_dir = mf_path.parent
+            slug = book_dir.name[: -len("-digital-book")]
+            if slug:
+                found[slug] = book_dir
+
+    order_index = {slug: idx for idx, slug in enumerate(PREFERRED_ORDER)}
+    ordered_slugs = sorted(
+        found.keys(),
+        key=lambda s: (order_index.get(s, 10_000), s.lower()),
+    )
+    return [(slug, found[slug]) for slug in ordered_slugs]
+
+
+def pick_accents(slug: str, mf: dict) -> tuple[str, str]:
+    """Return (light_accent, dark_accent) from manifest, known map, or deterministic palette."""
+    if mf.get("accent") and mf.get("accent_dark"):
+        return str(mf["accent"]), str(mf["accent_dark"])
+    if slug in KNOWN_ACCENTS:
+        return KNOWN_ACCENTS[slug]
+    idx = sum(ord(ch) for ch in slug) % len(FALLBACK_ACCENTS)
+    return FALLBACK_ACCENTS[idx]
+
+
 def ensure_png_icons() -> None:
     """Generate crisp iOS/PWA PNG icons (180, 192, 512) matching SHELF_ICON_SVG."""
     targets = [
@@ -152,8 +137,6 @@ def ensure_png_icons() -> None:
     except ImportError:
         return
 
-    # Render at high resolution (1024x1024) with full-bleed #1E293B background
-    # (iOS automatically masks apple-touch-icon into a squircle, so opaque corners avoid black artifacts)
     base = 1024
     s = base / 128.0
     img = Image.new("RGB", (base, base), "#1E293B")
@@ -183,7 +166,6 @@ def ensure_png_icons() -> None:
 
 def inject_shelf_back_link(book_html: str) -> str:
     """Inject a crisp '← Shelf' link and iOS PNG apple-touch-icon + manifest into each hosted book."""
-    # Replace SVG data-URI apple-touch-icon (ignored by iOS Safari) with real PNG + shared manifest
     book_html = re.sub(
         r'<link rel="apple-touch-icon" href="data:image/svg\+xml,[^"]*">',
         '<link rel="manifest" href="../manifest.webmanifest">\n'
@@ -191,7 +173,7 @@ def inject_shelf_back_link(book_html: str) -> str:
         book_html,
         count=1,
     )
-    if "class=\"shelf-back\"" in book_html:
+    if 'class="shelf-back"' in book_html:
         return book_html
     book_html = book_html.replace("</style>", BACK_BUTTON_CSS + "\n</style>", 1)
     target = '<label class="aa-btn" for="aa-open" aria-label="Reader settings">Aa</label>'
@@ -206,46 +188,33 @@ def inject_shelf_back_link(book_html: str) -> str:
     return book_html
 
 
-def extract_headline_metric(repo: Path) -> str:
-    """Pull the top verified metric from Tab 2 Proof Points table."""
-    tab2 = repo / "tab2_earnings_pitch.md"
-    if not tab2.exists():
-        return ""
-    for line in tab2.read_text(encoding="utf-8").splitlines():
-        s = line.strip()
-        if s.startswith("| **") and "Metric" not in s and "---" not in s:
-            cols = [c.strip() for c in s.strip("|").split("|")]
-            if len(cols) >= 2:
-                label = re.sub(r"\*+|`", "", cols[0]).strip()
-                val = re.sub(r"\*+|`", "", cols[1]).strip()
-                return f"{label}: {val}"
-    return ""
-
-
 def build_shelf_html(cards: list[dict], updated_label: str) -> str:
     icon_uri = "data:image/svg+xml," + quote(SHELF_ICON_SVG)
+    count = len(cards)
+    book_word = "Book" if count == 1 else "Books"
+    show_search = count > 10
+
     cards_html = []
     for c in cards:
         esc = html.escape
         cards_html.append(
-            f'<a class="book-tile" href="./{esc(c["slug"])}/" '
+            f'<a class="company-tile" href="./{esc(c["slug"])}/" '
+            f'data-name="{esc(c["company"].lower())}" '
             f'style="--card-accent:{esc(c["accent"])};--card-accent-dark:{esc(c["accent_dark"])}">'
-            f'  <div class="tile-spine"></div>'
-            f'  <div class="tile-body">'
-            f'    <div class="tile-top">'
-            f'      <span class="tile-company">{esc(c["company"])}</span>'
-            f'      <span class="tile-qtr">{esc(c["quarter"])}</span>'
-            f'    </div>'
-            f'    <div class="tile-leader">{esc(c["leader"])}</div>'
-            f'    <div class="tile-tag">{esc(c["tagline"])}</div>'
-            f'    <div class="tile-metric">{esc(c["metric"])}</div>'
-            f'    <div class="tile-foot">'
-            f'      <span class="tile-ticker">{esc(c["ticker"])}</span>'
-            f'      <span class="tile-open">Read Book →</span>'
-            f'    </div>'
-            f'  </div>'
+            f'  <span class="tile-spine" aria-hidden="true"></span>'
+            f'  <span class="tile-name">{esc(c["company"])}</span>'
+            f'  <span class="tile-arrow" aria-hidden="true">›</span>'
             f'</a>'
         )
+
+    search_block = (
+        '<div class="search-wrap">'
+        '<input id="shelfSearch" class="search-input" type="search" '
+        'placeholder="Filter companies…" autocomplete="off" aria-label="Filter companies">'
+        "</div>"
+        if show_search
+        else ""
+    )
 
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -261,7 +230,7 @@ def build_shelf_html(cards: list[dict], updated_label: str) -> str:
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="icon" type="image/svg+xml" href="{icon_uri}">
-<title>Executive Digital Books — 8 CEO Playbooks</title>
+<title>Executive Digital Books</title>
 <style>
 *, *::before, *::after {{ box-sizing: border-box; }}
 :root {{
@@ -274,9 +243,8 @@ def build_shelf_html(cards: list[dict], updated_label: str) -> str:
   --muted: #6B7280;
   --border: #E2DACB;
   --bstrong: #CFC5B2;
-  --shadow: 0 6px 20px rgba(27, 32, 40, 0.06), 0 1px 2px rgba(27, 32, 40, 0.04);
+  --shadow: 0 4px 14px rgba(27, 32, 40, 0.05), 0 1px 2px rgba(27, 32, 40, 0.04);
   --ufont: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --rfont: Charter, "Bitstream Charter", "Iowan Old Style", Georgia, serif;
 }}
 html[data-theme="night"] {{
   --desk: #0D1117;
@@ -288,7 +256,7 @@ html[data-theme="night"] {{
   --muted: #8B949E;
   --border: #30363D;
   --bstrong: #484F58;
-  --shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+  --shadow: 0 8px 22px rgba(0, 0, 0, 0.38);
 }}
 html, body {{
   margin: 0;
@@ -324,9 +292,9 @@ html, body {{
   min-width: 0;
 }}
 .brand-mark {{
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
   background: #1E293B;
   display: flex;
   align-items: center;
@@ -337,8 +305,8 @@ html, body {{
 }}
 .brand-mark i {{
   display: block;
-  width: 5px;
-  height: 20px;
+  width: 4.5px;
+  height: 19px;
   border-radius: 2px;
 }}
 .brand-title {{
@@ -368,130 +336,83 @@ html, body {{
 .wrap {{
   max-width: 920px;
   margin: 0 auto;
-  padding: 16px 14px calc(36px + env(safe-area-inset-bottom));
+  padding: 18px 14px calc(36px + env(safe-area-inset-bottom));
 }}
-.tip-banner {{
+.search-wrap {{
+  margin-bottom: 14px;
+}}
+.search-input {{
+  width: 100%;
+  appearance: none;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 11px 14px;
+  font-size: 15px;
+  font-family: var(--ufont);
+  outline: none;
+}}
+.search-input:focus {{
+  border-color: var(--bstrong);
+}}
+.shelf-grid {{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+}}
+@media (min-width: 640px) {{
+  .shelf-grid {{
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 13px;
+  }}
+}}
+.company-tile {{
+  display: flex;
+  align-items: center;
+  min-height: 64px;
+  text-decoration: none;
+  color: var(--ink);
   background: var(--paper);
   border: 1px solid var(--border);
   border-radius: 14px;
-  padding: 12px 14px;
-  margin-bottom: 16px;
-  font-size: 12.5px;
-  line-height: 1.48;
-  color: var(--ink2);
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 10px;
-}}
-.tip-banner strong {{ color: var(--ink); }}
-.shelf-grid {{
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 12px;
-}}
-@media (min-width: 640px) {{
-  .shelf-grid {{ grid-template-columns: repeat(2, 1fr); gap: 14px; }}
-}}
-.book-tile {{
-  display: flex;
-  text-decoration: none;
-  color: inherit;
-  background: var(--paper);
-  border: 1px solid var(--border);
-  border-radius: 16px;
   overflow: hidden;
   box-shadow: var(--shadow);
   transition: transform 0.14s ease, border-color 0.14s ease;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }}
-.book-tile:active {{ transform: scale(0.985); }}
+.company-tile:active {{
+  transform: scale(0.98);
+}}
+.company-tile[hidden] {{
+  display: none;
+}}
 .tile-spine {{
-  width: 7px;
+  width: 6px;
+  align-self: stretch;
   flex-shrink: 0;
   background: var(--card-accent);
 }}
-html[data-theme="night"] .tile-spine {{ background: var(--card-accent-dark); }}
-.tile-body {{
+html[data-theme="night"] .tile-spine {{
+  background: var(--card-accent-dark);
+}}
+.tile-name {{
   flex: 1;
   min-width: 0;
-  padding: 14px 15px 13px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}}
-.tile-top {{
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}}
-.tile-company {{
-  font-size: 11px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--card-accent);
-}}
-html[data-theme="night"] .tile-company {{ color: var(--card-accent-dark); }}
-.tile-qtr {{
-  font-size: 11px;
+  padding: 14px 8px 14px 13px;
+  font-size: 15.5px;
   font-weight: 700;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: var(--elev);
-  border: 1px solid var(--border);
-  color: var(--ink2);
-  white-space: nowrap;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  overflow-wrap: break-word;
 }}
-.tile-leader {{
+.tile-arrow {{
+  padding-right: 12px;
   font-size: 19px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
-  color: var(--ink);
-}}
-.tile-tag {{
-  font-family: var(--rfont);
-  font-size: 14px;
-  color: var(--ink2);
-  line-height: 1.38;
-}}
-.tile-metric {{
-  margin-top: 6px;
-  padding: 7px 9px;
-  border-radius: 9px;
-  background: var(--elev);
-  font-size: 12px;
   font-weight: 600;
-  color: var(--ink);
-  line-height: 1.35;
-}}
-.tile-foot {{
-  margin-top: 8px;
-  padding-top: 8px;
-  border-top: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 11.5px;
-}}
-.tile-ticker {{
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   color: var(--muted);
-  font-weight: 600;
-}}
-.tile-open {{
-  font-weight: 800;
-  color: var(--card-accent);
-}}
-html[data-theme="night"] .tile-open {{ color: var(--card-accent-dark); }}
-.foot-note {{
-  text-align: center;
-  margin-top: 20px;
-  font-size: 11.5px;
-  color: var(--muted);
+  flex-shrink: 0;
 }}
 </style>
 </head>
@@ -506,7 +427,7 @@ html[data-theme="night"] .tile-open {{ color: var(--card-accent-dark); }}
       </div>
       <div>
         <div class="brand-title">Executive Digital Books</div>
-        <div class="brand-sub">8 CEO Playbooks · Updated {html.escape(updated_label)}</div>
+        <div class="brand-sub">{count} {book_word} · Updated {html.escape(updated_label)}</div>
       </div>
     </div>
     <button class="mode-btn" id="themeToggle" type="button">Night</button>
@@ -514,13 +435,10 @@ html[data-theme="night"] .tile-open {{ color: var(--card-accent-dark); }}
 </header>
 
 <main class="wrap">
-  <div class="tip-banner">
-    <div><strong>iPhone Tip:</strong> Tap Safari's <strong>Share → Add to Home Screen</strong> once for full-screen app mode, working tabs, swipe navigation, Night mode, and native iOS word <strong>Translate</strong>.</div>
-  </div>
-  <section class="shelf-grid" aria-label="Executive Digital Books">
+  {search_block}
+  <section class="shelf-grid" id="shelfGrid" aria-label="Companies">
     {"".join(cards_html)}
   </section>
-  <div class="foot-note">Tab 1 Evergreen Summary + Tab 2 Weekly Auto-Refreshed Earnings Call · 100% Static Mobile Web App</div>
 </main>
 
 <script>
@@ -547,6 +465,16 @@ html[data-theme="night"] .tile-open {{ color: var(--card-accent-dark); }}
     try {{ localStorage.setItem(KEY, cur); }} catch(e) {{}}
     apply(cur);
   }});
+  var search = document.getElementById("shelfSearch");
+  if(search){{
+    var tiles = Array.prototype.slice.call(document.querySelectorAll(".company-tile"));
+    search.addEventListener("input", function(){{
+      var q = search.value.trim().toLowerCase();
+      tiles.forEach(function(el){{
+        el.hidden = q !== "" && el.getAttribute("data-name").indexOf(q) === -1;
+      }});
+    }});
+  }}
 }})();
 </script>
 </body>
@@ -556,7 +484,7 @@ html[data-theme="night"] .tile-open {{ color: var(--card-accent-dark); }}
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Build & sync the 8-Book Executive Digital Books PWA Shelf."
+        description="Build & sync the Executive Digital Books PWA Shelf."
     )
     parser.add_argument(
         "--build",
@@ -565,9 +493,9 @@ def main() -> int:
     )
     args = parser.parse_args()
 
+    book_dirs = discover_book_dirs()
     cards: list[dict] = []
-    for cfg in BOOKS:
-        repo = resolve_book_dir(cfg["folder"])
+    for slug, repo in book_dirs:
         mf = json.loads((repo / "manifest.json").read_text(encoding="utf-8"))
         index_path = repo / "index.html"
         if args.build or not index_path.exists():
@@ -575,21 +503,18 @@ def main() -> int:
         src_html = index_path.read_text(encoding="utf-8")
         hosted_html = inject_shelf_back_link(src_html)
 
-        out_dir = SITE_DIR / cfg["slug"]
+        out_dir = SITE_DIR / slug
         out_dir.mkdir(parents=True, exist_ok=True)
         (out_dir / "index.html").write_text(hosted_html, encoding="utf-8")
 
+        accent, accent_dark = pick_accents(slug, mf)
+        company = mf.get("company") or slug.replace("-", " ").title()
         cards.append(
             {
-                "slug": cfg["slug"],
-                "company": mf.get("company", cfg.get("company", "")),
-                "leader": mf.get("leader", cfg.get("leader", "")),
-                "quarter": mf["last_earnings_covered"],
-                "ticker": cfg["ticker"],
-                "accent": cfg["accent"],
-                "accent_dark": cfg["accent_dark"],
-                "tagline": cfg["tagline"],
-                "metric": extract_headline_metric(repo),
+                "slug": slug,
+                "company": company,
+                "accent": accent,
+                "accent_dark": accent_dark,
             }
         )
 
@@ -629,7 +554,10 @@ def main() -> int:
     )
     (SITE_DIR / ".nojekyll").write_text("", encoding="utf-8")
 
-    print(f"Synced 8 Executive Digital Books into {SITE_DIR} (index.html + 8 book routes + PNG PWA icons)")
+    print(
+        f"Synced {len(cards)} Executive Digital Books into {SITE_DIR} "
+        f"(company-name shelf + {len(cards)} book routes + PNG PWA icons)"
+    )
     return 0
 
 
