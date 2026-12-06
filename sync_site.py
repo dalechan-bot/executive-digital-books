@@ -9,20 +9,33 @@ and .nojekyll ready for instant GitHub Pages deployment & iPhone Add-to-Home-Scr
 
 from __future__ import annotations
 
+import argparse
 import html
 import json
 import re
+import subprocess
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import quote
 
-HOME = Path("/home/antigravity")
+HOME = Path.home()
 SITE_DIR = Path(__file__).resolve().parent
+SOURCES_DIR = SITE_DIR / "sources"
+
+
+def resolve_book_dir(folder_name: str) -> Path:
+    """Prefer in-repo sources/<folder_name>, falling back to ~/<folder_name>."""
+    in_repo = SOURCES_DIR / folder_name
+    if in_repo.is_dir():
+        return in_repo
+    return HOME / folder_name
+
 
 BOOKS = [
     {
         "slug": "nvidia",
-        "repo": HOME / "nvidia-digital-book",
+        "folder": "nvidia-digital-book",
         "company": "NVIDIA",
         "leader": "Jensen Huang",
         "ticker": "NASDAQ: NVDA",
@@ -32,7 +45,7 @@ BOOKS = [
     },
     {
         "slug": "amd",
-        "repo": HOME / "amd-digital-book",
+        "folder": "amd-digital-book",
         "ticker": "NASDAQ: AMD",
         "accent": "#B91C1C",
         "accent_dark": "#F87171",
@@ -40,7 +53,7 @@ BOOKS = [
     },
     {
         "slug": "microsoft",
-        "repo": HOME / "microsoft-digital-book",
+        "folder": "microsoft-digital-book",
         "ticker": "NASDAQ: MSFT",
         "accent": "#0067B8",
         "accent_dark": "#60A5FA",
@@ -48,7 +61,7 @@ BOOKS = [
     },
     {
         "slug": "aws",
-        "repo": HOME / "aws-digital-book",
+        "folder": "aws-digital-book",
         "ticker": "NASDAQ: AMZN",
         "accent": "#B45309",
         "accent_dark": "#FBBF24",
@@ -56,7 +69,7 @@ BOOKS = [
     },
     {
         "slug": "anthropic",
-        "repo": HOME / "anthropic-digital-book",
+        "folder": "anthropic-digital-book",
         "ticker": "NASDAQ: ANT",
         "accent": "#A84A28",
         "accent_dark": "#FB923C",
@@ -64,7 +77,7 @@ BOOKS = [
     },
     {
         "slug": "spacex",
-        "repo": HOME / "spacex-digital-book",
+        "folder": "spacex-digital-book",
         "ticker": "NASDAQ: SPCX",
         "accent": "#1D4ED8",
         "accent_dark": "#60A5FA",
@@ -72,7 +85,7 @@ BOOKS = [
     },
     {
         "slug": "dell",
-        "repo": HOME / "dell-digital-book",
+        "folder": "dell-digital-book",
         "ticker": "NYSE: DELL",
         "accent": "#0076CE",
         "accent_dark": "#38BDF8",
@@ -80,7 +93,7 @@ BOOKS = [
     },
     {
         "slug": "paloalto",
-        "repo": HOME / "paloalto-digital-book",
+        "folder": "paloalto-digital-book",
         "ticker": "NASDAQ: PANW",
         "accent": "#C2410C",
         "accent_dark": "#FB923C",
@@ -492,11 +505,24 @@ html[data-theme="night"] .tile-open {{ color: var(--card-accent-dark); }}
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(
+        description="Build & sync the 8-Book Executive Digital Books PWA Shelf."
+    )
+    parser.add_argument(
+        "--build",
+        action="store_true",
+        help="Rebuild each book's index.html via build_book.py before syncing.",
+    )
+    args = parser.parse_args()
+
     cards: list[dict] = []
     for cfg in BOOKS:
-        repo = cfg["repo"]
+        repo = resolve_book_dir(cfg["folder"])
         mf = json.loads((repo / "manifest.json").read_text(encoding="utf-8"))
-        src_html = (repo / "index.html").read_text(encoding="utf-8")
+        index_path = repo / "index.html"
+        if args.build or not index_path.exists():
+            subprocess.run([sys.executable, "build_book.py"], cwd=repo, check=True)
+        src_html = index_path.read_text(encoding="utf-8")
         hosted_html = inject_shelf_back_link(src_html)
 
         out_dir = SITE_DIR / cfg["slug"]

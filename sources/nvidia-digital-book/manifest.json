@@ -1,0 +1,66 @@
+{
+  "book_title": "Jensen Huang Executive Playbook",
+  "book_subtitle": "2-Tab Digital Book · Executive Summary & Latest Earnings Call",
+  "last_earnings_covered": "Q3 FY27",
+  "last_earnings_date": "November 17, 2026",
+  "last_updated_display": "Dec 5, 2026",
+  "update_policy": "earnings_tab_only",
+  "paths": {
+    "root": "~/nvidia-digital-book",
+    "tab1_source": "tab1_playbook.md",
+    "tab2_source": "tab2_earnings_pitch.md",
+    "builder": "build_book.py",
+    "pdf_builder": "build_pdf.py",
+    "output_html": "index.html",
+    "output_pdf": "Jensen_Huang_Executive_Digital_Book.pdf"
+  },
+  "tabs": [
+    {
+      "id": "summary",
+      "number": "1",
+      "short_label": "1 Summary",
+      "full_label": "1 · Summary",
+      "source": "tab1_playbook.md",
+      "accent_name": "slate",
+      "evergreen": true,
+      "pill_labels": [
+        "Business Thinking",
+        "Strategic Evolution Arc",
+        "7 Rhetorical Moves",
+        "Word Choice & Memo"
+      ]
+    },
+    {
+      "id": "earnings",
+      "number": "2",
+      "short_label": "2 Earnings Call",
+      "full_label": "2 · Latest Earnings Call (Q3 FY27)",
+      "source": "tab2_earnings_pitch.md",
+      "accent_name": "green",
+      "evergreen": false,
+      "pill_labels": [
+        "Proof Points",
+        "Spoken Pitch",
+        "Word Choices & Style"
+      ]
+    }
+  ],
+  "deployment": {
+    "provider": "google-drive-pdf",
+    "gdrive_folder_name": "NVIDIA Digital Book",
+    "gdrive_folder_id": "1P9WzTLG4jw-QzCIzsqeFSHcBixixJ-Ox",
+    "gdrive_file_id": "17tRoRkDLmqUAZiojyjky1HyHmdQPGJDi",
+    "deployed_mobile_url": "https://drive.google.com/file/d/17tRoRkDLmqUAZiojyjky1HyHmdQPGJDi/view?usp=drivesdk",
+    "gdrive_html_file_id": "1Vqte1yzHhjF1vdVV1JQv5atyLFBwnGw5",
+    "gdrive_html_url": "https://drive.google.com/file/d/1Vqte1yzHhjF1vdVV1JQv5atyLFBwnGw5/view?usp=drivesdk"
+  },
+  "auto_update_schedule": {
+    "cadence": "weekly",
+    "day_of_week": "Friday",
+    "time_hkt": "09:00",
+    "mode": "earnings_tab_only",
+    "never_modify": [
+      "tab1_playbook.md"
+    ]
+  }
+}

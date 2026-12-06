@@ -1,0 +1,68 @@
+{
+  "book_title": "Satya Nadella Executive Playbook",
+  "book_subtitle": "2-Tab Digital Book \u00b7 Microsoft Executive Summary & Latest Earnings Call",
+  "company": "Microsoft",
+  "leader": "Satya Nadella",
+  "last_earnings_covered": "Q1 FY27",
+  "last_earnings_date": "October 28, 2026",
+  "last_updated_display": "Dec 5, 2026",
+  "update_policy": "earnings_tab_only",
+  "paths": {
+    "root": "~/microsoft-digital-book",
+    "tab1_source": "tab1_playbook.md",
+    "tab2_source": "tab2_earnings_pitch.md",
+    "builder": "build_book.py",
+    "pdf_builder": "build_pdf.py",
+    "output_html": "index.html",
+    "output_pdf": "Satya_Nadella_Executive_Digital_Book.pdf"
+  },
+  "tabs": [
+    {
+      "id": "summary",
+      "number": "1",
+      "short_label": "1 Summary",
+      "full_label": "1 \u00b7 Summary",
+      "source": "tab1_playbook.md",
+      "accent_name": "slate",
+      "evergreen": true,
+      "pill_labels": [
+        "Business Thinking",
+        "Strategic Evolution Arc",
+        "7 Rhetorical Moves",
+        "Word Choice & Memo"
+      ]
+    },
+    {
+      "id": "earnings",
+      "number": "2",
+      "short_label": "2 Earnings Call",
+      "full_label": "2 \u00b7 Latest Earnings Call (Q1 FY27)",
+      "source": "tab2_earnings_pitch.md",
+      "accent_name": "sapphire",
+      "evergreen": false,
+      "pill_labels": [
+        "Proof Points",
+        "Spoken Pitch",
+        "Word Choices & Style"
+      ]
+    }
+  ],
+  "deployment": {
+    "provider": "google-drive-pdf",
+    "gdrive_folder_name": "Microsoft Digital Book",
+    "gdrive_folder_id": "15AvajAfFO8Ina6SGXWtXFEJ4zXH7xGxf",
+    "gdrive_file_id": "1r9qPs6DUGGH5Swh8JQ8YnckylKrOaS-q",
+    "deployed_mobile_url": "https://drive.google.com/file/d/1r9qPs6DUGGH5Swh8JQ8YnckylKrOaS-q/view?usp=drivesdk",
+    "gdrive_html_file_id": "1L26MF_Ofamt-poAYaS6PFJN0E66KJLl4",
+    "gdrive_html_url": "https://drive.google.com/file/d/1L26MF_Ofamt-poAYaS6PFJN0E66KJLl4/view?usp=drivesdk"
+  },
+  "auto_update_schedule": {
+    "cadence": "weekly",
+    "day_of_week": "Friday",
+    "time_hkt": "09:00",
+    "mode": "earnings_tab_only",
+    "never_modify": [
+      "tab1_playbook.md"
+    ]
+  }
+}

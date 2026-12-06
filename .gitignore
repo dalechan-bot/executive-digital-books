@@ -1,3 +1,6 @@
 __pycache__/
 *.pyc
 .DS_Store
+sources/*/index.html
+sources/*/*_Executive_Digital_Book.html
+sources/*/*.pdf
