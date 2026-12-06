@@ -1,6 +1,6 @@
 {
   "book_title": "Michael Dell Executive Playbook",
-  "book_subtitle": "2-Tab Digital Book \u00b7 Dell Technologies Executive Summary & Latest Earnings Call",
+  "book_subtitle": "2-Tab Digital Book · Dell Technologies Executive Summary & Latest Earnings Call",
   "company": "Dell Technologies",
   "leader": "Michael Dell",
   "last_earnings_covered": "Q3 FY27",
@@ -21,7 +21,7 @@
       "id": "summary",
       "number": "1",
       "short_label": "1 Summary",
-      "full_label": "1 \u00b7 Summary",
+      "full_label": "1 · Summary",
       "source": "tab1_playbook.md",
       "accent_name": "slate",
       "evergreen": true,
@@ -36,7 +36,7 @@
       "id": "earnings",
       "number": "2",
       "short_label": "2 Earnings Call",
-      "full_label": "2 \u00b7 Latest Earnings Call (Q3 FY27)",
+      "full_label": "2 · Latest Earnings Call (Q3 FY27)",
       "source": "tab2_earnings_pitch.md",
       "accent_name": "azure",
       "evergreen": false,
@@ -58,8 +58,8 @@
   },
   "auto_update_schedule": {
     "cadence": "weekly",
-    "day_of_week": "Friday",
-    "time_hkt": "09:00",
+    "day_of_week": "Monday",
+    "time_hkt": "08:00",
     "mode": "earnings_tab_only",
     "never_modify": [
       "tab1_playbook.md"

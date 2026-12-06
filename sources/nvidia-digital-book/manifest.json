@@ -56,8 +56,8 @@
   },
   "auto_update_schedule": {
     "cadence": "weekly",
-    "day_of_week": "Friday",
-    "time_hkt": "09:00",
+    "day_of_week": "Monday",
+    "time_hkt": "08:00",
     "mode": "earnings_tab_only",
     "never_modify": [
       "tab1_playbook.md"
