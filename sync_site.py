@@ -140,8 +140,57 @@ BACK_BUTTON_CSS = """
 """
 
 
+def ensure_png_icons() -> None:
+    """Generate crisp iOS/PWA PNG icons (180, 192, 512) matching SHELF_ICON_SVG."""
+    targets = [
+        (SITE_DIR / "apple-touch-icon.png", 180),
+        (SITE_DIR / "icon-192.png", 192),
+        (SITE_DIR / "icon-512.png", 512),
+    ]
+    try:
+        from PIL import Image, ImageDraw
+    except ImportError:
+        return
+
+    # Render at high resolution (1024x1024) with full-bleed #1E293B background
+    # (iOS automatically masks apple-touch-icon into a squircle, so opaque corners avoid black artifacts)
+    base = 1024
+    s = base / 128.0
+    img = Image.new("RGB", (base, base), "#1E293B")
+    draw = ImageDraw.Draw(img, "RGBA")
+
+    spines = [
+        (20, "#84CC16"),
+        (52, "#60A5FA"),
+        (84, "#FB923C"),
+    ]
+    for x, color in spines:
+        draw.rounded_rectangle(
+            [x * s, 22 * s, (x + 24) * s, 106 * s],
+            radius=5 * s,
+            fill=color,
+        )
+        draw.rounded_rectangle(
+            [(x + 6) * s, 34 * s, (x + 18) * s, 38 * s],
+            radius=2 * s,
+            fill=(13, 17, 23, 128),
+        )
+
+    for path, size in targets:
+        resized = img.resize((size, size), Image.Resampling.LANCZOS)
+        resized.save(path, format="PNG", optimize=True)
+
+
 def inject_shelf_back_link(book_html: str) -> str:
-    """Inject a crisp '← Shelf' link next to Aa in each hosted book's masthead."""
+    """Inject a crisp '← Shelf' link and iOS PNG apple-touch-icon + manifest into each hosted book."""
+    # Replace SVG data-URI apple-touch-icon (ignored by iOS Safari) with real PNG + shared manifest
+    book_html = re.sub(
+        r'<link rel="apple-touch-icon" href="data:image/svg\+xml,[^"]*">',
+        '<link rel="manifest" href="../manifest.webmanifest">\n'
+        '<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">',
+        book_html,
+        count=1,
+    )
     if "class=\"shelf-back\"" in book_html:
         return book_html
     book_html = book_html.replace("</style>", BACK_BUTTON_CSS + "\n</style>", 1)
@@ -209,8 +258,9 @@ def build_shelf_html(cards: list[dict], updated_label: str) -> str:
 <meta name="apple-mobile-web-app-title" content="Exec Books">
 <meta name="theme-color" content="#EDE9DF" id="meta-theme">
 <link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="icon" type="image/svg+xml" href="{icon_uri}">
-<link rel="apple-touch-icon" href="{icon_uri}">
 <title>Executive Digital Books — 8 CEO Playbooks</title>
 <style>
 *, *::before, *::after {{ box-sizing: border-box; }}
@@ -543,24 +593,35 @@ def main() -> int:
             }
         )
 
+    ensure_png_icons()
+
     updated_label = datetime.now(timezone.utc).strftime("%b %-d, %Y")
     (SITE_DIR / "index.html").write_text(
         build_shelf_html(cards, updated_label), encoding="utf-8"
     )
 
     webmanifest = {
+        "id": "/executive-digital-books/",
         "name": "Executive Digital Books",
         "short_name": "Exec Books",
         "start_url": "./",
+        "scope": "./",
         "display": "standalone",
         "background_color": "#EDE9DF",
         "theme_color": "#EDE9DF",
         "icons": [
             {
-                "src": "data:image/svg+xml," + quote(SHELF_ICON_SVG),
-                "sizes": "any",
-                "type": "image/svg+xml",
-            }
+                "src": "./icon-192.png",
+                "sizes": "192x192",
+                "type": "image/png",
+                "purpose": "any maskable",
+            },
+            {
+                "src": "./icon-512.png",
+                "sizes": "512x512",
+                "type": "image/png",
+                "purpose": "any maskable",
+            },
         ],
     }
     (SITE_DIR / "manifest.webmanifest").write_text(
@@ -568,7 +629,7 @@ def main() -> int:
     )
     (SITE_DIR / ".nojekyll").write_text("", encoding="utf-8")
 
-    print(f"Synced 8 Executive Digital Books into {SITE_DIR} (index.html + 8 book routes)")
+    print(f"Synced 8 Executive Digital Books into {SITE_DIR} (index.html + 8 book routes + PNG PWA icons)")
     return 0
 
 
