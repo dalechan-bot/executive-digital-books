@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Matt Garman Digital Book">
+<meta name="theme-color" content="#EDE9DF" id="meta-theme">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20128%20128%22%3E%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2228%22%20fill%3D%22%231E293B%22/%3E%3Crect%20x%3D%2222%22%20y%3D%2220%22%20width%3D%2284%22%20height%3D%2288%22%20rx%3D%2210%22%20fill%3D%22%23FBF9F4%22/%3E%3Crect%20x%3D%2222%22%20y%3D%2220%22%20width%3D%2216%22%20height%3D%2288%22%20rx%3D%224%22%20fill%3D%22%23B45309%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2238%22%20width%3D%2246%22%20height%3D%228%22%20rx%3D%224%22%20fill%3D%22%231E293B%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2256%22%20width%3D%2238%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%2364748B%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2270%22%20width%3D%2242%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%2364748B%22/%3E%3Ccircle%20cx%3D%2288%22%20cy%3D%2292%22%20r%3D%227%22%20fill%3D%22%231E293B%22/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20128%20128%22%3E%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2228%22%20fill%3D%22%231E293B%22/%3E%3Crect%20x%3D%2222%22%20y%3D%2220%22%20width%3D%2284%22%20height%3D%2288%22%20rx%3D%2210%22%20fill%3D%22%23FBF9F4%22/%3E%3Crect%20x%3D%2222%22%20y%3D%2220%22%20width%3D%2216%22%20height%3D%2288%22%20rx%3D%224%22%20fill%3D%22%23B45309%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2238%22%20width%3D%2246%22%20height%3D%228%22%20rx%3D%224%22%20fill%3D%22%231E293B%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2256%22%20width%3D%2238%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%2364748B%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2270%22%20width%3D%2242%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%2364748B%22/%3E%3Ccircle%20cx%3D%2288%22%20cy%3D%2292%22%20r%3D%227%22%20fill%3D%22%231E293B%22/%3E%3C/svg%3E">
+<title>Matt Garman Digital Book — Summary &amp; Q3 2026 + re:Invent</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+  background: #EDE9DF;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Visually hidden state inputs — iOS WKWebView safe (never display:none, never horizontal scroll) */
+.state-input {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  overflow: hidden;
+  border: 0;
+}
+
+/* Base Theme Variables (Paper Default) */
+.book-app {
+  --desk: #EDE9DF;
+  --paper: #FBF9F4;
+  --elev: #F4EFE4;
+  --chrome: rgba(251, 249, 244, 0.96);
+  --ink: #1B2028;
+  --ink2: #4B5563;
+  --muted: #6B7280;
+  --border: #E2DACB;
+  --bstrong: #CFC5B2;
+  --shadow: 0 8px 26px rgba(27, 32, 40, 0.07), 0 1px 2px rgba(27, 32, 40, 0.05);
+  --code: rgba(30, 41, 59, 0.07);
+  --rfont: Charter, "Bitstream Charter", "Iowan Old Style", Georgia, Cambria, serif;
+  --ufont: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --rsize: 17.5px;
+  --accent: #1E293B;
+  --asoft: rgba(30, 41, 59, 0.09);
+  --aborder: rgba(30, 41, 59, 0.25);
+  --acontrast: #FFFFFF;
+
+  min-height: 100vh;
+  background: var(--desk);
+  color: var(--ink);
+  font-family: var(--ufont);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Pure-CSS Theme State Overrides */
+#theme-crisp:checked ~ .book-app {
+  --desk: #F1F3F4;
+  --paper: #FFFFFF;
+  --elev: #F8F9FA;
+  --chrome: rgba(255, 255, 255, 0.96);
+  --ink: #111827;
+  --ink2: #374151;
+  --muted: #6B7280;
+  --border: #E5E7EB;
+  --bstrong: #D1D5DB;
+  --code: #F3F4F6;
+}
+
+#theme-night:checked ~ .book-app {
+  --desk: #0D1117;
+  --paper: #161B22;
+  --elev: #1D242E;
+  --chrome: rgba(22, 27, 34, 0.96);
+  --ink: #E6EDF3;
+  --ink2: #C9D1D9;
+  --muted: #8B949E;
+  --border: #30363D;
+  --bstrong: #484F58;
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --code: rgba(230, 237, 243, 0.09);
+}
+
+/* Pure-CSS Font & Size State Overrides */
+#font-sans:checked ~ .book-app {
+  --rfont: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+#size-s:checked ~ .book-app { --rsize: 15.5px; }
+#size-m:checked ~ .book-app { --rsize: 17.5px; }
+#size-l:checked ~ .book-app { --rsize: 19.5px; }
+#size-xl:checked ~ .book-app { --rsize: 21.5px; }
+
+/* Highlight active Aa setting pills via pure CSS */
+#theme-paper:checked ~ .book-app .lbl-theme-paper,
+#theme-crisp:checked ~ .book-app .lbl-theme-crisp,
+#theme-night:checked ~ .book-app .lbl-theme-night,
+#font-serif:checked ~ .book-app .lbl-font-serif,
+#font-sans:checked ~ .book-app .lbl-font-sans,
+#size-s:checked ~ .book-app .lbl-size-s,
+#size-m:checked ~ .book-app .lbl-size-m,
+#size-l:checked ~ .book-app .lbl-size-l,
+#size-xl:checked ~ .book-app .lbl-size-xl {
+  background: var(--accent);
+  color: var(--acontrast);
+  border-color: var(--accent);
+}
+
+/* Mobile Aa Drawer Toggle via Pure CSS Checkbox */
+#aa-open:checked ~ .book-app .settings-drawer { display: block; }
+#aa-open:checked ~ .book-app .aa-backdrop { display: block; }
+#aa-open:checked ~ .book-app .aa-btn {
+  background: var(--accent);
+  color: var(--acontrast);
+  border-color: var(--accent);
+}
+
+label {
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+label > * {
+  pointer-events: none;
+}
+
+/* Sticky Masthead */
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--chrome);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.mast-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 10px 14px 10px;
+}
+
+.mast-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brand-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--accent);
+  color: var(--acontrast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+
+.brand-text { min-width: 0; }
+
+.brand-title {
+  font-size: 15.5px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.brand-sub {
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.aa-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--bstrong);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+}
+
+/* 2-Tab Segmented Bar with Numbered Badges */
+.tab-bar {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 8px;
+}
+
+.tab-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--elev);
+  color: var(--ink2);
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: all 0.16s;
+}
+
+.tab-num {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: var(--border);
+  color: var(--ink2);
+  font-size: 11.5px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Pure-CSS Aa Drawer + Tap-Outside Backdrop */
+.aa-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(15, 23, 42, 0.22);
+}
+
+.drawer-anchor {
+  position: relative;
+  max-width: 860px;
+  margin: 0 auto;
+  z-index: 60;
+}
+
+.settings-drawer {
+  display: none;
+  position: fixed;
+  right: 14px;
+  top: 56px;
+  z-index: 65;
+  width: 282px;
+  background: var(--paper);
+  border: 1px solid var(--bstrong);
+  border-radius: 14px;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.22);
+  padding: 14px;
+}
+
+.drawer-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.drawer-title {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+}
+
+.drawer-close {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--asoft);
+}
+
+.set-group { margin-bottom: 12px; }
+.set-group:last-child { margin-bottom: 0; }
+.set-label {
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.seg { display: grid; gap: 6px; }
+.seg-2 { grid-template-columns: repeat(2, 1fr); }
+.seg-3 { grid-template-columns: repeat(3, 1fr); }
+.seg-4 { grid-template-columns: repeat(4, 1fr); }
+
+.seg-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 6px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--elev);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink2);
+}
+
+/* Scrollable Chapter Pills (Only active tab's strip is shown) */
+.pills-bar {
+  display: none;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 10px 14px 4px;
+  gap: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.pills-bar::-webkit-scrollbar { display: none; }
+
+.pill-btn {
+  flex-shrink: 0;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--paper);
+  color: var(--ink2);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+
+/* Main Book Stage (ONLY active .book-card displays!) */
+.stage {
+  max-width: 860px;
+  margin: 8px auto 0;
+  padding: 0 14px calc(92px + env(safe-area-inset-bottom));
+}
+
+.book-card {
+  display: none;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-top: 3.5px solid var(--accent);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 20px 18px 24px;
+  min-height: 60vh;
+}
+@media (min-width: 641px) {
+  .book-card { padding: 30px 36px 36px; }
+}
+
+.ch-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.ch-kicker {
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--accent);
+}
+
+.ch-counter {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--elev);
+  border: 1px solid var(--border);
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
+.ch-title {
+  margin: 0 0 16px;
+  font-family: var(--ufont);
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+@media (min-width: 641px) {
+  .ch-title { font-size: 27px; }
+}
+
+/* Editorial Prose */
+.prose {
+  font-family: var(--rfont);
+  font-size: var(--rsize);
+  line-height: 1.72;
+  color: var(--ink);
+}
+.prose p { margin: 0 0 1em; }
+.prose p:last-child { margin-bottom: 0; }
+.prose h3 {
+  font-family: var(--ufont);
+  font-size: calc(var(--rsize) * 0.96);
+  font-weight: 800;
+  line-height: 1.3;
+  margin: 1.35em 0 0.5em;
+  padding-left: 10px;
+  border-left: 3px solid var(--accent);
+  color: var(--ink);
+}
+.prose h3:first-child { margin-top: 0.1em; }
+.prose strong { font-weight: 700; }
+.prose code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.86em;
+  background: var(--code);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+.prose ul, .prose ol { margin: 0.4em 0 1em; padding-left: 1.35em; }
+.prose li { margin-bottom: 0.48em; }
+.prose blockquote {
+  margin: 0.85em 0 1.05em;
+  padding: 12px 14px;
+  border-left: 3px solid var(--accent);
+  background: var(--asoft);
+  border-radius: 0 10px 10px 0;
+  font-style: italic;
+  font-size: calc(var(--rsize) * 0.94);
+  line-height: 1.58;
+}
+.prose blockquote p { margin: 0; }
+
+.meta-strip {
+  font-family: var(--ufont);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink2);
+  background: var(--elev);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 10px;
+  padding: 10px 13px;
+  margin: 0 0 16px;
+}
+
+.delivery-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--ufont);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--asoft);
+  border: 1px solid var(--aborder);
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin: 0 0 14px;
+}
+.delivery-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* Responsive Tables -> Stacked Mobile Cards on <= 640px */
+.table-wrap { margin: 14px 0 18px; font-family: var(--ufont); }
+.book-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.book-table thead th {
+  background: var(--asoft);
+  color: var(--accent);
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-align: left;
+  padding: 11px 13px;
+  border-bottom: 1px solid var(--aborder);
+}
+.book-table tbody td {
+  padding: 11px 13px;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink);
+}
+.book-table tbody tr:last-child td { border-bottom: none; }
+
+@media (max-width: 640px) {
+  .book-table, .book-table tbody, .book-table tr, .book-table td {
+    display: block;
+    width: 100%;
+  }
+  .book-table {
+    border: none;
+    background: transparent;
+    border-radius: 0;
+    overflow: visible;
+  }
+  .book-table thead { display: none; }
+  .book-table tbody tr {
+    background: var(--elev);
+    border: 1px solid var(--border);
+    border-left: 3.5px solid var(--accent);
+    border-radius: 13px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+  .book-table tbody tr:last-child { margin-bottom: 0; }
+  .book-table tbody td {
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--border);
+    font-size: calc(var(--rsize) * 0.88);
+    line-height: 1.5;
+  }
+  .book-table tbody td:first-child {
+    padding-top: 0;
+    font-size: calc(var(--rsize) * 0.94);
+    font-weight: 700;
+  }
+  .book-table tbody td:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+  .book-table tbody td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 10.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    margin-bottom: 3px;
+  }
+}
+
+/* Fixed Thumb-Zone Bottom Bar (Only active page's bar displays!) */
+.bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 45;
+  background: var(--chrome);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+  padding: 9px 14px calc(9px + env(safe-area-inset-bottom));
+}
+
+.bottom-inner {
+  display: none;
+  max-width: 860px;
+  margin: 0 auto;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8.5px 15px;
+  border-radius: 11px;
+  border: 1px solid var(--bstrong);
+  background: var(--paper);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+  justify-self: start;
+  white-space: nowrap;
+}
+
+.nav-btn.is-next {
+  justify-self: end;
+  background: var(--accent);
+  color: var(--acontrast);
+  border-color: var(--accent);
+}
+
+.nav-btn.is-disabled {
+  opacity: 0.36;
+  cursor: default;
+}
+
+.nav-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav-count {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.nav-dots {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--bstrong);
+  display: inline-block;
+}
+
+.dot.is-cur {
+  width: 16px;
+  background: var(--accent);
+}
+
+/* ================================================================
+   GENERATED PURE-CSS STATE MACHINE SELECTORS (ZERO JS REQUIRED!)
+   ================================================================ */
+#p-0-0:checked ~ .book-app,
+#p-0-1:checked ~ .book-app,
+#p-0-2:checked ~ .book-app,
+#p-0-3:checked ~ .book-app { --accent: #1E293B; --asoft: rgba(30, 41, 59, 0.09); --aborder: rgba(30, 41, 59, 0.25); --acontrast: #FFFFFF; }
+#theme-night:checked ~ #p-0-0:checked ~ .book-app,
+#theme-night:checked ~ #p-0-1:checked ~ .book-app,
+#theme-night:checked ~ #p-0-2:checked ~ .book-app,
+#theme-night:checked ~ #p-0-3:checked ~ .book-app { --accent: #94A3B8; --asoft: rgba(148, 163, 184, 0.14); --aborder: rgba(148, 163, 184, 0.34); --acontrast: #0D1117; }
+#p-0-0:checked ~ .book-app .tab-lbl-0,
+#p-0-1:checked ~ .book-app .tab-lbl-0,
+#p-0-2:checked ~ .book-app .tab-lbl-0,
+#p-0-3:checked ~ .book-app .tab-lbl-0 { background: var(--paper); color: var(--ink); border: 1.5px solid var(--accent); box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+#p-0-0:checked ~ .book-app .tab-lbl-0 .tab-num,
+#p-0-1:checked ~ .book-app .tab-lbl-0 .tab-num,
+#p-0-2:checked ~ .book-app .tab-lbl-0 .tab-num,
+#p-0-3:checked ~ .book-app .tab-lbl-0 .tab-num { background: var(--accent); color: var(--acontrast); }
+#p-0-0:checked ~ .book-app .pills-tab-0,
+#p-0-1:checked ~ .book-app .pills-tab-0,
+#p-0-2:checked ~ .book-app .pills-tab-0,
+#p-0-3:checked ~ .book-app .pills-tab-0 { display: flex; }
+#p-0-0:checked ~ .book-app #sheet-0-0 { display: block; }
+#p-0-0:checked ~ .book-app #foot-0-0 { display: grid; }
+#p-0-0:checked ~ .book-app .pill-0-0 { background: var(--accent); color: var(--acontrast); border-color: var(--accent); font-weight: 700; }
+#p-0-1:checked ~ .book-app #sheet-0-1 { display: block; }
+#p-0-1:checked ~ .book-app #foot-0-1 { display: grid; }
+#p-0-1:checked ~ .book-app .pill-0-1 { background: var(--accent); color: var(--acontrast); border-color: var(--accent); font-weight: 700; }
+#p-0-2:checked ~ .book-app #sheet-0-2 { display: block; }
+#p-0-2:checked ~ .book-app #foot-0-2 { display: grid; }
+#p-0-2:checked ~ .book-app .pill-0-2 { background: var(--accent); color: var(--acontrast); border-color: var(--accent); font-weight: 700; }
+#p-0-3:checked ~ .book-app #sheet-0-3 { display: block; }
+#p-0-3:checked ~ .book-app #foot-0-3 { display: grid; }
+#p-0-3:checked ~ .book-app .pill-0-3 { background: var(--accent); color: var(--acontrast); border-color: var(--accent); font-weight: 700; }
+#p-1-0:checked ~ .book-app,
+#p-1-1:checked ~ .book-app,
+#p-1-2:checked ~ .book-app { --accent: #B45309; --asoft: rgba(180, 83, 9, 0.09); --aborder: rgba(180, 83, 9, 0.28); --acontrast: #FFFFFF; }
+#theme-night:checked ~ #p-1-0:checked ~ .book-app,
+#theme-night:checked ~ #p-1-1:checked ~ .book-app,
+#theme-night:checked ~ #p-1-2:checked ~ .book-app { --accent: #FBBF24; --asoft: rgba(251, 191, 36, 0.14); --aborder: rgba(251, 191, 36, 0.36); --acontrast: #0D1117; }
+#p-1-0:checked ~ .book-app .tab-lbl-1,
+#p-1-1:checked ~ .book-app .tab-lbl-1,
+#p-1-2:checked ~ .book-app .tab-lbl-1 { background: var(--paper); color: var(--ink); border: 1.5px solid var(--accent); box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+#p-1-0:checked ~ .book-app .tab-lbl-1 .tab-num,
+#p-1-1:checked ~ .book-app .tab-lbl-1 .tab-num,
+#p-1-2:checked ~ .book-app .tab-lbl-1 .tab-num { background: var(--accent); color: var(--acontrast); }
+#p-1-0:checked ~ .book-app .pills-tab-1,
+#p-1-1:checked ~ .book-app .pills-tab-1,
+#p-1-2:checked ~ .book-app .pills-tab-1 { display: flex; }
+#p-1-0:checked ~ .book-app #sheet-1-0 { display: block; }
+#p-1-0:checked ~ .book-app #foot-1-0 { display: grid; }
+#p-1-0:checked ~ .book-app .pill-1-0 { background: var(--accent); color: var(--acontrast); border-color: var(--accent); font-weight: 700; }
+#p-1-1:checked ~ .book-app #sheet-1-1 { display: block; }
+#p-1-1:checked ~ .book-app #foot-1-1 { display: grid; }
+#p-1-1:checked ~ .book-app .pill-1-1 { background: var(--accent); color: var(--acontrast); border-color: var(--accent); font-weight: 700; }
+#p-1-2:checked ~ .book-app #sheet-1-2 { display: block; }
+#p-1-2:checked ~ .book-app #foot-1-2 { display: grid; }
+#p-1-2:checked ~ .book-app .pill-1-2 { background: var(--accent); color: var(--acontrast); border-color: var(--accent); font-weight: 700; }
+
+.shelf-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--bstrong);
+  background: var(--elev);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  flex-shrink: 0;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.shelf-back:active { opacity: 0.72; }
+.mast-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+</style>
+</head>
+<body>
+<input class="state-input" type="radio" name="book_theme" id="theme-paper" checked>
+<input class="state-input" type="radio" name="book_theme" id="theme-crisp">
+<input class="state-input" type="radio" name="book_theme" id="theme-night">
+<input class="state-input" type="radio" name="book_font" id="font-serif" checked>
+<input class="state-input" type="radio" name="book_font" id="font-sans">
+<input class="state-input" type="radio" name="book_size" id="size-s">
+<input class="state-input" type="radio" name="book_size" id="size-m" checked>
+<input class="state-input" type="radio" name="book_size" id="size-l">
+<input class="state-input" type="radio" name="book_size" id="size-xl">
+<input class="state-input" type="checkbox" id="aa-open">
+<input class="state-input" type="radio" name="book_page" id="p-0-0" checked>
+<input class="state-input" type="radio" name="book_page" id="p-0-1">
+<input class="state-input" type="radio" name="book_page" id="p-0-2">
+<input class="state-input" type="radio" name="book_page" id="p-0-3">
+<input class="state-input" type="radio" name="book_page" id="p-1-0">
+<input class="state-input" type="radio" name="book_page" id="p-1-1">
+<input class="state-input" type="radio" name="book_page" id="p-1-2">
+
+<div class="book-app" id="bookApp">
+  <label class="aa-backdrop" for="aa-open" aria-label="Close display settings"></label>
+
+  <header class="masthead">
+    <div class="mast-inner">
+      <div class="mast-top">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          </div>
+          <div class="brand-text">
+            <div class="brand-title">Matt Garman Digital Book</div>
+            <div class="brand-sub">Updated Dec 5, 2026 · Tab 2 auto-refreshes weekly</div>
+          </div>
+        </div>
+        <div class="mast-actions"><a class="shelf-back" href="../" aria-label="Back to Executive Shelf">← Shelf</a><label class="aa-btn" for="aa-open" aria-label="Reader settings">Aa</label></div>
+      </div>
+      <div class="tab-bar" role="tablist">
+        <label class="tab-btn tab-lbl-0" for="p-0-0"><span class="tab-num">1</span><span>Summary</span></label><label class="tab-btn tab-lbl-1" for="p-1-0"><span class="tab-num">2</span><span>Earnings · Q3 2026 + re:Invent</span></label>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-anchor">
+    <div class="settings-drawer" role="dialog" aria-label="Display settings">
+      <div class="drawer-head">
+        <span class="drawer-title">Reader Display</span>
+        <label class="drawer-close" for="aa-open">Done</label>
+      </div>
+      <div class="set-group">
+        <div class="set-label">Theme</div>
+        <div class="seg seg-3">
+          <label class="seg-btn lbl-theme-paper" for="theme-paper">Paper</label>
+          <label class="seg-btn lbl-theme-crisp" for="theme-crisp">Crisp</label>
+          <label class="seg-btn lbl-theme-night" for="theme-night">Night</label>
+        </div>
+      </div>
+      <div class="set-group">
+        <div class="set-label">Typeface</div>
+        <div class="seg seg-2">
+          <label class="seg-btn lbl-font-serif" for="font-serif">Serif</label>
+          <label class="seg-btn lbl-font-sans" for="font-sans">Sans</label>
+        </div>
+      </div>
+      <div class="set-group">
+        <div class="set-label">Text Size</div>
+        <div class="seg seg-4">
+          <label class="seg-btn lbl-size-s" for="size-s">S</label>
+          <label class="seg-btn lbl-size-m" for="size-m">M</label>
+          <label class="seg-btn lbl-size-l" for="size-l">L</label>
+          <label class="seg-btn lbl-size-xl" for="size-xl">XL</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="pills-bar pills-tab-0" aria-label="1 Summary chapters"><label class="pill-btn pill-0-0" for="p-0-0">Business Thinking</label><label class="pill-btn pill-0-1" for="p-0-1">Strategic Evolution Arc</label><label class="pill-btn pill-0-2" for="p-0-2">7 Rhetorical Moves</label><label class="pill-btn pill-0-3" for="p-0-3">Word Choice &amp; Memo</label></nav><nav class="pills-bar pills-tab-1" aria-label="2 Earnings Call chapters"><label class="pill-btn pill-1-0" for="p-1-0">Proof Points</label><label class="pill-btn pill-1-1" for="p-1-1">Spoken Pitch</label><label class="pill-btn pill-1-2" for="p-1-2">Word Choices &amp; Style</label></nav>
+
+  <main class="stage" id="swipeStage">
+    <article class="book-card" id="sheet-0-0">  <div class="ch-meta">    <span class="ch-kicker">1 · SUMMARY</span>    <span class="ch-counter">1 / 4</span>  </div>  <h1 class="ch-title">1. How Matt Garman Thinks About the Business</h1>  <div class="prose"><p>Matt Garman—an AWS Day-One intern in 2005 who built EC2&#x27;s earliest product roadmap before becoming AWS CEO in June 2024—thinks like an infrastructure operator who treats reliability, unit economics, and deterministic security as non-negotiable engineering physics. He does not sell AI theater; he builds the cloud primitives that let enterprises run millions of autonomous agents safely at scale.</p>
+<h3>1. Security Through Deterministic Containment, Not Hope</h3>
+<p>Garman views probabilistic AI models as inherently fallible. Rather than hoping an LLM obeys its system prompt, AWS engineers <strong>external, mathematically verified guardrails</strong> (AWS Greenlight, IAM for agents, Nitro hardware isolation) that enforce boundaries outside the model&#x27;s reach.</p>
+<blockquote><p>&quot;If your security posture depends on trusting the model to behave, you&#x27;re relying on hope.&quot; — Matt Garman (Nov 2026)</p></blockquote>
+<h3>2. Capacity, Inference &amp; Trust as the Three Pillars</h3>
+<p>At $184B annualized run rate, Garman distills AWS&#x27;s entire strategic battleground into three durable foundations: raw physical power and custom silicon (<strong>capacity</strong>), lowest-cost multi-model serving (<strong>inference</strong>), and enterprise-grade identity, auditability, and uptime (<strong>trust</strong>).</p>
+<blockquote><p>&quot;Capacity, inference, and trust are the foundation the agent era runs on.&quot; — Matt Garman, AWS re:Invent 2026</p></blockquote>
+<h3>3. Agents as the New &quot;Super Users&quot; of Cloud Primitives</h3>
+<p>Garman recognizes a profound shift in cloud consumption: autonomous agents execute thousands of API calls, queries, and code runs per hour. Because 99.9% per-step accuracy compounds to only ~37% success across 1,000 steps, AWS rebuilds IAM, CloudTrail, context stores, and serverless compute specifically for machine-speed reliability.</p>
+<h3>4. Vertical Silicon Co-Design for Price-Performance</h3>
+<p>Drawing on his EC2 heritage, Garman aggressively pairs NVIDIA GPUs with AWS&#x27;s own vertical stack—<strong>Nitro</strong>, <strong>Graviton</strong>, and <strong>Trainium3SR / Trainium4</strong>—giving customers radical cost-per-token efficiency and supply resilience without forcing single-vendor dependence.</p>
+<h3>5. Radical Transparency &amp; Fast Escalation</h3>
+<p>In mission-critical cloud infrastructure, hidden risks compound into catastrophic outages. Garman instills a culture where surfacing bad news immediately is rewarded as an act of customer obsession.</p>
+<blockquote><p>&quot;The number one and most important thing is fast escalation and being transparent. If there is real risk in the enterprise, holding on to bad news is never the right answer.&quot; — Matt Garman</p></blockquote></div></article><article class="book-card" id="sheet-0-1">  <div class="ch-meta">    <span class="ch-kicker">1 · SUMMARY</span>    <span class="ch-counter">2 / 4</span>  </div>  <h1 class="ch-title">2. The AWS Strategic Evolution Arc</h1>  <div class="prose"><p>From launching elastic compute primitives in 2006 to powering a $184B annualized AI and agentic infrastructure engine in 2026, AWS continuously reinvents the lowest layers of enterprise computing.</p>
+<div class="table-wrap"><table class="book-table"><thead><tr><th>Era</th><th>Core Strategic Shift</th><th>Defining Products &amp; Architecture</th><th>Verified Proof Points</th></tr></thead><tbody><tr><td data-label="Era"><strong>2006–2013</strong> Cloud Primitives Invention</td><td data-label="Core Strategic Shift">Created modern IaaS by unbundling compute, storage, and networking into self-service, pay-as-you-go APIs.</td><td data-label="Defining Products &amp; Architecture">S3, EC2, SQS, RDS, Virtual Private Cloud (VPC)</td><td data-label="Verified Proof Points">Established the global public-cloud category; Garman shaped EC2 product management from its earliest launch years.</td></tr><tr><td data-label="Era"><strong>2014–2019</strong> Serverless, Enterprise &amp; Nitro Silicon</td><td data-label="Core Strategic Shift">Eliminated server management with event-driven compute and offloaded virtualization to custom hardware for near-bare-metal security.</td><td data-label="Defining Products &amp; Architecture">AWS Lambda, Aurora, Nitro System, Graviton ARM CPUs</td><td data-label="Verified Proof Points">Enterprise lift-and-shift scaled rapidly; Nitro became the hardware security and efficiency bedrock of EC2.</td></tr><tr><td data-label="Era"><strong>2020–2023</strong> Custom AI Silicon &amp; Multi-Model Cloud</td><td data-label="Core Strategic Shift">Built proprietary training/inference accelerators and a neutral API gateway so enterprises never get locked into a single AI lab.</td><td data-label="Defining Products &amp; Architecture">Trainium, Inferentia, Amazon Bedrock, SageMaker</td><td data-label="Verified Proof Points">Expanded global footprint while forging deep strategic partnerships with Anthropic and leading enterprise ISVs.</td></tr><tr><td data-label="Era"><strong>2024–2025</strong> Garman CEO Transition &amp; $100B+ Scale</td><td data-label="Core Strategic Shift">Matt Garman appointed CEO (Jun 2024); sharpened execution on generative AI infrastructure, data foundations, and enterprise migrations.</td><td data-label="Defining Products &amp; Architecture">Trainium2, Bedrock Guardrails, Nova foundation models</td><td data-label="Verified Proof Points">Re-accelerated AWS growth at massive scale while sustaining industry-leading operating margins.</td></tr><tr><td data-label="Era"><strong>2026+</strong> The Agentic Infrastructure Era</td><td data-label="Core Strategic Shift">Launched deterministic agent security, context engines, and next-gen silicon at <strong>re:Invent 2026</strong> (Dec 1, 2026) as AWS hit <strong>$184B ARR</strong>.</td><td data-label="Defining Products &amp; Architecture">Trainium3SR/Trainium4, Nitro V7, AWS Greenlight, IAM for agents, AWS Context, AWS Continuum</td><td data-label="Verified Proof Points">Q3 2026 AWS revenue <strong>$46.0B (+39% YoY)</strong>; op income <strong>$17.8B (38.7% margin)</strong>; <strong>&gt;300K Bedrock customers</strong> (Fortune 500 usage <strong>~7× YoY</strong>); <strong>Lambda $1B ARR</strong>; <strong>38 regions / 120 AZs</strong>.</td></tr></tbody></table></div></div></article><article class="book-card" id="sheet-0-2">  <div class="ch-meta">    <span class="ch-kicker">1 · SUMMARY</span>    <span class="ch-counter">3 / 4</span>  </div>  <h1 class="ch-title">3. Linguistic Fingerprint: Seven Signature Rhetorical Moves</h1>  <div class="prose"><p>Matt Garman speaks like a pragmatic builder talking directly to CTOs, CISOs, and cloud architects. He strips away abstract AI hype using plainspoken analogies, stark reliability math, and concrete architectural controls.</p>
+<h3>1. Everyday Physical Analogies for Complex Cloud Risk</h3>
+<p>Garman translates subtle AI governance failures into intuitive real-world truths that any board director grasps in one sentence.</p>
+<blockquote><p>&quot;No one relies on the emergency brake as their main source of protection on the road.&quot; — Matt Garman (Nov 2026)</p></blockquote>
+<h3>2. Compounding Reliability Math (&quot;99.9% Fails at Scale&quot;)</h3>
+<p>To prove why enterprises need AWS&#x27;s deterministic tooling rather than toy demos, Garman walks audiences through simple exponentiation: an agent that is 99.9% accurate per step succeeds only ~37% of the time across a 1,000-step workflow.</p>
+<h3>3. External Containment Over Model Trust</h3>
+<p>He sharpens AWS&#x27;s security differentiation by contrasting &quot;prompt-level hope&quot; with hard infrastructure isolation enforced by hardware, IAM, and formal verification.</p>
+<blockquote><p>&quot;You can build containment that operates outside the model&#x27;s reach... controls that don&#x27;t depend on the model cooperating with its own constraints.&quot; — Matt Garman</p></blockquote>
+<h3>4. Customer-Verified Before/After Accuracy Proof</h3>
+<p>At keynotes and analyst briefings, Garman anchors new launches in audited customer jumps—such as <strong>BBVA&#x27;s agent accuracy climbing from 54% to 89% to 97%</strong> using <strong>AWS Context</strong>, or <strong>DuckDB-powered Athena</strong> cutting 100GB+ analytics costs in half.</p>
+<h3>5. Shared-Responsibility Security Directness</h3>
+<p>Garman speaks candidly about cloud security ownership—emphasizing that AWS builds secure-by-default foundations while embedding security across every layer of customer engineering.</p>
+<blockquote><p>&quot;We don&#x27;t rely on you for security. Everyone is responsible for security.&quot; — Matt Garman</p></blockquote>
+<h3>6. Choice-First Multi-Model Pragmatism</h3>
+<p>Rather than insisting one foundation model wins every workload, Garman positions Bedrock as the open enterprise hub—welcoming Anthropic, open-weight models, and <strong>OpenAI GPT-6 Cyber</strong> alongside AWS&#x27;s own silicon and <strong>Bedrock Gateway</strong> spend controls.</p>
+<h3>7. Builder-Centric Scale Proof</h3>
+<p>He validates AWS&#x27;s moat through raw physical and developer metrics: <strong>38 regions, 120 Availability Zones, +3.8 GW added in 12 months</strong>, <strong>over 300,000 Bedrock customers</strong>, and <strong>AWS Lambda crossing $1 billion in ARR</strong>.</p></div></article><article class="book-card" id="sheet-0-3">  <div class="ch-meta">    <span class="ch-kicker">1 · SUMMARY</span>    <span class="ch-counter">4 / 4</span>  </div>  <h1 class="ch-title">4. Word Choice Calibration and Executive Communication Format</h1>  <div class="prose"><h3>Word Choice Calibration: Say This, Avoid That</h3>
+<div class="table-wrap"><table class="book-table"><thead><tr><th>Dimension</th><th>High-Frequency Matt Garman Phrases</th><th>Anti-Patterns to Eliminate</th></tr></thead><tbody><tr><td data-label="Dimension"><strong>Core Thesis</strong></td><td data-label="High-Frequency Matt Garman Phrases">&quot;Capacity, inference, and trust,&quot; &quot;agents are the new super users,&quot; &quot;the agent era runs on AWS&quot;</td><td data-label="Anti-Patterns to Eliminate">&quot;AI hype cycle,&quot; &quot;chatbot hosting,&quot; &quot;commodity infrastructure&quot;</td></tr><tr><td data-label="Dimension"><strong>Security &amp; Governance</strong></td><td data-label="High-Frequency Matt Garman Phrases">&quot;Deterministic containment,&quot; &quot;outside the model&#x27;s reach,&quot; &quot;automated reasoning,&quot; &quot;IAM for agents&quot;</td><td data-label="Anti-Patterns to Eliminate">&quot;Prompt guardrails only,&quot; &quot;trusting the model to behave,&quot; &quot;emergency-brake security&quot;</td></tr><tr><td data-label="Dimension"><strong>Silicon &amp; Compute</strong></td><td data-label="High-Frequency Matt Garman Phrases">&quot;Price-performance leadership,&quot; &quot;Trainium3SR and Trainium4 (6× FP4),&quot; &quot;Nitro V7 hardware isolation&quot;</td><td data-label="Anti-Patterns to Eliminate">&quot;Cheap alternative chips,&quot; &quot;GPU shortage workaround,&quot; &quot;single-vendor lock-in&quot;</td></tr><tr><td data-label="Dimension"><strong>Multi-Model Strategy</strong></td><td data-label="High-Frequency Matt Garman Phrases">&quot;Broadest model choice,&quot; &quot;Bedrock Gateway spending limits,&quot; &quot;right model for every task&quot;</td><td data-label="Anti-Patterns to Eliminate">&quot;Our proprietary model only,&quot; &quot;model wars,&quot; &quot;walled AI ecosystem&quot;</td></tr><tr><td data-label="Dimension"><strong>Enterprise Accuracy</strong></td><td data-label="High-Frequency Matt Garman Phrases">&quot;Context engineering,&quot; &quot;compounding error math,&quot; &quot;production-grade reliability&quot;</td><td data-label="Anti-Patterns to Eliminate">&quot;Good-enough demos,&quot; &quot;99% accurate prototype,&quot; &quot;hallucination tolerance&quot;</td></tr><tr><td data-label="Dimension"><strong>Operating Culture</strong></td><td data-label="High-Frequency Matt Garman Phrases">&quot;Fast escalation,&quot; &quot;never hold onto bad news,&quot; &quot;working backwards from customer friction&quot;</td><td data-label="Anti-Patterns to Eliminate">&quot;Spinning delays,&quot; &quot;blaming customers,&quot; &quot;ivory-tower roadmaps&quot;</td></tr><tr><td data-label="Dimension"><strong>Scale &amp; Economics</strong></td><td data-label="High-Frequency Matt Garman Phrases">&quot;$184B annualized run rate,&quot; &quot;38.7% operating margin,&quot; &quot;+3.8 GW capacity in 12 months&quot;</td><td data-label="Anti-Patterns to Eliminate">&quot;Growth at any cost,&quot; &quot;unprofitable AI spend,&quot; &quot;vaporware capacity&quot;</td></tr><tr><td data-label="Dimension"><strong>Data &amp; Serverless</strong></td><td data-label="High-Frequency Matt Garman Phrases">&quot;DuckDB-powered Athena (2× faster, 50% cheaper),&quot; &quot;AWS Lambda $1B ARR,&quot; &quot;zero-friction analytics&quot;</td><td data-label="Anti-Patterns to Eliminate">&quot;Legacy data warehouse,&quot; &quot;manual server provisioning,&quot; &quot;heavy ops overhead&quot;</td></tr></tbody></table></div>
+<h3>Matt Garman&#x27;s Executive Communication Format</h3>
+<ol><li><strong>Start With Working-Backwards Customer Friction:</strong> Follow Amazon&#x27;s 6-pager discipline—state the exact production blocker (agent reliability, runaway token spend, identity permissions) before naming the AWS service.</li><li><strong>Prove Economics With Hard Unit Metrics:</strong> Quantify speedups, cost reductions, and accuracy deltas (e.g., 54% → 89% → 97% at BBVA; 2× faster / 50% cheaper on 100GB+ Athena jobs).</li><li><strong>Separate Probabilistic AI From Deterministic Infrastructure:</strong> Show boards clearly where LLMs reason and where AWS enforces mathematical guardrails, IAM policies, and CloudTrail audit logs.</li><li><strong>Tie CapEx to Profit Engine &amp; Physical Power:</strong> Pair Amazon&#x27;s <strong>~$220B FY26 CapEx</strong> directly with AWS&#x27;s <strong>38.7% operating margin</strong>, <strong>+39% revenue acceleration</strong>, and <strong>+3.8 GW</strong> delivered power capacity.</li><li><strong>Escalate Risks Early and Plainly:</strong> State technical or operational constraints with zero euphemism and immediately outline the concrete engineering fix.</li></ol></div></article><article class="book-card" id="sheet-1-0">  <div class="ch-meta">    <span class="ch-kicker">2 · EARNINGS CALL · Q3 2026 + re:Invent</span>    <span class="ch-counter">1 / 3</span>  </div>  <h1 class="ch-title">1. Proof Points</h1>  <div class="prose"><div class="meta-strip"><strong>Quarter:</strong> Q3 2026 (reported Oct 29, 2026) + AWS re:Invent 2026 CEO Keynote (Dec 1, 2026) · <strong>Sources:</strong> Amazon Q3 2026 Official Earnings Release (<code>ir.aboutamazon.com</code>), AWS re:Invent 2026 Keynote (Matt Garman).</div>
+<div class="table-wrap"><table class="book-table"><thead><tr><th>Metric</th><th>Verified Result</th><th>Strategic Significance</th></tr></thead><tbody><tr><td data-label="Metric"><strong>AWS Revenue &amp; Run Rate</strong></td><td data-label="Verified Result"><strong>$46.0B (+39% YoY)</strong> · <strong>$184B annualized run rate</strong></td><td data-label="Strategic Significance">Dramatic re-acceleration at hyperscale, cementing AWS as the world&#x27;s largest cloud infrastructure profit engine.</td></tr><tr><td data-label="Metric"><strong>AWS Operating Income</strong></td><td data-label="Verified Result"><strong>$17.8B (38.7% operating margin)</strong></td><td data-label="Strategic Significance">Trailing 12-month AWS operating income reached <strong>~$61B</strong>—generating <strong>58% of Amazon&#x27;s $104.5B</strong> total operating profit.</td></tr><tr><td data-label="Metric"><strong>Amazon Consolidated Q3</strong></td><td data-label="Verified Result"><strong>$201.9B sales (+12% YoY)</strong> · <strong>$28.1B op inc (13.9% record margin)</strong></td><td data-label="Strategic Significance">GAAP Net Income <strong>$20.7B ($1.89 EPS)</strong>; Q4 guidance <strong>$240B–$247B</strong> revenue and <strong>$28.5B–$33.5B</strong> operating income.</td></tr><tr><td data-label="Metric"><strong>Bedrock &amp; Serverless Scale</strong></td><td data-label="Verified Result"><strong>&gt;300,000 Bedrock customers</strong> · <strong>Lambda $1B ARR</strong></td><td data-label="Strategic Significance">Fortune 500 Bedrock usage surged <strong>nearly 7× YoY</strong>; serverless Lambda crossed $1B annual recurring revenue as agents surge.</td></tr><tr><td data-label="Metric"><strong>Global Power &amp; CapEx</strong></td><td data-label="Verified Result"><strong>38 Regions / 120 AZs</strong> · <strong>+3.8 GW added (12M)</strong></td><td data-label="Strategic Significance">Amazon FY26 CapEx pacing <strong>~$220B</strong> (<strong>$77.3B in Q3 alone</strong>; TTM FCF <strong>-$42.4B</strong>) to satisfy overwhelming AI &amp; cloud demand.</td></tr><tr><td data-label="Metric"><strong>Next-Gen Silicon (re:Invent)</strong></td><td data-label="Verified Result"><strong>Trainium3SR / Trainium4 (6× FP4)</strong> · <strong>Nitro V7</strong></td><td data-label="Strategic Significance">Vertical custom silicon delivers radical inference/training price-performance alongside hardware-enforced isolation.</td></tr><tr><td data-label="Metric"><strong>Deterministic Agent Security</strong></td><td data-label="Verified Result"><strong>AWS Greenlight</strong> · <strong>IAM for agents</strong> · <strong>AWS Assurance</strong></td><td data-label="Strategic Significance">Automated-reasoning guardrails and CloudTrail agent identity enforce security controls <em>outside</em> the AI model&#x27;s reach.</td></tr><tr><td data-label="Metric"><strong>Enterprise Context &amp; Data</strong></td><td data-label="Verified Result"><strong>AWS Context</strong> · <strong>DuckDB-powered Athena</strong></td><td data-label="Strategic Significance"><strong>BBVA</strong> lifted agent accuracy from <strong>54% → 89% → 97%</strong> with AWS Context; Athena runs <strong>2× faster &amp; 50% cheaper</strong> on 100GB+ jobs.</td></tr><tr><td data-label="Metric"><strong>Ecosystem &amp; Cost Control</strong></td><td data-label="Verified Result"><strong>AWS Continuum</strong> · <strong>OpenAI GPT-6 Cyber</strong> · <strong>Bedrock Gateway</strong></td><td data-label="Strategic Significance">Multi-model Bedrock expanded with GPT-6 Cyber, <strong>Amazon Ergo</strong>, and hard spending limits via Bedrock Gateway.</td></tr></tbody></table></div></div></article><article class="book-card" id="sheet-1-1">  <div class="ch-meta">    <span class="ch-kicker">2 · EARNINGS CALL · Q3 2026 + re:Invent</span>    <span class="ch-counter">2 / 3</span>  </div>  <h1 class="ch-title">2. Spoken Pitch</h1>  <div class="prose"><div class="delivery-pill"><span class="delivery-dot" aria-hidden="true"></span>Spoken Script · ~2.4 min (366 words)</div><p>Good morning, everyone. At AWS, our thesis for the next decade is simple: <strong>capacity, inference, and trust are the foundation the agent era runs on</strong>—and Q3 2026 plus our launches at re:Invent prove how fast enterprises are scaling on that foundation.</p>
+<p>In Q3, <strong>AWS revenue accelerated 39% year over year to $46.0 billion</strong>, putting us on a <strong>$184 billion annualized run rate</strong>. Even while investing aggressively in AI infrastructure, <strong>AWS delivered $17.8 billion in operating income—a 38.7% operating margin</strong>—bringing trailing twelve-month AWS operating profit to roughly <strong>$61 billion</strong>, or <strong>58% of Amazon&#x27;s total operating income</strong>. Across Amazon as a whole, Q3 revenue grew <strong>12% to $201.9 billion</strong> at a record <strong>13.9% operating margin</strong>, with <strong>$20.7 billion in net income, or $1.89 per share</strong>.</p>
+<p>Enterprises are moving rapidly from pilots to production agents—and <strong>agents are the new super users of AWS</strong>. <strong>Amazon Bedrock now serves over 300,000 customers</strong>, with <strong>Fortune 500 usage jumping nearly 7× year over year</strong>, while <strong>AWS Lambda crossed $1 billion in annual recurring revenue</strong>. To meet that surge, we expanded to <strong>38 regions and 120 Availability Zones</strong>, adding <strong>3.8 gigawatts of capacity over the last twelve months</strong>, backed by roughly <strong>$220 billion in full-year Amazon CapEx</strong>—including <strong>$77.3 billion in Q3 alone</strong>.</p>
+<p>At <strong>re:Invent 2026</strong>, we removed the three biggest blockers to production agents. First, on <strong>capacity and inference</strong>, we introduced <strong>Trainium3SR and Trainium4</strong>—delivering <strong>6× FP4 performance</strong>—alongside <strong>Nitro V7</strong>, <strong>AWS Continuum</strong>, <strong>OpenAI GPT-6 Cyber on Bedrock</strong>, <strong>Amazon Ergo</strong>, and <strong>Bedrock Gateway</strong> spending limits.</p>
+<p>Second, on <strong>trust</strong>, <strong>if your security posture depends on trusting the model to behave, you&#x27;re relying on hope</strong>. We launched <strong>AWS Greenlight</strong> for automated-reasoning guardrails, <strong>IAM for agents</strong> with CloudTrail agent identity, and <strong>AWS Assurance</strong>—building <strong>containment that operates outside the model&#x27;s reach</strong>.</p>
+<p>Third, on <strong>data and accuracy</strong>, <strong>AWS Context</strong> helped <strong>BBVA lift production agent accuracy from 54% to 89% to 97%</strong>, while <strong>DuckDB-powered Athena</strong> runs <strong>100-gigabyte-plus analytics up to 2× faster at half the cost</strong>.</p>
+<p>With Q4 Amazon sales guided to <strong>$240 billion to $247 billion</strong>, we are building the infrastructure the agentic economy will depend on for decades. Thank you.</p></div></article><article class="book-card" id="sheet-1-2">  <div class="ch-meta">    <span class="ch-kicker">2 · EARNINGS CALL · Q3 2026 + re:Invent</span>    <span class="ch-counter">3 / 3</span>  </div>  <h1 class="ch-title">3. Word Choices &amp; Style</h1>  <div class="prose"><div class="table-wrap"><table class="book-table"><thead><tr><th>Exact Phrase Used in the Pitch</th><th>Matt Garman Style Technique</th><th>Why It Works in Executive Rooms</th></tr></thead><tbody><tr><td data-label="Exact Phrase Used in the Pitch"><em>&quot;capacity, inference, and trust are the foundation the agent era runs on&quot;</em></td><td data-label="Matt Garman Style Technique"><strong>Three-Pillar Infrastructure Thesis</strong></td><td data-label="Why It Works in Executive Rooms">Strips away AI marketing jargon and anchors AWS in the three hard engineering problems CIOs actually pay to solve.</td></tr><tr><td data-label="Exact Phrase Used in the Pitch"><em>&quot;accelerated 39% year over year to $46.0 billion, putting us on a $184 billion annualized run rate&quot;</em></td><td data-label="Matt Garman Style Technique"><strong>Hyperscale Momentum Proof</strong></td><td data-label="Why It Works in Executive Rooms">Counters any narrative that AWS is losing AI share by showing nearly 40% growth at $184B scale.</td></tr><tr><td data-label="Exact Phrase Used in the Pitch"><em>&quot;38.7% operating margin—bringing trailing twelve-month AWS operating profit to roughly $61 billion&quot;</em></td><td data-label="Matt Garman Style Technique"><strong>Profit-Engine Validation</strong></td><td data-label="Why It Works in Executive Rooms">Reassures Wall Street amid $220B FY26 CapEx by proving AWS generates massive cash-rich operating margins.</td></tr><tr><td data-label="Exact Phrase Used in the Pitch"><em>&quot;agents are the new super users of AWS&quot;</em></td><td data-label="Matt Garman Style Technique"><strong>Consumption-Multiplier Reframe</strong></td><td data-label="Why It Works in Executive Rooms">Explains why agentic AI lifts <em>every</em> AWS primitive (Lambda, IAM, Athena, Bedrock), not just GPU rentals.</td></tr><tr><td data-label="Exact Phrase Used in the Pitch"><em>&quot;if your security posture depends on trusting the model to behave, you&#x27;re relying on hope&quot;</em></td><td data-label="Matt Garman Style Technique"><strong>CISO Reality Check</strong></td><td data-label="Why It Works in Executive Rooms">Instantly wins over security-first boards by exposing the flaw in prompt-only guardrails.</td></tr><tr><td data-label="Exact Phrase Used in the Pitch"><em>&quot;containment that operates outside the model&#x27;s reach&quot;</em></td><td data-label="Matt Garman Style Technique"><strong>Deterministic Architecture Framing</strong></td><td data-label="Why It Works in Executive Rooms">Differentiates AWS Greenlight and IAM for agents as hard infrastructure controls rather than fragile LLM prompts.</td></tr><tr><td data-label="Exact Phrase Used in the Pitch"><em>&quot;BBVA lift production agent accuracy from 54% to 89% to 97%&quot;</em></td><td data-label="Matt Garman Style Technique"><strong>Audited Customer Staircase</strong></td><td data-label="Why It Works in Executive Rooms">Proves AWS Context solves real-world compounding agent error math with a marquee global bank&#x27;s measured results.</td></tr><tr><td data-label="Exact Phrase Used in the Pitch"><em>&quot;100-gigabyte-plus analytics up to 2× faster at half the cost&quot;</em></td><td data-label="Matt Garman Style Technique"><strong>Builder Price-Performance Proof</strong></td><td data-label="Why It Works in Executive Rooms">Reinforces AWS&#x27;s heritage of relentlessly passing architectural efficiency back to customers.</td></tr></tbody></table></div></div></article>
+  </main>
+
+  <footer class="bottom-bar">
+    <div class="bottom-inner" id="foot-0-0">  <span class="nav-btn is-disabled">← Prev</span>  <div class="nav-center">    <div class="nav-count">1 / 4</div>    <div class="nav-dots"><label class="dot is-cur" for="p-0-0" aria-label="Page 1"></label><label class="dot" for="p-0-1" aria-label="Page 2"></label><label class="dot" for="p-0-2" aria-label="Page 3"></label><label class="dot" for="p-0-3" aria-label="Page 4"></label></div>  </div>  <label class="nav-btn is-next" for="p-0-1">Next →</label></div><div class="bottom-inner" id="foot-0-1">  <label class="nav-btn" for="p-0-0">← Prev</label>  <div class="nav-center">    <div class="nav-count">2 / 4</div>    <div class="nav-dots"><label class="dot" for="p-0-0" aria-label="Page 1"></label><label class="dot is-cur" for="p-0-1" aria-label="Page 2"></label><label class="dot" for="p-0-2" aria-label="Page 3"></label><label class="dot" for="p-0-3" aria-label="Page 4"></label></div>  </div>  <label class="nav-btn is-next" for="p-0-2">Next →</label></div><div class="bottom-inner" id="foot-0-2">  <label class="nav-btn" for="p-0-1">← Prev</label>  <div class="nav-center">    <div class="nav-count">3 / 4</div>    <div class="nav-dots"><label class="dot" for="p-0-0" aria-label="Page 1"></label><label class="dot" for="p-0-1" aria-label="Page 2"></label><label class="dot is-cur" for="p-0-2" aria-label="Page 3"></label><label class="dot" for="p-0-3" aria-label="Page 4"></label></div>  </div>  <label class="nav-btn is-next" for="p-0-3">Next →</label></div><div class="bottom-inner" id="foot-0-3">  <label class="nav-btn" for="p-0-2">← Prev</label>  <div class="nav-center">    <div class="nav-count">4 / 4</div>    <div class="nav-dots"><label class="dot" for="p-0-0" aria-label="Page 1"></label><label class="dot" for="p-0-1" aria-label="Page 2"></label><label class="dot" for="p-0-2" aria-label="Page 3"></label><label class="dot is-cur" for="p-0-3" aria-label="Page 4"></label></div>  </div>  <label class="nav-btn is-next" for="p-1-0">Earnings →</label></div><div class="bottom-inner" id="foot-1-0">  <label class="nav-btn" for="p-0-3">← Summary</label>  <div class="nav-center">    <div class="nav-count">1 / 3</div>    <div class="nav-dots"><label class="dot is-cur" for="p-1-0" aria-label="Page 1"></label><label class="dot" for="p-1-1" aria-label="Page 2"></label><label class="dot" for="p-1-2" aria-label="Page 3"></label></div>  </div>  <label class="nav-btn is-next" for="p-1-1">Next →</label></div><div class="bottom-inner" id="foot-1-1">  <label class="nav-btn" for="p-1-0">← Prev</label>  <div class="nav-center">    <div class="nav-count">2 / 3</div>    <div class="nav-dots"><label class="dot" for="p-1-0" aria-label="Page 1"></label><label class="dot is-cur" for="p-1-1" aria-label="Page 2"></label><label class="dot" for="p-1-2" aria-label="Page 3"></label></div>  </div>  <label class="nav-btn is-next" for="p-1-2">Next →</label></div><div class="bottom-inner" id="foot-1-2">  <label class="nav-btn" for="p-1-1">← Prev</label>  <div class="nav-center">    <div class="nav-count">3 / 3</div>    <div class="nav-dots"><label class="dot" for="p-1-0" aria-label="Page 1"></label><label class="dot" for="p-1-1" aria-label="Page 2"></label><label class="dot is-cur" for="p-1-2" aria-label="Page 3"></label></div>  </div>  <label class="nav-btn is-next" for="p-0-0">Summary →</label></div>
+  </footer>
+</div>
+
+<!-- Optional Progressive Enhancement (Swipe, Arrow Keys, Scroll-to-Top & Persistence when JS is allowed;
+     100% of tabs, chapter pills, Prev/Next, Aa drawer, themes, fonts & text sizes work with ZERO JS!) -->
+<script>
+(function(){
+  var IDS = ["p-0-0", "p-0-1", "p-0-2", "p-0-3", "p-1-0", "p-1-1", "p-1-2"];
+  var KEY = "matt_garman_digital_book_css_v1";
+  var groups = ["book_page", "book_theme", "book_font", "book_size"];
+
+  function saveState(){
+    try {
+      var data = {};
+      groups.forEach(function(g){
+        var el = document.querySelector('input[name="'+g+'"]:checked');
+        if(el) data[g] = el.id;
+      });
+      localStorage.setItem(KEY, JSON.stringify(data));
+    } catch(e) {}
+  }
+
+  function restoreState(){
+    try {
+      var raw = localStorage.getItem(KEY);
+      if(!raw) return;
+      var data = JSON.parse(raw);
+      groups.forEach(function(g){
+        if(data[g]){
+          var el = document.getElementById(data[g]);
+          if(el) el.checked = true;
+        }
+      });
+    } catch(e) {}
+  }
+
+  function syncThemeMeta(){
+    var meta = document.getElementById("meta-theme");
+    if(!meta) return;
+    if(document.getElementById("theme-night").checked) meta.setAttribute("content", "#0D1117");
+    else if(document.getElementById("theme-crisp").checked) meta.setAttribute("content", "#F1F3F4");
+    else meta.setAttribute("content", "#EDE9DF");
+  }
+
+  function goDelta(delta){
+    var cur = document.querySelector('input[name="book_page"]:checked');
+    if(!cur) return;
+    var idx = IDS.indexOf(cur.id);
+    if(idx === -1) return;
+    var nxt = idx + delta;
+    if(nxt < 0 || nxt >= IDS.length) return;
+    var target = document.getElementById(IDS[nxt]);
+    if(target){
+      target.checked = true;
+      saveState();
+      window.scrollTo({top: 0, behavior: "smooth"});
+    }
+  }
+
+  restoreState();
+  syncThemeMeta();
+
+  document.querySelectorAll('input[name="book_page"]').forEach(function(inp){
+    inp.addEventListener("change", function(){
+      saveState();
+      window.scrollTo({top: 0, behavior: "smooth"});
+    });
+  });
+
+  document.querySelectorAll('input[name="book_theme"], input[name="book_font"], input[name="book_size"]').forEach(function(inp){
+    inp.addEventListener("change", function(){
+      saveState();
+      syncThemeMeta();
+    });
+  });
+
+  document.addEventListener("keydown", function(e){
+    if(e.key === "ArrowRight") goDelta(1);
+    else if(e.key === "ArrowLeft") goDelta(-1);
+  });
+
+  var sx = 0, sy = 0;
+  var stage = document.getElementById("swipeStage");
+  if(stage){
+    stage.addEventListener("touchstart", function(e){
+      if(e.touches.length === 1){ sx = e.touches[0].clientX; sy = e.touches[0].clientY; }
+    }, {passive: true});
+    stage.addEventListener("touchend", function(e){
+      if(!e.changedTouches.length) return;
+      var dx = e.changedTouches[0].clientX - sx;
+      var dy = e.changedTouches[0].clientY - sy;
+      if(Math.abs(dx) >= 60 && Math.abs(dx) > Math.abs(dy) * 1.5){
+        goDelta(dx < 0 ? 1 : -1);
+      }
+    }, {passive: true});
+  }
+})();
+</script>
+</body>
+</html>

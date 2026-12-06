@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Lisa Su Digital Book">
+<meta name="theme-color" content="#EDE9DF" id="meta-theme">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20128%20128%22%3E%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2228%22%20fill%3D%22%231E293B%22/%3E%3Crect%20x%3D%2222%22%20y%3D%2220%22%20width%3D%2284%22%20height%3D%2288%22%20rx%3D%2210%22%20fill%3D%22%23FBF9F4%22/%3E%3Crect%20x%3D%2222%22%20y%3D%2220%22%20width%3D%2216%22%20height%3D%2288%22%20rx%3D%224%22%20fill%3D%22%23B91C1C%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2238%22%20width%3D%2246%22%20height%3D%228%22%20rx%3D%224%22%20fill%3D%22%231E293B%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2256%22%20width%3D%2238%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%2364748B%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2270%22%20width%3D%2242%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%2364748B%22/%3E%3Ccircle%20cx%3D%2288%22%20cy%3D%2292%22%20r%3D%227%22%20fill%3D%22%231E293B%22/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20128%20128%22%3E%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2228%22%20fill%3D%22%231E293B%22/%3E%3Crect%20x%3D%2222%22%20y%3D%2220%22%20width%3D%2284%22%20height%3D%2288%22%20rx%3D%2210%22%20fill%3D%22%23FBF9F4%22/%3E%3Crect%20x%3D%2222%22%20y%3D%2220%22%20width%3D%2216%22%20height%3D%2288%22%20rx%3D%224%22%20fill%3D%22%23B91C1C%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2238%22%20width%3D%2246%22%20height%3D%228%22%20rx%3D%224%22%20fill%3D%22%231E293B%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2256%22%20width%3D%2238%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%2364748B%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2270%22%20width%3D%2242%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%2364748B%22/%3E%3Ccircle%20cx%3D%2288%22%20cy%3D%2292%22%20r%3D%227%22%20fill%3D%22%231E293B%22/%3E%3C/svg%3E">
+<title>Lisa Su Digital Book — Summary &amp; Q3 2026</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+  background: #EDE9DF;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Visually hidden state inputs — iOS WKWebView safe (never display:none, never horizontal scroll) */
+.state-input {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  overflow: hidden;
+  border: 0;
+}
+
+/* Base Theme Variables (Paper Default) */
+.book-app {
+  --desk: #EDE9DF;
+  --paper: #FBF9F4;
+  --elev: #F4EFE4;
+  --chrome: rgba(251, 249, 244, 0.96);
+  --ink: #1B2028;
+  --ink2: #4B5563;
+  --muted: #6B7280;
+  --border: #E2DACB;
+  --bstrong: #CFC5B2;
+  --shadow: 0 8px 26px rgba(27, 32, 40, 0.07), 0 1px 2px rgba(27, 32, 40, 0.05);
+  --code: rgba(30, 41, 59, 0.07);
+  --rfont: Charter, "Bitstream Charter", "Iowan Old Style", Georgia, Cambria, serif;
+  --ufont: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --rsize: 17.5px;
+  --accent: #1E293B;
+  --asoft: rgba(30, 41, 59, 0.09);
+  --aborder: rgba(30, 41, 59, 0.25);
+  --acontrast: #FFFFFF;
+
+  min-height: 100vh;
+  background: var(--desk);
+  color: var(--ink);
+  font-family: var(--ufont);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Pure-CSS Theme State Overrides */
+#theme-crisp:checked ~ .book-app {
+  --desk: #F1F3F4;
+  --paper: #FFFFFF;
+  --elev: #F8F9FA;
+  --chrome: rgba(255, 255, 255, 0.96);
+  --ink: #111827;
+  --ink2: #374151;
+  --muted: #6B7280;
+  --border: #E5E7EB;
+  --bstrong: #D1D5DB;
+  --code: #F3F4F6;
+}
+
+#theme-night:checked ~ .book-app {
+  --desk: #0D1117;
+  --paper: #161B22;
+  --elev: #1D242E;
+  --chrome: rgba(22, 27, 34, 0.96);
+  --ink: #E6EDF3;
+  --ink2: #C9D1D9;
+  --muted: #8B949E;
+  --border: #30363D;
+  --bstrong: #484F58;
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --code: rgba(230, 237, 243, 0.09);
+}
+
+/* Pure-CSS Font & Size State Overrides */
+#font-sans:checked ~ .book-app {
+  --rfont: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+#size-s:checked ~ .book-app { --rsize: 15.5px; }
+#size-m:checked ~ .book-app { --rsize: 17.5px; }
+#size-l:checked ~ .book-app { --rsize: 19.5px; }
+#size-xl:checked ~ .book-app { --rsize: 21.5px; }
+
+/* Highlight active Aa setting pills via pure CSS */
+#theme-paper:checked ~ .book-app .lbl-theme-paper,
+#theme-crisp:checked ~ .book-app .lbl-theme-crisp,
+#theme-night:checked ~ .book-app .lbl-theme-night,
+#font-serif:checked ~ .book-app .lbl-font-serif,
+#font-sans:checked ~ .book-app .lbl-font-sans,
+#size-s:checked ~ .book-app .lbl-size-s,
+#size-m:checked ~ .book-app .lbl-size-m,
+#size-l:checked ~ .book-app .lbl-size-l,
+#size-xl:checked ~ .book-app .lbl-size-xl {
+  background: var(--accent);
+  color: var(--acontrast);
+  border-color: var(--accent);
+}
+
+/* Mobile Aa Drawer Toggle via Pure CSS Checkbox */
+#aa-open:checked ~ .book-app .settings-drawer { display: block; }
+#aa-open:checked ~ .book-app .aa-backdrop { display: block; }
+#aa-open:checked ~ .book-app .aa-btn {
+  background: var(--accent);
+  color: var(--acontrast);
+  border-color: var(--accent);
+}
+
+label {
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+label > * {
+  pointer-events: none;
+}
+
+/* Sticky Masthead */
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--chrome);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.mast-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 10px 14px 10px;
+}
+
+.mast-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brand-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--accent);
+  color: var(--acontrast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+
+.brand-text { min-width: 0; }
+
+.brand-title {
+  font-size: 15.5px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.brand-sub {
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.aa-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--bstrong);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+}
+
+/* 2-Tab Segmented Bar with Numbered Badges */
+.tab-bar {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 8px;
+}
+
+.tab-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--elev);
+  color: var(--ink2);
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: all 0.16s;
+}
+
+.tab-num {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: var(--border);
+  color: var(--ink2);
+  font-size: 11.5px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Pure-CSS Aa Drawer + Tap-Outside Backdrop */
+.aa-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(15, 23, 42, 0.22);
+}
+
+.drawer-anchor {
+  position: relative;
+  max-width: 860px;
+  margin: 0 auto;
+  z-index: 60;
+}
+
+.settings-drawer {
+  display: none;
+  position: fixed;
+  right: 14px;
+  top: 56px;
+  z-index: 65;
+  width: 282px;
+  background: var(--paper);
+  border: 1px solid var(--bstrong);
+  border-radius: 14px;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.22);
+  padding: 14px;
+}
+
+.drawer-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.drawer-title {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+}
+
+.drawer-close {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--asoft);
+}
+
+.set-group { margin-bottom: 12px; }
+.set-group:last-child { margin-bottom: 0; }
+.set-label {
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.seg { display: grid; gap: 6px; }
+.seg-2 { grid-template-columns: repeat(2, 1fr); }
+.seg-3 { grid-template-columns: repeat(3, 1fr); }
+.seg-4 { grid-template-columns: repeat(4, 1fr); }
+
+.seg-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 6px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--elev);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink2);
+}
+
+/* Scrollable Chapter Pills (Only active tab's strip is shown) */
+.pills-bar {
+  display: none;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 10px 14px 4px;
+  gap: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.pills-bar::-webkit-scrollbar { display: none; }
+
+.pill-btn {
+  flex-shrink: 0;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--paper);
+  color: var(--ink2);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+
+/* Main Book Stage (ONLY active .book-card displays!) */
+.stage {
+  max-width: 860px;
+  margin: 8px auto 0;
+  padding: 0 14px calc(92px + env(safe-area-inset-bottom));
+}
+
+.book-card {
+  display: none;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-top: 3.5px solid var(--accent);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 20px 18px 24px;
+  min-height: 60vh;
+}
+@media (min-width: 641px) {
+  .book-card { padding: 30px 36px 36px; }
+}
+
+.ch-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.ch-kicker {
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--accent);
+}
+
+.ch-counter {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--elev);
+  border: 1px solid var(--border);
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
+.ch-title {
+  margin: 0 0 16px;
+  font-family: var(--ufont);
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+@media (min-width: 641px) {
+  .ch-title { font-size: 27px; }
+}
+
+/* Editorial Prose */
+.prose {
+  font-family: var(--rfont);
+  font-size: var(--rsize);
+  line-height: 1.72;
+  color: var(--ink);
+}
+.prose p { margin: 0 0 1em; }
+.prose p:last-child { margin-bottom: 0; }
+.prose h3 {
+  font-family: var(--ufont);
+  font-size: calc(var(--rsize) * 0.96);
+  font-weight: 800;
+  line-height: 1.3;
+  margin: 1.35em 0 0.5em;
+  padding-left: 10px;
+  border-left: 3px solid var(--accent);
+  color: var(--ink);
+}
+.prose h3:first-child { margin-top: 0.1em; }
+.prose strong { font-weight: 700; }
+.prose code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.86em;
+  background: var(--code);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+.prose ul, .prose ol { margin: 0.4em 0 1em; padding-left: 1.35em; }
+.prose li { margin-bottom: 0.48em; }
+.prose blockquote {
+  margin: 0.85em 0 1.05em;
+  padding: 12px 14px;
+  border-left: 3px solid var(--accent);
+  background: var(--asoft);
+  border-radius: 0 10px 10px 0;
+  font-style: italic;
+  font-size: calc(var(--rsize) * 0.94);
+  line-height: 1.58;
+}
+.prose blockquote p { margin: 0; }
+
+.meta-strip {
+  font-family: var(--ufont);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink2);
+  background: var(--elev);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 10px;
+  padding: 10px 13px;
+  margin: 0 0 16px;
+}
+
+.delivery-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--ufont);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--asoft);
+  border: 1px solid var(--aborder);
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin: 0 0 14px;
+}
+.delivery-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* Responsive Tables -> Stacked Mobile Cards on <= 640px */
+.table-wrap { margin: 14px 0 18px; font-family: var(--ufont); }
+.book-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.book-table thead th {
+  background: var(--asoft);
+  color: var(--accent);
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-align: left;
+  padding: 11px 13px;
+  border-bottom: 1px solid var(--aborder);
+}
+.book-table tbody td {
+  padding: 11px 13px;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink);
+}
+.book-table tbody tr:last-child td { border-bottom: none; }
+
+@media (max-width: 640px) {
+  .book-table, .book-table tbody, .book-table tr, .book-table td {
+    display: block;
+    width: 100%;
+  }
+  .book-table {
+    border: none;
+    background: transparent;
+    border-radius: 0;
+    overflow: visible;
+  }
+  .book-table thead { display: none; }
+  .book-table tbody tr {
+    background: var(--elev);
+    border: 1px solid var(--border);
+    border-left: 3.5px solid var(--accent);
+    border-radius: 13px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+  .book-table tbody tr:last-child { margin-bottom: 0; }
+  .book-table tbody td {
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--border);
+    font-size: calc(var(--rsize) * 0.88);
+    line-height: 1.5;
+  }
+  .book-table tbody td:first-child {
+    padding-top: 0;
+    font-size: calc(var(--rsize) * 0.94);
+    font-weight: 700;
+  }
+  .book-table tbody td:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+  .book-table tbody td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 10.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    margin-bottom: 3px;
+  }
+}
+
+/* Fixed Thumb-Zone Bottom Bar (Only active page's bar displays!) */
+.bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 45;
+  background: var(--chrome);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+  padding: 9px 14px calc(9px + env(safe-area-inset-bottom));
+}
+
+.bottom-inner {
+  display: none;
+  max-width: 860px;
+  margin: 0 auto;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8.5px 15px;
+  border-radius: 11px;
+  border: 1px solid var(--bstrong);
+  background: var(--paper);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+  justify-self: start;
+  white-space: nowrap;
+}
+
+.nav-btn.is-next {
+  justify-self: end;
+  background: var(--accent);
+  color: var(--acontrast);
+  border-color: var(--accent);
+}
+
+.nav-btn.is-disabled {
+  opacity: 0.36;
+  cursor: default;
+}
+
+.nav-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav-count {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.nav-dots {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--bstrong);
+  display: inline-block;
+}
+
+.dot.is-cur {
+  width: 16px;
+  background: var(--accent);
+}
+
+/* ================================================================
+   GENERATED PURE-CSS STATE MACHINE SELECTORS (ZERO JS REQUIRED!)
+   ================================================================ */
+#p-0-0:checked ~ .book-app,
+#p-0-1:checked ~ .book-app,
+#p-0-2:checked ~ .book-app,
+#p-0-3:checked ~ .book-app { --accent: #1E293B; --asoft: rgba(30, 41, 59, 0.09); --aborder: rgba(30, 41, 59, 0.25); --acontrast: #FFFFFF; }
+#theme-night:checked ~ #p-0-0:checked ~ .book-app,
+#theme-night:checked ~ #p-0-1:checked ~ .book-app,
+#theme-night:checked ~ #p-0-2:checked ~ .book-app,
+#theme-night:checked ~ #p-0-3:checked ~ .book-app { --accent: #94A3B8; --asoft: rgba(148, 163, 184, 0.14); --aborder: rgba(148, 163, 184, 0.34); --acontrast: #0D1117; }
+#p-0-0:checked ~ .book-app .tab-lbl-0,
+#p-0-1:checked ~ .book-app .tab-lbl-0,
+#p-0-2:checked ~ .book-app .tab-lbl-0,
+#p-0-3:checked ~ .book-app .tab-lbl-0 { background: var(--paper); color: var(--ink); border: 1.5px solid var(--accent); box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+#p-0-0:checked ~ .book-app .tab-lbl-0 .tab-num,
+#p-0-1:checked ~ .book-app .tab-lbl-0 .tab-num,
+#p-0-2:checked ~ .book-app .tab-lbl-0 .tab-num,
+#p-0-3:checked ~ .book-app .tab-lbl-0 .tab-num { background: var(--accent); color: var(--acontrast); }
+#p-0-0:checked ~ .book-app .pills-tab-0,
+#p-0-1:checked ~ .book-app .pills-tab-0,
+#p-0-2:checked ~ .book-app .pills-tab-0,
+#p-0-3:checked ~ .book-app .pills-tab-0 { display: flex; }
+#p-0-0:checked ~ .book-app #sheet-0-0 { display: block; }
+#p-0-0:checked ~ .book-app #foot-0-0 { display: grid; }
+#p-0-0:checked ~ .book-app .pill-0-0 { background: var(--accent); color: var(--acontrast); border-color: var(--accent); font-weight: 700; }
+#p-0-1:checked ~ .book-app #sheet-0-1 { display: block; }
+#p-0-1:checked ~ .book-app #foot-0-1 { display: grid; }
+#p-0-1:checked ~ .book-app .pill-0-1 { background: var(--accent); color: var(--acontrast); border-color: var(--accent); font-weight: 700; }
+#p-0-2:checked ~ .book-app #sheet-0-2 { display: block; }
+#p-0-2:checked ~ .book-app #foot-0-2 { display: grid; }
+#p-0-2:checked ~ .book-app .pill-0-2 { background: var(--accent); color: var(--acontrast); border-color: var(--accent); font-weight: 700; }
+#p-0-3:checked ~ .book-app #sheet-0-3 { display: block; }
+#p-0-3:checked ~ .book-app #foot-0-3 { display: grid; }
+#p-0-3:checked ~ .book-app .pill-0-3 { background: var(--accent); color: var(--acontrast); border-color: var(--accent); font-weight: 700; }
+#p-1-0:checked ~ .book-app,
+#p-1-1:checked ~ .book-app,
+#p-1-2:checked ~ .book-app { --accent: #B91C1C; --asoft: rgba(185, 28, 28, 0.09); --aborder: rgba(185, 28, 28, 0.28); --acontrast: #FFFFFF; }
+#theme-night:checked ~ #p-1-0:checked ~ .book-app,
+#theme-night:checked ~ #p-1-1:checked ~ .book-app,
+#theme-night:checked ~ #p-1-2:checked ~ .book-app { --accent: #F87171; --asoft: rgba(248, 113, 113, 0.14); --aborder: rgba(248, 113, 113, 0.36); --acontrast: #0D1117; }
+#p-1-0:checked ~ .book-app .tab-lbl-1,
+#p-1-1:checked ~ .book-app .tab-lbl-1,
+#p-1-2:checked ~ .book-app .tab-lbl-1 { background: var(--paper); color: var(--ink); border: 1.5px solid var(--accent); box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+#p-1-0:checked ~ .book-app .tab-lbl-1 .tab-num,
+#p-1-1:checked ~ .book-app .tab-lbl-1 .tab-num,
+#p-1-2:checked ~ .book-app .tab-lbl-1 .tab-num { background: var(--accent); color: var(--acontrast); }
+#p-1-0:checked ~ .book-app .pills-tab-1,
+#p-1-1:checked ~ .book-app .pills-tab-1,
+#p-1-2:checked ~ .book-app .pills-tab-1 { display: flex; }
+#p-1-0:checked ~ .book-app #sheet-1-0 { display: block; }
+#p-1-0:checked ~ .book-app #foot-1-0 { display: grid; }
+#p-1-0:checked ~ .book-app .pill-1-0 { background: var(--accent); color: var(--acontrast); border-color: var(--accent); font-weight: 700; }
+#p-1-1:checked ~ .book-app #sheet-1-1 { display: block; }
+#p-1-1:checked ~ .book-app #foot-1-1 { display: grid; }
+#p-1-1:checked ~ .book-app .pill-1-1 { background: var(--accent); color: var(--acontrast); border-color: var(--accent); font-weight: 700; }
+#p-1-2:checked ~ .book-app #sheet-1-2 { display: block; }
+#p-1-2:checked ~ .book-app #foot-1-2 { display: grid; }
+#p-1-2:checked ~ .book-app .pill-1-2 { background: var(--accent); color: var(--acontrast); border-color: var(--accent); font-weight: 700; }
+
+.shelf-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--bstrong);
+  background: var(--elev);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  flex-shrink: 0;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.shelf-back:active { opacity: 0.72; }
+.mast-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+</style>
+</head>
+<body>
+<input class="state-input" type="radio" name="book_theme" id="theme-paper" checked>
+<input class="state-input" type="radio" name="book_theme" id="theme-crisp">
+<input class="state-input" type="radio" name="book_theme" id="theme-night">
+<input class="state-input" type="radio" name="book_font" id="font-serif" checked>
+<input class="state-input" type="radio" name="book_font" id="font-sans">
+<input class="state-input" type="radio" name="book_size" id="size-s">
+<input class="state-input" type="radio" name="book_size" id="size-m" checked>
+<input class="state-input" type="radio" name="book_size" id="size-l">
+<input class="state-input" type="radio" name="book_size" id="size-xl">
+<input class="state-input" type="checkbox" id="aa-open">
+<input class="state-input" type="radio" name="book_page" id="p-0-0" checked>
+<input class="state-input" type="radio" name="book_page" id="p-0-1">
+<input class="state-input" type="radio" name="book_page" id="p-0-2">
+<input class="state-input" type="radio" name="book_page" id="p-0-3">
+<input class="state-input" type="radio" name="book_page" id="p-1-0">
+<input class="state-input" type="radio" name="book_page" id="p-1-1">
+<input class="state-input" type="radio" name="book_page" id="p-1-2">
+
+<div class="book-app" id="bookApp">
+  <label class="aa-backdrop" for="aa-open" aria-label="Close display settings"></label>
+
+  <header class="masthead">
+    <div class="mast-inner">
+      <div class="mast-top">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          </div>
+          <div class="brand-text">
+            <div class="brand-title">Lisa Su Digital Book</div>
+            <div class="brand-sub">Updated Dec 5, 2026 · Tab 2 auto-refreshes weekly</div>
+          </div>
+        </div>
+        <div class="mast-actions"><a class="shelf-back" href="../" aria-label="Back to Executive Shelf">← Shelf</a><label class="aa-btn" for="aa-open" aria-label="Reader settings">Aa</label></div>
+      </div>
+      <div class="tab-bar" role="tablist">
+        <label class="tab-btn tab-lbl-0" for="p-0-0"><span class="tab-num">1</span><span>Summary</span></label><label class="tab-btn tab-lbl-1" for="p-1-0"><span class="tab-num">2</span><span>Earnings · Q3 2026</span></label>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-anchor">
+    <div class="settings-drawer" role="dialog" aria-label="Display settings">
+      <div class="drawer-head">
+        <span class="drawer-title">Reader Display</span>
+        <label class="drawer-close" for="aa-open">Done</label>
+      </div>
+      <div class="set-group">
+        <div class="set-label">Theme</div>
+        <div class="seg seg-3">
+          <label class="seg-btn lbl-theme-paper" for="theme-paper">Paper</label>
+          <label class="seg-btn lbl-theme-crisp" for="theme-crisp">Crisp</label>
+          <label class="seg-btn lbl-theme-night" for="theme-night">Night</label>
+        </div>
+      </div>
+      <div class="set-group">
+        <div class="set-label">Typeface</div>
+        <div class="seg seg-2">
+          <label class="seg-btn lbl-font-serif" for="font-serif">Serif</label>
+          <label class="seg-btn lbl-font-sans" for="font-sans">Sans</label>
+        </div>
+      </div>
+      <div class="set-group">
+        <div class="set-label">Text Size</div>
+        <div class="seg seg-4">
+          <label class="seg-btn lbl-size-s" for="size-s">S</label>
+          <label class="seg-btn lbl-size-m" for="size-m">M</label>
+          <label class="seg-btn lbl-size-l" for="size-l">L</label>
+          <label class="seg-btn lbl-size-xl" for="size-xl">XL</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="pills-bar pills-tab-0" aria-label="1 Summary chapters"><label class="pill-btn pill-0-0" for="p-0-0">Business Thinking</label><label class="pill-btn pill-0-1" for="p-0-1">Strategic Evolution Arc</label><label class="pill-btn pill-0-2" for="p-0-2">7 Rhetorical Moves</label><label class="pill-btn pill-0-3" for="p-0-3">Word Choice &amp; Memo</label></nav><nav class="pills-bar pills-tab-1" aria-label="2 Earnings Call chapters"><label class="pill-btn pill-1-0" for="p-1-0">Proof Points</label><label class="pill-btn pill-1-1" for="p-1-1">Spoken Pitch</label><label class="pill-btn pill-1-2" for="p-1-2">Word Choices &amp; Style</label></nav>
+
+  <main class="stage" id="swipeStage">
+    <article class="book-card" id="sheet-0-0">  <div class="ch-meta">    <span class="ch-kicker">1 · SUMMARY</span>    <span class="ch-counter">1 / 4</span>  </div>  <h1 class="ch-title">1. How Dr. Lisa Su Thinks About the Business</h1>  <div class="prose"><p>Dr. Lisa Su—an MIT-trained electrical engineering PhD who took over a near-bankrupt AMD in October 2014—thinks like a disciplined systems architect executing a ten-year compounding roadmap. She does not chase hype cycles; she makes big architectural bets, earns customer trust generation by generation, and scales through open partnerships.</p>
+<h3>1. Run Toward the Hardest Problems</h3>
+<p>Su&#x27;s foundational operating principle is choosing technically daunting, multi-year engineering problems where success creates durable competitive moats. Rather than patching legacy silicon in 2014, she focused scarce R&amp;D on clean-sheet high-performance computing (Zen, EPYC, Instinct).</p>
+<blockquote><p>&quot;Run towards the hardest problems—not walk, run—and that&#x27;s where you find the biggest opportunities, where you learn the most, where you set yourself apart.&quot; — Dr. Lisa Su</p></blockquote>
+<h3>2. Open Ecosystem &amp; Win-Win Co-Design</h3>
+<p>Instead of trying to lock customers into a proprietary walled garden, Su positions AMD as the premier open-standards partner across silicon, software (ROCm), and rack architectures (Helios and Helion). She structures partnerships around customers&#x27; economics so frontier labs and clouds actively want AMD to succeed.</p>
+<blockquote><p>&quot;There&#x27;s no one who has a monopoly on all the good ideas... We want to major on being a great partner.&quot; — Dr. Lisa Su, Pear VC / Stanford</p></blockquote>
+<h3>3. Modular Chiplet Economics &amp; Supply Fungibility</h3>
+<p>AMD pioneered disaggregated <strong>chiplets</strong> and Infinity Fabric to deliver higher yields, faster scaling, and lower costs than monolithic chips. That same modularity extends to operations: Su manages wafers, substrates, and packaging as a <strong>fungible supply chain</strong> that shifts swiftly between PCs, EPYC servers, and Instinct AI as market signals move.</p>
+<h3>4. Multi-Generation Roadmap Discipline</h3>
+<p>In enterprise and cloud silicon, one breakthrough chip is never enough—hyperscalers commit only when a supplier hits three consecutive generations on time. Su built AMD&#x27;s credibility by delivering six consecutive EPYC generations (Naples through Venice) and locking into an annual AI cadence (MI300 → MI355 → MI450/Helios → MI500/MI600).</p>
+<h3>5. Trained Leadership &amp; High-Bar Feedback Loops</h3>
+<p>Su pairs an understated public demeanor with an intense internal execution tempo—holding weekend senior-team reviews and giving granular late-night memo feedback. She treats leadership as a craft sharpened through high-stakes reps rather than innate charisma.</p>
+<blockquote><p>&quot;I don&#x27;t believe leaders are born. I believe leaders are trained.&quot; — Dr. Lisa Su, TIME CEO of the Year</p></blockquote></div></article><article class="book-card" id="sheet-0-1">  <div class="ch-meta">    <span class="ch-kicker">1 · SUMMARY</span>    <span class="ch-counter">2 / 4</span>  </div>  <h1 class="ch-title">2. The AMD Strategic Evolution Arc</h1>  <div class="prose"><p>Under Dr. Lisa Su&#x27;s 12-year tenure, AMD evolved from a struggling PC processor challenger into a full-stack data-center, adaptive, and superintelligence infrastructure powerhouse.</p>
+<div class="table-wrap"><table class="book-table"><thead><tr><th>Era</th><th>Core Strategic Shift</th><th>Defining Products &amp; Architecture</th><th>Verified Proof Points</th></tr></thead><tbody><tr><td data-label="Era"><strong>2014–2016</strong> Survival &amp; High-Performance Focus</td><td data-label="Core Strategic Shift">Appointed CEO (Oct 2014) near insolvency; exited low-margin distractions, strengthened balance sheet, and bet the company on high-performance compute.</td><td data-label="Defining Products &amp; Architecture">Semi-custom console SoCs, clean-sheet &quot;Zen&quot; CPU core R&amp;D</td><td data-label="Verified Proof Points">Used console cash flow to fund multi-year Zen architecture while restructuring debt and rebuilding engineering discipline.</td></tr><tr><td data-label="Era"><strong>2017–2021</strong> Zen, Chiplets &amp; EPYC Re-Entry</td><td data-label="Core Strategic Shift">Introduced modular chiplet architecture to beat monolithic rivals on core density, performance per watt, and cost—reclaiming x86 leadership.</td><td data-label="Defining Products &amp; Architecture">Ryzen CPUs, EPYC 1st–3rd Gen (Naples, Rome, Milan), Infinity Fabric</td><td data-label="Verified Proof Points">Re-entered cloud and enterprise data centers from near-zero share; won major hyperscaler deployments across AWS, Azure, and Google Cloud.</td></tr><tr><td data-label="Era"><strong>2022–2023</strong> Adaptive Computing &amp; Broad Scale</td><td data-label="Core Strategic Shift">Expanded beyond CPUs and GPUs into adaptive FPGAs, embedded SoCs, and data-center networking via transformational M&amp;A.</td><td data-label="Defining Products &amp; Architecture">Xilinx adaptive SoCs/FPGAs, Pensando DPUs, EPYC 4th Gen (Genoa)</td><td data-label="Verified Proof Points">Closed <strong>$49B Xilinx</strong> acquisition (Feb 2022—largest chip deal in history at the time) and <strong>$1.9B Pensando</strong> deal; adaptive design wins grew every year post-close.</td></tr><tr><td data-label="Era"><strong>2024–2025</strong> Instinct AI Breakout &amp; Rack Design</td><td data-label="Core Strategic Shift">Transitioned from discrete GPUs to end-to-end rack-scale AI systems and accelerated open software (ROCm) maturity.</td><td data-label="Defining Products &amp; Architecture">Instinct MI300X / MI325X / MI355X, EPYC 5th Gen (Turin), ZT Systems</td><td data-label="Verified Proof Points">Closed <strong>$4.9B ZT Systems</strong> deal (Apr 2025), retaining rack-scale systems engineers while divesting manufacturing (Q4 2025); Turin reached 540+ public cloud instances.</td></tr><tr><td data-label="Era"><strong>2026+</strong> Helios Rack-Scale, Venice &amp; Superintelligence</td><td data-label="Core Strategic Shift">Ramped rack-scale AI (MI455X + Helios) and 6th Gen EPYC (Venice) at top frontier labs; added spatial AI research and specialized inference silicon.</td><td data-label="Defining Products &amp; Architecture">Instinct MI450/Helios, EPYC Venice/Helion, ROCm 10, World Labs &amp; Taalas</td><td data-label="Verified Proof Points">Record Q3 2026 revenue <strong>$13.4B (+45% YoY)</strong>; Data Center <strong>$8.5B (+97% YoY, 64% of sales)</strong>; Q4 guide <strong>~$17B</strong>; 2027 growth outlook <strong>&gt;80%</strong>.</td></tr></tbody></table></div></div></article><article class="book-card" id="sheet-0-2">  <div class="ch-meta">    <span class="ch-kicker">1 · SUMMARY</span>    <span class="ch-counter">3 / 4</span>  </div>  <h1 class="ch-title">3. Linguistic Fingerprint: Seven Signature Rhetorical Moves</h1>  <div class="prose"><p>Unlike theatrical tech evangelists, Dr. Lisa Su persuades through calm, data-dense engineering authority. When she raises a forecast, Wall Street and hyperscaler boards listen because her language is consistently measured, verifiable, and grounded in customer proof.</p>
+<h3>1. Understated Execution Proof Before Vision</h3>
+<p>Su opens with audited performance rather than grand slogans, letting hard numbers establish credibility before she frames multi-year upside.</p>
+<blockquote><p>&quot;The third quarter was the largest and most profitable in our history as we began ramping our next-generation data center products.&quot; — Q3 2026 Earnings Call</p></blockquote>
+<h3>2. Win-Win Partnership &amp; Open Ecosystem Framing</h3>
+<p>She converts AMD&#x27;s challenger position into an advantage by emphasizing openness, customer choice, and shared economics rather than vendor lock-in.</p>
+<blockquote><p>&quot;I&#x27;m a big believer that partnerships should always be win-win. Part of that means figuring out the motivation of your customer or partner so they&#x27;re motivated to see you be successful as well.&quot; — Dr. Lisa Su</p></blockquote>
+<h3>3. Triangulated Stack Proof (Silicon + Systems + Software)</h3>
+<p>Whenever critics question AMD&#x27;s software readiness, Su answers with concrete three-part proof—chip specs, rack-level deployment, and a named customer software milestone (such as Anthropic bringing up its latest model on MI355X racks in one weekend).</p>
+<h3>4. TCO &amp; Workload-Matching Rationalism</h3>
+<p>Su avoids sweeping ideological claims. She frames competitive battles against both rivals and custom ASICs around measurable <strong>total cost of ownership (TCO)</strong>, performance per watt, performance per dollar, and general-purpose GPU fungibility.</p>
+<h3>5. Calm Candor on Headwinds Paired With Operational Levers</h3>
+<p>She never glosses over soft segments or bottlenecks. She states risks plainly (<em>&quot;demand is higher than supply&quot;</em>, <em>&quot;planning for PC shipments to decline double digits&quot;</em>) and immediately pairs them with concrete operational control—channel inventory discipline and fungible supply reallocation.</p>
+<h3>6. Multi-Generation Horizon Bridging</h3>
+<p>Su links today&#x27;s shipping ramp seamlessly to the next two generations (<em>Venice → MI450/Helios → MI500/MI600</em>), signaling that customer co-design spans 3 to 5 years rather than a single procurement cycle.</p>
+<blockquote><p>&quot;Based on our current visibility, we now expect revenue to grow more than 80% in 2027, which is more than twice the long-term financial model we outlined at our financial analyst day.&quot; — Q3 2026 Earnings Call</p></blockquote>
+<h3>7. Quiet Ambition Anchored in Compute Abundance</h3>
+<p>Beneath her disciplined delivery sits unapologetic technical ambition—calling on teams and customers to dream boldly while AMD supplies the underlying compute engine.</p>
+<blockquote><p>&quot;My goal in life is to make sure all of you have more compute than you ever need.&quot; — Dr. Lisa Su</p></blockquote></div></article><article class="book-card" id="sheet-0-3">  <div class="ch-meta">    <span class="ch-kicker">1 · SUMMARY</span>    <span class="ch-counter">4 / 4</span>  </div>  <h1 class="ch-title">4. Word Choice Calibration and Executive Communication Format</h1>  <div class="prose"><h3>Word Choice Calibration: Say This, Avoid That</h3>
+<div class="table-wrap"><table class="book-table"><thead><tr><th>Dimension</th><th>High-Frequency Lisa Su Phrases</th><th>Anti-Patterns to Eliminate</th></tr></thead><tbody><tr><td data-label="Dimension"><strong>Company Identity</strong></td><td data-label="High-Frequency Lisa Su Phrases">&quot;High-performance and adaptive computing leader,&quot; &quot;end-to-end AI infrastructure,&quot; &quot;open ecosystem partner&quot;</td><td data-label="Anti-Patterns to Eliminate">&quot;Second-source chipmaker,&quot; &quot;low-cost alternative,&quot; &quot;fast follower&quot;</td></tr><tr><td data-label="Dimension"><strong>Competitive Moat</strong></td><td data-label="High-Frequency Lisa Su Phrases">&quot;Leadership performance per watt and per dollar,&quot; &quot;open software stack,&quot; &quot;rack-scale TCO advantage,&quot; &quot;fungibility&quot;</td><td data-label="Anti-Patterns to Eliminate">&quot;Cheaper substitute,&quot; &quot;good enough performance,&quot; &quot;proprietary lock-in&quot;</td></tr><tr><td data-label="Dimension"><strong>Customer Relationships</strong></td><td data-label="High-Frequency Lisa Su Phrases">&quot;Deep customer co-design,&quot; &quot;win-win partnerships,&quot; &quot;jointly planning 3-to-5-year deployments&quot;</td><td data-label="Anti-Patterns to Eliminate">&quot;Transactional vendor sales,&quot; &quot;one-off design wins,&quot; &quot;channel push&quot;</td></tr><tr><td data-label="Dimension"><strong>Execution &amp; Cadence</strong></td><td data-label="High-Frequency Lisa Su Phrases">&quot;Disciplined execution at scale,&quot; &quot;on-track multi-generation roadmap,&quot; &quot;significant operating leverage&quot;</td><td data-label="Anti-Patterns to Eliminate">&quot;Aggressive aspirational targets,&quot; &quot;hoping to catch up,&quot; &quot;one-hit product&quot;</td></tr><tr><td data-label="Dimension"><strong>Software Strategy</strong></td><td data-label="High-Frequency Lisa Su Phrases">&quot;AI-native developer experience,&quot; &quot;ROCm open ecosystem,&quot; &quot;agentic performance tuning (weeks to hours)&quot;</td><td data-label="Anti-Patterns to Eliminate">&quot;Closing the software gap,&quot; &quot;compatibility layer,&quot; &quot;hardware-only play&quot;</td></tr><tr><td data-label="Dimension"><strong>Supply &amp; Headwinds</strong></td><td data-label="High-Frequency Lisa Su Phrases">&quot;Fungible supply chain,&quot; &quot;managing prudently,&quot; &quot;aligning sell-in with sell-through,&quot; &quot;working hand-in-hand with suppliers&quot;</td><td data-label="Anti-Patterns to Eliminate">&quot;Supply chain disruptions,&quot; &quot;macro excuses,&quot; &quot;unforeseen demand drop&quot;</td></tr><tr><td data-label="Dimension"><strong>AI &amp; Compute Framing</strong></td><td data-label="High-Frequency Lisa Su Phrases">&quot;Superintelligence infrastructure,&quot; &quot;agentic workloads as the next killer app for CPUs,&quot; &quot;AI everywhere, for everyone&quot;</td><td data-label="Anti-Patterns to Eliminate">&quot;Short-term AI hype,&quot; &quot;GPU-only workload,&quot; &quot;commodity servers&quot;</td></tr><tr><td data-label="Dimension"><strong>Leadership &amp; Culture</strong></td><td data-label="High-Frequency Lisa Su Phrases">&quot;Run toward the hardest problems,&quot; &quot;leaders are trained, not born,&quot; &quot;every setback holds a lesson&quot;</td><td data-label="Anti-Patterns to Eliminate">&quot;Easy wins,&quot; &quot;hero worship,&quot; &quot;blame-shifting post-mortems&quot;</td></tr></tbody></table></div>
+<h3>Lisa Su&#x27;s Executive Communication Format</h3>
+<ol><li><strong>Lead With Hard Execution Proof, Then Expand the Horizon:</strong> Open board memos and calls with exact revenue, margin, and operating-leverage results before stating forward visibility—credibility earned in the present validates bold multi-year guidance.</li><li><strong>Structure Updates by Segment + Customer Deployment Proof:</strong> Walk systematically through Data Center (CPUs + AI), Client/Gaming, and Embedded, pairing every product milestone with named hyperscaler, frontier-lab, or OEM deployments.</li><li><strong>Name Headwinds Directly and Pair With a Concrete Lever:</strong> Acknowledge soft markets or supply limits calmly in one sentence, followed immediately by the exact operational action (e.g., reallocating fungible wafer capacity, focusing on premium enterprise mix).</li><li><strong>Anchor Competitive Comparisons in Customer TCO:</strong> Never trash competitors; instead quantify performance per watt, memory bandwidth, double-precision throughput, and open-ecosystem flexibility so buyers do the math themselves.</li><li><strong>Run Tight, Specific Engineering Reviews:</strong> Prepare deeply (including weekend senior-team syncs and written pre-read notes) so meetings focus on resolving concrete technical and supply bottlenecks rather than reciting status slides.</li></ol></div></article><article class="book-card" id="sheet-1-0">  <div class="ch-meta">    <span class="ch-kicker">2 · EARNINGS CALL · Q3 2026</span>    <span class="ch-counter">1 / 3</span>  </div>  <h1 class="ch-title">1. Proof Points</h1>  <div class="prose"><div class="meta-strip"><strong>Quarter:</strong> Q3 2026 (ended Sept 26, 2026) · <strong>Reported:</strong> Nov 3, 2026 · <strong>Sources:</strong> AMD Q3 2026 Official Press Release (<code>ir.amd.com</code>), AMD Q3 2026 Earnings Call Transcript (Dr. Lisa Su &amp; CFO Jean Hu).</div>
+<div class="table-wrap"><table class="book-table"><thead><tr><th>Metric</th><th>Verified Result</th><th>Strategic Significance</th></tr></thead><tbody><tr><td data-label="Metric"><strong>Total Revenue</strong></td><td data-label="Verified Result"><strong>$13.4B</strong> ($13,377M; <strong>+16% QoQ, +45% YoY</strong>)</td><td data-label="Strategic Significance">Largest and most profitable quarter in AMD history, exceeding the high end of guidance.</td></tr><tr><td data-label="Metric"><strong>Data Center Revenue</strong></td><td data-label="Verified Result"><strong>$8.5B</strong> ($8,546M; <strong>+27% QoQ, +97% YoY</strong>)</td><td data-label="Strategic Significance">Reached <strong>64% of total revenue</strong> (up from 47% YoY); segment operating income surged <strong>168% YoY to $2.9B</strong> (34% margin).</td></tr><tr><td data-label="Metric"><strong>Helios &amp; Instinct MI450</strong></td><td data-label="Verified Result"><strong>MI455X</strong> volume shipments + first <strong>Helios</strong> racks live</td><td data-label="Strategic Significance"><strong>Anthropic, Meta, Microsoft, OpenAI, and Oracle</strong> running workloads on Helios; HPE/Dell/Lenovo/Supermicro ramping in Q4; <strong>EuroHPC LUMI-AI</strong> picked MI430X (~9× FP64 lead).</td></tr><tr><td data-label="Metric"><strong>EPYC &amp; Agentic CPUs</strong></td><td data-label="Verified Result">Server sales <strong>more than doubled YoY</strong>; <strong>Venice</strong> shipping</td><td data-label="Strategic Significance"><strong>Turin</strong> at <strong>540+ public cloud instances</strong>; <strong>OpenAI</strong> chose Turin for its first custom accelerator; <strong>240+ Venice OEM platforms</strong> (+20% vs. Turin) &amp; <strong>Helion</strong> racks (144 CPUs / ~74K threads).</td></tr><tr><td data-label="Metric"><strong>ROCm 10 &amp; Strategic M&amp;A</strong></td><td data-label="Verified Result"><strong>ROCm 10 + ROCm.AI</strong>; pending <strong>World Labs</strong> &amp; <strong>Taalas</strong> deals</td><td data-label="Strategic Significance">Anthropic brought up its latest model on MI355X in <strong>1 weekend</strong> (1 engineer + Claude); <strong>Dr. Fei-Fei Li</strong> joining as Chief Scientist; Taalas adds low-latency inference silicon.</td></tr><tr><td data-label="Metric"><strong>Margins &amp; EPS</strong></td><td data-label="Verified Result"><strong>56% Non-GAAP / 54% GAAP GM</strong> (+2 ppts YoY); <strong>$2.09 Non-GAAP EPS</strong> (+74% YoY)</td><td data-label="Strategic Significance">Non-GAAP operating income rose <strong>75% YoY to $3.9B</strong> (29% margin, +5 ppts YoY); GAAP EPS <strong>$1.46</strong> reflects $1.1B non-cash customer warrant remeasurement.</td></tr><tr><td data-label="Metric"><strong>Client &amp; Gaming</strong></td><td data-label="Verified Result"><strong>$3.7B (-8% YoY)</strong> — Client <strong>$2.9B (+7% YoY)</strong>; Gaming <strong>$773M (-40% YoY)</strong></td><td data-label="Strategic Significance"><strong>8 of top 10 banks</strong> and <strong>7 of top 10 healthcare/auto</strong> firms use Ryzen PRO; Ryzen AI Max PRO 400 runs 300B-param models locally; gaming reflects late console cycle.</td></tr><tr><td data-label="Metric"><strong>Embedded Segment</strong></td><td data-label="Verified Result"><strong>$1.1B (+29% YoY, +14% QoQ; 41% op margin)</strong></td><td data-label="Strategic Significance">4th straight quarter of accelerating growth; on track for <strong>&gt;$18B in 2026 design wins</strong> (3rd straight record); space-grade Versal &amp; <strong>Kodiak AI</strong> trucks.</td></tr><tr><td data-label="Metric"><strong>Q4 2026 &amp; 2027 Outlook</strong></td><td data-label="Verified Result"><strong>Q4 ~$17.0B ± 3%</strong> (+27% QoQ, +66% YoY; ~55% GM); <strong>2027 growth &gt;80%</strong></td><td data-label="Strategic Significance">Q4 Data Center expected <strong>+50% QoQ</strong>; 2027 forecast is <strong>&gt;2× prior long-term model</strong>, with server revenue doubling and Data Center exceeding <strong>80% of total revenue</strong>.</td></tr></tbody></table></div></div></article><article class="book-card" id="sheet-1-1">  <div class="ch-meta">    <span class="ch-kicker">2 · EARNINGS CALL · Q3 2026</span>    <span class="ch-counter">2 / 3</span>  </div>  <h1 class="ch-title">2. Spoken Pitch</h1>  <div class="prose"><div class="delivery-pill"><span class="delivery-dot" aria-hidden="true"></span>Spoken Script · ~2.8 min (419 words)</div><p>Good afternoon, everyone. The third quarter of 2026 was the largest and most profitable quarter in AMD&#x27;s history as we began ramping our next-generation data center products.</p>
+<p>Revenue grew <strong>45% year over year to a record $13.4 billion</strong>, exceeding the high end of our guidance. Even more importantly, earnings grew faster than revenue—<strong>non-GAAP operating income rose 75% to $3.9 billion</strong>, operating margin expanded five points to <strong>29%</strong>, and <strong>non-GAAP EPS climbed 74% to $2.09</strong>.</p>
+<p>Our business mix is transforming rapidly. <strong>Data Center revenue nearly doubled—up 97% year over year to $8.5 billion</strong>—contributing <strong>64% of total revenue</strong>, up from 47% a year ago, with segment operating income jumping <strong>168% to $2.9 billion</strong>.</p>
+<p>In server CPUs, both cloud and enterprise sales more than doubled year over year. <strong>Turin</strong> is now deployed across <strong>540+ public cloud instances</strong>, and <strong>personal and enterprise agents are quickly becoming the next killer app for CPUs</strong>—illustrated by Meta&#x27;s Muse and OpenAI&#x27;s Dots, alongside <strong>OpenAI selecting Turin</strong> as the host CPU for its first custom accelerator. Meanwhile, <strong>6th Gen EPYC &quot;Venice&quot;</strong> began revenue shipments with <strong>over 240 OEM platforms</strong>, and our new <strong>Helion</strong> reference rack packs up to 144 Venice processors for industry-leading agent density.</p>
+<p>In Data Center AI, we reached a major milestone—shipping <strong>Instinct MI455X in volume</strong> and bringing our first <strong>Helios</strong> rack-scale systems online at <strong>Anthropic, Meta, Microsoft, OpenAI, and Oracle Cloud Infrastructure</strong>. In supercomputing, <strong>EuroHPC selected MI430X</strong> and Venice for <strong>LUMI-AI</strong>.</p>
+<p>On software, <strong>ROCm 10 and ROCm.AI</strong> turn weeks of tuning into hours—proven when <strong>Anthropic used Claude with a single engineer to bring up its latest model on MI355X racks over one weekend</strong>. We also announced agreements to acquire <strong>World Labs</strong>, bringing <strong>Dr. Fei-Fei Li</strong> as Chief Scientist, and <strong>Taalas</strong> for ultra-low-latency inference silicon.</p>
+<p>Elsewhere, <strong>Embedded grew 29% to $1.1 billion</strong> at a <strong>41% operating margin</strong>, tracking <strong>over $18 billion in 2026 design wins</strong>. In <strong>Client</strong>, revenue grew <strong>7% to $2.9 billion</strong> led by commercial Ryzen PRO; while we are managing prudently for a softer PC market in 2027, our <strong>supply chain is fungible</strong> across PCs and Data Center.</p>
+<p>Looking ahead, we guide <strong>Q4 revenue to approximately $17 billion</strong>, up 66% year over year, with Data Center surging roughly 50% sequentially. Based on our current visibility and secured supply, we now expect <strong>2027 revenue to grow more than 80%</strong>—more than twice our prior long-term model—with <strong>Data Center exceeding 80% of total revenue</strong> and earnings growing even faster.</p>
+<p>Thank you.</p></div></article><article class="book-card" id="sheet-1-2">  <div class="ch-meta">    <span class="ch-kicker">2 · EARNINGS CALL · Q3 2026</span>    <span class="ch-counter">3 / 3</span>  </div>  <h1 class="ch-title">3. Word Choices &amp; Style</h1>  <div class="prose"><div class="table-wrap"><table class="book-table"><thead><tr><th>Exact Phrase Used in the Pitch</th><th>Lisa Su Style Technique</th><th>Why It Works in Executive Rooms</th></tr></thead><tbody><tr><td data-label="Exact Phrase Used in the Pitch"><em>&quot;the largest and most profitable quarter in AMD&#x27;s history as we began ramping our next-generation data center products&quot;</em></td><td data-label="Lisa Su Style Technique"><strong>Execution-First Anchor</strong></td><td data-label="Why It Works in Executive Rooms">Grounds the room in verified record scale while framing Q3 as the <em>starting line</em> of the next ramp, not the peak.</td></tr><tr><td data-label="Exact Phrase Used in the Pitch"><em>&quot;earnings grew faster than revenue—non-GAAP operating income rose 75% to $3.9 billion&quot;</em></td><td data-label="Lisa Su Style Technique"><strong>Operating-Leverage Proof</strong></td><td data-label="Why It Works in Executive Rooms">Answers institutional margin skepticism directly by proving that Data Center scale expands profitability faster than sales.</td></tr><tr><td data-label="Exact Phrase Used in the Pitch"><em>&quot;personal and enterprise agents are quickly becoming the next killer app for CPUs&quot;</em></td><td data-label="Lisa Su Style Technique"><strong>Second-Order Workload Reframe</strong></td><td data-label="Why It Works in Executive Rooms">Expands Wall Street&#x27;s thesis beyond GPUs—showing why agentic AI drives a structural multi-year EPYC supercycle.</td></tr><tr><td data-label="Exact Phrase Used in the Pitch"><em>&quot;bringing our first Helios rack-scale systems online at Anthropic, Meta, Microsoft, OpenAI, and Oracle&quot;</em></td><td data-label="Lisa Su Style Technique"><strong>Named Tier-1 Validation Stack</strong></td><td data-label="Why It Works in Executive Rooms">Eliminates &quot;second-source&quot; doubts in one sentence by naming five marquee frontier labs and clouds already in production.</td></tr><tr><td data-label="Exact Phrase Used in the Pitch"><em>&quot;Anthropic used Claude with a single engineer to bring up its latest model on MI355X racks over one weekend&quot;</em></td><td data-label="Lisa Su Style Technique"><strong>Concrete Software-Moat Proof</strong></td><td data-label="Why It Works in Executive Rooms">Disarms the #1 bear thesis against AMD (ROCm vs. CUDA) using an unforgettable third-party developer proof point.</td></tr><tr><td data-label="Exact Phrase Used in the Pitch"><em>&quot;while we are managing prudently for a softer PC market in 2027, our supply chain is fungible&quot;</em></td><td data-label="Lisa Su Style Technique"><strong>Candid Headwind + Operational Lever</strong></td><td data-label="Why It Works in Executive Rooms">Builds trust through plainspoken realism on PC softness while immediately turning it into upside wafer allocation for Data Center.</td></tr><tr><td data-label="Exact Phrase Used in the Pitch"><em>&quot;Based on our current visibility and secured supply, we now expect 2027 revenue to grow more than 80%&quot;</em></td><td data-label="Lisa Su Style Technique"><strong>Visibility-Backed Bold Guidance</strong></td><td data-label="Why It Works in Executive Rooms">Delivers an extraordinary forecast in calm, supply-verified language so institutional investors treat it as disciplined rather than hype.</td></tr><tr><td data-label="Exact Phrase Used in the Pitch"><em>&quot;more than twice our prior long-term model—with Data Center exceeding 80% of total revenue&quot;</em></td><td data-label="Lisa Su Style Technique"><strong>Structural Mix Benchmark</strong></td><td data-label="Why It Works in Executive Rooms">Quantifies AMD&#x27;s complete business-model transformation against management&#x27;s own prior Analyst Day yardstick.</td></tr></tbody></table></div></div></article>
+  </main>
+
+  <footer class="bottom-bar">
+    <div class="bottom-inner" id="foot-0-0">  <span class="nav-btn is-disabled">← Prev</span>  <div class="nav-center">    <div class="nav-count">1 / 4</div>    <div class="nav-dots"><label class="dot is-cur" for="p-0-0" aria-label="Page 1"></label><label class="dot" for="p-0-1" aria-label="Page 2"></label><label class="dot" for="p-0-2" aria-label="Page 3"></label><label class="dot" for="p-0-3" aria-label="Page 4"></label></div>  </div>  <label class="nav-btn is-next" for="p-0-1">Next →</label></div><div class="bottom-inner" id="foot-0-1">  <label class="nav-btn" for="p-0-0">← Prev</label>  <div class="nav-center">    <div class="nav-count">2 / 4</div>    <div class="nav-dots"><label class="dot" for="p-0-0" aria-label="Page 1"></label><label class="dot is-cur" for="p-0-1" aria-label="Page 2"></label><label class="dot" for="p-0-2" aria-label="Page 3"></label><label class="dot" for="p-0-3" aria-label="Page 4"></label></div>  </div>  <label class="nav-btn is-next" for="p-0-2">Next →</label></div><div class="bottom-inner" id="foot-0-2">  <label class="nav-btn" for="p-0-1">← Prev</label>  <div class="nav-center">    <div class="nav-count">3 / 4</div>    <div class="nav-dots"><label class="dot" for="p-0-0" aria-label="Page 1"></label><label class="dot" for="p-0-1" aria-label="Page 2"></label><label class="dot is-cur" for="p-0-2" aria-label="Page 3"></label><label class="dot" for="p-0-3" aria-label="Page 4"></label></div>  </div>  <label class="nav-btn is-next" for="p-0-3">Next →</label></div><div class="bottom-inner" id="foot-0-3">  <label class="nav-btn" for="p-0-2">← Prev</label>  <div class="nav-center">    <div class="nav-count">4 / 4</div>    <div class="nav-dots"><label class="dot" for="p-0-0" aria-label="Page 1"></label><label class="dot" for="p-0-1" aria-label="Page 2"></label><label class="dot" for="p-0-2" aria-label="Page 3"></label><label class="dot is-cur" for="p-0-3" aria-label="Page 4"></label></div>  </div>  <label class="nav-btn is-next" for="p-1-0">Earnings →</label></div><div class="bottom-inner" id="foot-1-0">  <label class="nav-btn" for="p-0-3">← Summary</label>  <div class="nav-center">    <div class="nav-count">1 / 3</div>    <div class="nav-dots"><label class="dot is-cur" for="p-1-0" aria-label="Page 1"></label><label class="dot" for="p-1-1" aria-label="Page 2"></label><label class="dot" for="p-1-2" aria-label="Page 3"></label></div>  </div>  <label class="nav-btn is-next" for="p-1-1">Next →</label></div><div class="bottom-inner" id="foot-1-1">  <label class="nav-btn" for="p-1-0">← Prev</label>  <div class="nav-center">    <div class="nav-count">2 / 3</div>    <div class="nav-dots"><label class="dot" for="p-1-0" aria-label="Page 1"></label><label class="dot is-cur" for="p-1-1" aria-label="Page 2"></label><label class="dot" for="p-1-2" aria-label="Page 3"></label></div>  </div>  <label class="nav-btn is-next" for="p-1-2">Next →</label></div><div class="bottom-inner" id="foot-1-2">  <label class="nav-btn" for="p-1-1">← Prev</label>  <div class="nav-center">    <div class="nav-count">3 / 3</div>    <div class="nav-dots"><label class="dot" for="p-1-0" aria-label="Page 1"></label><label class="dot" for="p-1-1" aria-label="Page 2"></label><label class="dot is-cur" for="p-1-2" aria-label="Page 3"></label></div>  </div>  <label class="nav-btn is-next" for="p-0-0">Summary →</label></div>
+  </footer>
+</div>
+
+<!-- Optional Progressive Enhancement (Swipe, Arrow Keys, Scroll-to-Top & Persistence when JS is allowed;
+     100% of tabs, chapter pills, Prev/Next, Aa drawer, themes, fonts & text sizes work with ZERO JS!) -->
+<script>
+(function(){
+  var IDS = ["p-0-0", "p-0-1", "p-0-2", "p-0-3", "p-1-0", "p-1-1", "p-1-2"];
+  var KEY = "lisa_su_digital_book_css_v1";
+  var groups = ["book_page", "book_theme", "book_font", "book_size"];
+
+  function saveState(){
+    try {
+      var data = {};
+      groups.forEach(function(g){
+        var el = document.querySelector('input[name="'+g+'"]:checked');
+        if(el) data[g] = el.id;
+      });
+      localStorage.setItem(KEY, JSON.stringify(data));
+    } catch(e) {}
+  }
+
+  function restoreState(){
+    try {
+      var raw = localStorage.getItem(KEY);
+      if(!raw) return;
+      var data = JSON.parse(raw);
+      groups.forEach(function(g){
+        if(data[g]){
+          var el = document.getElementById(data[g]);
+          if(el) el.checked = true;
+        }
+      });
+    } catch(e) {}
+  }
+
+  function syncThemeMeta(){
+    var meta = document.getElementById("meta-theme");
+    if(!meta) return;
+    if(document.getElementById("theme-night").checked) meta.setAttribute("content", "#0D1117");
+    else if(document.getElementById("theme-crisp").checked) meta.setAttribute("content", "#F1F3F4");
+    else meta.setAttribute("content", "#EDE9DF");
+  }
+
+  function goDelta(delta){
+    var cur = document.querySelector('input[name="book_page"]:checked');
+    if(!cur) return;
+    var idx = IDS.indexOf(cur.id);
+    if(idx === -1) return;
+    var nxt = idx + delta;
+    if(nxt < 0 || nxt >= IDS.length) return;
+    var target = document.getElementById(IDS[nxt]);
+    if(target){
+      target.checked = true;
+      saveState();
+      window.scrollTo({top: 0, behavior: "smooth"});
+    }
+  }
+
+  restoreState();
+  syncThemeMeta();
+
+  document.querySelectorAll('input[name="book_page"]').forEach(function(inp){
+    inp.addEventListener("change", function(){
+      saveState();
+      window.scrollTo({top: 0, behavior: "smooth"});
+    });
+  });
+
+  document.querySelectorAll('input[name="book_theme"], input[name="book_font"], input[name="book_size"]').forEach(function(inp){
+    inp.addEventListener("change", function(){
+      saveState();
+      syncThemeMeta();
+    });
+  });
+
+  document.addEventListener("keydown", function(e){
+    if(e.key === "ArrowRight") goDelta(1);
+    else if(e.key === "ArrowLeft") goDelta(-1);
+  });
+
+  var sx = 0, sy = 0;
+  var stage = document.getElementById("swipeStage");
+  if(stage){
+    stage.addEventListener("touchstart", function(e){
+      if(e.touches.length === 1){ sx = e.touches[0].clientX; sy = e.touches[0].clientY; }
+    }, {passive: true});
+    stage.addEventListener("touchend", function(e){
+      if(!e.changedTouches.length) return;
+      var dx = e.changedTouches[0].clientX - sx;
+      var dy = e.changedTouches[0].clientY - sy;
+      if(Math.abs(dx) >= 60 && Math.abs(dx) > Math.abs(dy) * 1.5){
+        goDelta(dx < 0 ? 1 : -1);
+      }
+    }, {passive: true});
+  }
+})();
+</script>
+</body>
+</html>

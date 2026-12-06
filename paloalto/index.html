@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Nikesh Arora Digital Book">
+<meta name="theme-color" content="#EDE9DF" id="meta-theme">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20128%20128%22%3E%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2228%22%20fill%3D%22%231E293B%22/%3E%3Crect%20x%3D%2222%22%20y%3D%2220%22%20width%3D%2284%22%20height%3D%2288%22%20rx%3D%2210%22%20fill%3D%22%23FBF9F4%22/%3E%3Crect%20x%3D%2222%22%20y%3D%2220%22%20width%3D%2216%22%20height%3D%2288%22%20rx%3D%224%22%20fill%3D%22%23C2410C%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2238%22%20width%3D%2246%22%20height%3D%228%22%20rx%3D%224%22%20fill%3D%22%231E293B%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2256%22%20width%3D%2238%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%2364748B%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2270%22%20width%3D%2242%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%2364748B%22/%3E%3Ccircle%20cx%3D%2288%22%20cy%3D%2292%22%20r%3D%227%22%20fill%3D%22%231E293B%22/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20128%20128%22%3E%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2228%22%20fill%3D%22%231E293B%22/%3E%3Crect%20x%3D%2222%22%20y%3D%2220%22%20width%3D%2284%22%20height%3D%2288%22%20rx%3D%2210%22%20fill%3D%22%23FBF9F4%22/%3E%3Crect%20x%3D%2222%22%20y%3D%2220%22%20width%3D%2216%22%20height%3D%2288%22%20rx%3D%224%22%20fill%3D%22%23C2410C%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2238%22%20width%3D%2246%22%20height%3D%228%22%20rx%3D%224%22%20fill%3D%22%231E293B%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2256%22%20width%3D%2238%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%2364748B%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2270%22%20width%3D%2242%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%2364748B%22/%3E%3Ccircle%20cx%3D%2288%22%20cy%3D%2292%22%20r%3D%227%22%20fill%3D%22%231E293B%22/%3E%3C/svg%3E">
+<title>Nikesh Arora Digital Book — Summary &amp; Q1 FY27</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+  background: #EDE9DF;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Visually hidden state inputs — iOS WKWebView safe (never display:none, never horizontal scroll) */
+.state-input {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  overflow: hidden;
+  border: 0;
+}
+
+/* Base Theme Variables (Paper Default) */
+.book-app {
+  --desk: #EDE9DF;
+  --paper: #FBF9F4;
+  --elev: #F4EFE4;
+  --chrome: rgba(251, 249, 244, 0.96);
+  --ink: #1B2028;
+  --ink2: #4B5563;
+  --muted: #6B7280;
+  --border: #E2DACB;
+  --bstrong: #CFC5B2;
+  --shadow: 0 8px 26px rgba(27, 32, 40, 0.07), 0 1px 2px rgba(27, 32, 40, 0.05);
+  --code: rgba(30, 41, 59, 0.07);
+  --rfont: Charter, "Bitstream Charter", "Iowan Old Style", Georgia, Cambria, serif;
+  --ufont: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --rsize: 17.5px;
+  --accent: #1E293B;
+  --asoft: rgba(30, 41, 59, 0.09);
+  --aborder: rgba(30, 41, 59, 0.25);
+  --acontrast: #FFFFFF;
+
+  min-height: 100vh;
+  background: var(--desk);
+  color: var(--ink);
+  font-family: var(--ufont);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Pure-CSS Theme State Overrides */
+#theme-crisp:checked ~ .book-app {
+  --desk: #F1F3F4;
+  --paper: #FFFFFF;
+  --elev: #F8F9FA;
+  --chrome: rgba(255, 255, 255, 0.96);
+  --ink: #111827;
+  --ink2: #374151;
+  --muted: #6B7280;
+  --border: #E5E7EB;
+  --bstrong: #D1D5DB;
+  --code: #F3F4F6;
+}
+
+#theme-night:checked ~ .book-app {
+  --desk: #0D1117;
+  --paper: #161B22;
+  --elev: #1D242E;
+  --chrome: rgba(22, 27, 34, 0.96);
+  --ink: #E6EDF3;
+  --ink2: #C9D1D9;
+  --muted: #8B949E;
+  --border: #30363D;
+  --bstrong: #484F58;
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --code: rgba(230, 237, 243, 0.09);
+}
+
+/* Pure-CSS Font & Size State Overrides */
+#font-sans:checked ~ .book-app {
+  --rfont: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+#size-s:checked ~ .book-app { --rsize: 15.5px; }
+#size-m:checked ~ .book-app { --rsize: 17.5px; }
+#size-l:checked ~ .book-app { --rsize: 19.5px; }
+#size-xl:checked ~ .book-app { --rsize: 21.5px; }
+
+/* Highlight active Aa setting pills via pure CSS */
+#theme-paper:checked ~ .book-app .lbl-theme-paper,
+#theme-crisp:checked ~ .book-app .lbl-theme-crisp,
+#theme-night:checked ~ .book-app .lbl-theme-night,
+#font-serif:checked ~ .book-app .lbl-font-serif,
+#font-sans:checked ~ .book-app .lbl-font-sans,
+#size-s:checked ~ .book-app .lbl-size-s,
+#size-m:checked ~ .book-app .lbl-size-m,
+#size-l:checked ~ .book-app .lbl-size-l,
+#size-xl:checked ~ .book-app .lbl-size-xl {
+  background: var(--accent);
+  color: var(--acontrast);
+  border-color: var(--accent);
+}
+
+/* Mobile Aa Drawer Toggle via Pure CSS Checkbox */
+#aa-open:checked ~ .book-app .settings-drawer { display: block; }
+#aa-open:checked ~ .book-app .aa-backdrop { display: block; }
+#aa-open:checked ~ .book-app .aa-btn {
+  background: var(--accent);
+  color: var(--acontrast);
+  border-color: var(--accent);
+}
+
+label {
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+label > * {
+  pointer-events: none;
+}
+
+/* Sticky Masthead */
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--chrome);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.mast-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 10px 14px 10px;
+}
+
+.mast-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brand-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--accent);
+  color: var(--acontrast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+
+.brand-text { min-width: 0; }
+
+.brand-title {
+  font-size: 15.5px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.brand-sub {
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.aa-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--bstrong);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+}
+
+/* 2-Tab Segmented Bar with Numbered Badges */
+.tab-bar {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 8px;
+}
+
+.tab-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--elev);
+  color: var(--ink2);
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: all 0.16s;
+}
+
+.tab-num {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: var(--border);
+  color: var(--ink2);
+  font-size: 11.5px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Pure-CSS Aa Drawer + Tap-Outside Backdrop */
+.aa-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(15, 23, 42, 0.22);
+}
+
+.drawer-anchor {
+  position: relative;
+  max-width: 860px;
+  margin: 0 auto;
+  z-index: 60;
+}
+
+.settings-drawer {
+  display: none;
+  position: fixed;
+  right: 14px;
+  top: 56px;
+  z-index: 65;
+  width: 282px;
+  background: var(--paper);
+  border: 1px solid var(--bstrong);
+  border-radius: 14px;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.22);
+  padding: 14px;
+}
+
+.drawer-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.drawer-title {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+}
+
+.drawer-close {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--asoft);
+}
+
+.set-group { margin-bottom: 12px; }
+.set-group:last-child { margin-bottom: 0; }
+.set-label {
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.seg { display: grid; gap: 6px; }
+.seg-2 { grid-template-columns: repeat(2, 1fr); }
+.seg-3 { grid-template-columns: repeat(3, 1fr); }
+.seg-4 { grid-template-columns: repeat(4, 1fr); }
+
+.seg-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 6px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--elev);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink2);
+}
+
+/* Scrollable Chapter Pills (Only active tab's strip is shown) */
+.pills-bar {
+  display: none;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 10px 14px 4px;
+  gap: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.pills-bar::-webkit-scrollbar { display: none; }
+
+.pill-btn {
+  flex-shrink: 0;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--paper);
+  color: var(--ink2);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+
+/* Main Book Stage (ONLY active .book-card displays!) */
+.stage {
+  max-width: 860px;
+  margin: 8px auto 0;
+  padding: 0 14px calc(92px + env(safe-area-inset-bottom));
+}
+
+.book-card {
+  display: none;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-top: 3.5px solid var(--accent);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 20px 18px 24px;
+  min-height: 60vh;
+}
+@media (min-width: 641px) {
+  .book-card { padding: 30px 36px 36px; }
+}
+
+.ch-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.ch-kicker {
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--accent);
+}
+
+.ch-counter {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--elev);
+  border: 1px solid var(--border);
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
+.ch-title {
+  margin: 0 0 16px;
+  font-family: var(--ufont);
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+@media (min-width: 641px) {
+  .ch-title { font-size: 27px; }
+}
+
+/* Editorial Prose */
+.prose {
+  font-family: var(--rfont);
+  font-size: var(--rsize);
+  line-height: 1.72;
+  color: var(--ink);
+}
+.prose p { margin: 0 0 1em; }
+.prose p:last-child { margin-bottom: 0; }
+.prose h3 {
+  font-family: var(--ufont);
+  font-size: calc(var(--rsize) * 0.96);
+  font-weight: 800;
+  line-height: 1.3;
+  margin: 1.35em 0 0.5em;
+  padding-left: 10px;
+  border-left: 3px solid var(--accent);
+  color: var(--ink);
+}
+.prose h3:first-child { margin-top: 0.1em; }
+.prose strong { font-weight: 700; }
+.prose code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.86em;
+  background: var(--code);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+.prose ul, .prose ol { margin: 0.4em 0 1em; padding-left: 1.35em; }
+.prose li { margin-bottom: 0.48em; }
+.prose blockquote {
+  margin: 0.85em 0 1.05em;
+  padding: 12px 14px;
+  border-left: 3px solid var(--accent);
+  background: var(--asoft);
+  border-radius: 0 10px 10px 0;
+  font-style: italic;
+  font-size: calc(var(--rsize) * 0.94);
+  line-height: 1.58;
+}
+.prose blockquote p { margin: 0; }
+
+.meta-strip {
+  font-family: var(--ufont);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink2);
+  background: var(--elev);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 10px;
+  padding: 10px 13px;
+  margin: 0 0 16px;
+}
+
+.delivery-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--ufont);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--asoft);
+  border: 1px solid var(--aborder);
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin: 0 0 14px;
+}
+.delivery-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* Responsive Tables -> Stacked Mobile Cards on <= 640px */
+.table-wrap { margin: 14px 0 18px; font-family: var(--ufont); }
+.book-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.book-table thead th {
+  background: var(--asoft);
+  color: var(--accent);
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-align: left;
+  padding: 11px 13px;
+  border-bottom: 1px solid var(--aborder);
+}
+.book-table tbody td {
+  padding: 11px 13px;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink);
+}
+.book-table tbody tr:last-child td { border-bottom: none; }
+
+@media (max-width: 640px) {
+  .book-table, .book-table tbody, .book-table tr, .book-table td {
+    display: block;
+    width: 100%;
+  }
+  .book-table {
+    border: none;
+    background: transparent;
+    border-radius: 0;
+    overflow: visible;
+  }
+  .book-table thead { display: none; }
+  .book-table tbody tr {
+    background: var(--elev);
+    border: 1px solid var(--border);
+    border-left: 3.5px solid var(--accent);
+    border-radius: 13px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+  .book-table tbody tr:last-child { margin-bottom: 0; }
+  .book-table tbody td {
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--border);
+    font-size: calc(var(--rsize) * 0.88);
+    line-height: 1.5;
+  }
+  .book-table tbody td:first-child {
+    padding-top: 0;
+    font-size: calc(var(--rsize) * 0.94);
+    font-weight: 700;
+  }
+  .book-table tbody td:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+  .book-table tbody td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 10.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    margin-bottom: 3px;
+  }
+}
+
+/* Fixed Thumb-Zone Bottom Bar (Only active page's bar displays!) */
+.bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 45;
+  background: var(--chrome);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+  padding: 9px 14px calc(9px + env(safe-area-inset-bottom));
+}
+
+.bottom-inner {
+  display: none;
+  max-width: 860px;
+  margin: 0 auto;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8.5px 15px;
+  border-radius: 11px;
+  border: 1px solid var(--bstrong);
+  background: var(--paper);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+  justify-self: start;
+  white-space: nowrap;
+}
+
+.nav-btn.is-next {
+  justify-self: end;
+  background: var(--accent);
+  color: var(--acontrast);
+  border-color: var(--accent);
+}
+
+.nav-btn.is-disabled {
+  opacity: 0.36;
+  cursor: default;
+}
+
+.nav-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav-count {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.nav-dots {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--bstrong);
+  display: inline-block;
+}
+
+.dot.is-cur {
+  width: 16px;
+  background: var(--accent);
+}
+
+/* ================================================================
+   GENERATED PURE-CSS STATE MACHINE SELECTORS (ZERO JS REQUIRED!)
+   ================================================================ */
+#p-0-0:checked ~ .book-app,
+#p-0-1:checked ~ .book-app,
+#p-0-2:checked ~ .book-app,
+#p-0-3:checked ~ .book-app { --accent: #1E293B; --asoft: rgba(30, 41, 59, 0.09); --aborder: rgba(30, 41, 59, 0.25); --acontrast: #FFFFFF; }
+#theme-night:checked ~ #p-0-0:checked ~ .book-app,
+#theme-night:checked ~ #p-0-1:checked ~ .book-app,
+#theme-night:checked ~ #p-0-2:checked ~ .book-app,
+#theme-night:checked ~ #p-0-3:checked ~ .book-app { --accent: #94A3B8; --asoft: rgba(148, 163, 184, 0.14); --aborder: rgba(148, 163, 184, 0.34); --acontrast: #0D1117; }
+#p-0-0:checked ~ .book-app .tab-lbl-0,
+#p-0-1:checked ~ .book-app .tab-lbl-0,
+#p-0-2:checked ~ .book-app .tab-lbl-0,
+#p-0-3:checked ~ .book-app .tab-lbl-0 { background: var(--paper); color: var(--ink); border: 1.5px solid var(--accent); box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+#p-0-0:checked ~ .book-app .tab-lbl-0 .tab-num,
+#p-0-1:checked ~ .book-app .tab-lbl-0 .tab-num,
+#p-0-2:checked ~ .book-app .tab-lbl-0 .tab-num,
+#p-0-3:checked ~ .book-app .tab-lbl-0 .tab-num { background: var(--accent); color: var(--acontrast); }
+#p-0-0:checked ~ .book-app .pills-tab-0,
+#p-0-1:checked ~ .book-app .pills-tab-0,
+#p-0-2:checked ~ .book-app .pills-tab-0,
+#p-0-3:checked ~ .book-app .pills-tab-0 { display: flex; }
+#p-0-0:checked ~ .book-app #sheet-0-0 { display: block; }
+#p-0-0:checked ~ .book-app #foot-0-0 { display: grid; }
+#p-0-0:checked ~ .book-app .pill-0-0 { background: var(--accent); color: var(--acontrast); border-color: var(--accent); font-weight: 700; }
+#p-0-1:checked ~ .book-app #sheet-0-1 { display: block; }
+#p-0-1:checked ~ .book-app #foot-0-1 { display: grid; }
+#p-0-1:checked ~ .book-app .pill-0-1 { background: var(--accent); color: var(--acontrast); border-color: var(--accent); font-weight: 700; }
+#p-0-2:checked ~ .book-app #sheet-0-2 { display: block; }
+#p-0-2:checked ~ .book-app #foot-0-2 { display: grid; }
+#p-0-2:checked ~ .book-app .pill-0-2 { background: var(--accent); color: var(--acontrast); border-color: var(--accent); font-weight: 700; }
+#p-0-3:checked ~ .book-app #sheet-0-3 { display: block; }
+#p-0-3:checked ~ .book-app #foot-0-3 { display: grid; }
+#p-0-3:checked ~ .book-app .pill-0-3 { background: var(--accent); color: var(--acontrast); border-color: var(--accent); font-weight: 700; }
+#p-1-0:checked ~ .book-app,
+#p-1-1:checked ~ .book-app,
+#p-1-2:checked ~ .book-app { --accent: #C2410C; --asoft: rgba(194, 65, 12, 0.09); --aborder: rgba(194, 65, 12, 0.28); --acontrast: #FFFFFF; }
+#theme-night:checked ~ #p-1-0:checked ~ .book-app,
+#theme-night:checked ~ #p-1-1:checked ~ .book-app,
+#theme-night:checked ~ #p-1-2:checked ~ .book-app { --accent: #FB923C; --asoft: rgba(251, 146, 60, 0.14); --aborder: rgba(251, 146, 60, 0.36); --acontrast: #0D1117; }
+#p-1-0:checked ~ .book-app .tab-lbl-1,
+#p-1-1:checked ~ .book-app .tab-lbl-1,
+#p-1-2:checked ~ .book-app .tab-lbl-1 { background: var(--paper); color: var(--ink); border: 1.5px solid var(--accent); box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+#p-1-0:checked ~ .book-app .tab-lbl-1 .tab-num,
+#p-1-1:checked ~ .book-app .tab-lbl-1 .tab-num,
+#p-1-2:checked ~ .book-app .tab-lbl-1 .tab-num { background: var(--accent); color: var(--acontrast); }
+#p-1-0:checked ~ .book-app .pills-tab-1,
+#p-1-1:checked ~ .book-app .pills-tab-1,
+#p-1-2:checked ~ .book-app .pills-tab-1 { display: flex; }
+#p-1-0:checked ~ .book-app #sheet-1-0 { display: block; }
+#p-1-0:checked ~ .book-app #foot-1-0 { display: grid; }
+#p-1-0:checked ~ .book-app .pill-1-0 { background: var(--accent); color: var(--acontrast); border-color: var(--accent); font-weight: 700; }
+#p-1-1:checked ~ .book-app #sheet-1-1 { display: block; }
+#p-1-1:checked ~ .book-app #foot-1-1 { display: grid; }
+#p-1-1:checked ~ .book-app .pill-1-1 { background: var(--accent); color: var(--acontrast); border-color: var(--accent); font-weight: 700; }
+#p-1-2:checked ~ .book-app #sheet-1-2 { display: block; }
+#p-1-2:checked ~ .book-app #foot-1-2 { display: grid; }
+#p-1-2:checked ~ .book-app .pill-1-2 { background: var(--accent); color: var(--acontrast); border-color: var(--accent); font-weight: 700; }
+
+.shelf-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--bstrong);
+  background: var(--elev);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  flex-shrink: 0;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.shelf-back:active { opacity: 0.72; }
+.mast-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+</style>
+</head>
+<body>
+<input class="state-input" type="radio" name="book_theme" id="theme-paper" checked>
+<input class="state-input" type="radio" name="book_theme" id="theme-crisp">
+<input class="state-input" type="radio" name="book_theme" id="theme-night">
+<input class="state-input" type="radio" name="book_font" id="font-serif" checked>
+<input class="state-input" type="radio" name="book_font" id="font-sans">
+<input class="state-input" type="radio" name="book_size" id="size-s">
+<input class="state-input" type="radio" name="book_size" id="size-m" checked>
+<input class="state-input" type="radio" name="book_size" id="size-l">
+<input class="state-input" type="radio" name="book_size" id="size-xl">
+<input class="state-input" type="checkbox" id="aa-open">
+<input class="state-input" type="radio" name="book_page" id="p-0-0" checked>
+<input class="state-input" type="radio" name="book_page" id="p-0-1">
+<input class="state-input" type="radio" name="book_page" id="p-0-2">
+<input class="state-input" type="radio" name="book_page" id="p-0-3">
+<input class="state-input" type="radio" name="book_page" id="p-1-0">
+<input class="state-input" type="radio" name="book_page" id="p-1-1">
+<input class="state-input" type="radio" name="book_page" id="p-1-2">
+
+<div class="book-app" id="bookApp">
+  <label class="aa-backdrop" for="aa-open" aria-label="Close display settings"></label>
+
+  <header class="masthead">
+    <div class="mast-inner">
+      <div class="mast-top">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          </div>
+          <div class="brand-text">
+            <div class="brand-title">Nikesh Arora Digital Book</div>
+            <div class="brand-sub">Updated Dec 5, 2026 · Tab 2 auto-refreshes weekly</div>
+          </div>
+        </div>
+        <div class="mast-actions"><a class="shelf-back" href="../" aria-label="Back to Executive Shelf">← Shelf</a><label class="aa-btn" for="aa-open" aria-label="Reader settings">Aa</label></div>
+      </div>
+      <div class="tab-bar" role="tablist">
+        <label class="tab-btn tab-lbl-0" for="p-0-0"><span class="tab-num">1</span><span>Summary</span></label><label class="tab-btn tab-lbl-1" for="p-1-0"><span class="tab-num">2</span><span>Earnings · Q1 FY27</span></label>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-anchor">
+    <div class="settings-drawer" role="dialog" aria-label="Display settings">
+      <div class="drawer-head">
+        <span class="drawer-title">Reader Display</span>
+        <label class="drawer-close" for="aa-open">Done</label>
+      </div>
+      <div class="set-group">
+        <div class="set-label">Theme</div>
+        <div class="seg seg-3">
+          <label class="seg-btn lbl-theme-paper" for="theme-paper">Paper</label>
+          <label class="seg-btn lbl-theme-crisp" for="theme-crisp">Crisp</label>
+          <label class="seg-btn lbl-theme-night" for="theme-night">Night</label>
+        </div>
+      </div>
+      <div class="set-group">
+        <div class="set-label">Typeface</div>
+        <div class="seg seg-2">
+          <label class="seg-btn lbl-font-serif" for="font-serif">Serif</label>
+          <label class="seg-btn lbl-font-sans" for="font-sans">Sans</label>
+        </div>
+      </div>
+      <div class="set-group">
+        <div class="set-label">Text Size</div>
+        <div class="seg seg-4">
+          <label class="seg-btn lbl-size-s" for="size-s">S</label>
+          <label class="seg-btn lbl-size-m" for="size-m">M</label>
+          <label class="seg-btn lbl-size-l" for="size-l">L</label>
+          <label class="seg-btn lbl-size-xl" for="size-xl">XL</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="pills-bar pills-tab-0" aria-label="1 Summary chapters"><label class="pill-btn pill-0-0" for="p-0-0">Business Thinking</label><label class="pill-btn pill-0-1" for="p-0-1">Strategic Evolution Arc</label><label class="pill-btn pill-0-2" for="p-0-2">7 Rhetorical Moves</label><label class="pill-btn pill-0-3" for="p-0-3">Word Choice &amp; Memo</label></nav><nav class="pills-bar pills-tab-1" aria-label="2 Earnings Call chapters"><label class="pill-btn pill-1-0" for="p-1-0">Proof Points</label><label class="pill-btn pill-1-1" for="p-1-1">Spoken Pitch</label><label class="pill-btn pill-1-2" for="p-1-2">Word Choices &amp; Style</label></nav>
+
+  <main class="stage" id="swipeStage">
+    <article class="book-card" id="sheet-0-0">  <div class="ch-meta">    <span class="ch-kicker">1 · SUMMARY</span>    <span class="ch-counter">1 / 4</span>  </div>  <h1 class="ch-title">1. How Nikesh Arora Thinks About the Business</h1>  <div class="prose"><p>Nikesh Arora—a former Google Chief Business Officer and SoftBank President who became CEO of Palo Alto Networks (<code>NASDAQ: PANW</code>) in June 2018—thinks like a ruthless category consolidator and capital-markets strategist. On day one in 2018, he wrote two words on a piece of paper—<strong>&quot;cloud and AI&quot;</strong>—and spent the next eight years transforming a single-product firewall vendor into the world&#x27;s largest multi-platform cybersecurity consolidator.</p>
+<h3>1. Platformization Over Point-Product Sprawl</h3>
+<p>Enterprises were drowning in 40+ disconnected security point tools that created blind spots and alert fatigue. Arora made <strong>&quot;platformization&quot;</strong> Palo Alto Networks&#x27; defining strategic bet—even enduring short-term billing optics to consolidate customers onto unified <strong>Network &amp; AI Security</strong>, <strong>Cortex</strong>, and <strong>Idira (Identity)</strong> platforms that now represent <strong>~2/3 of NGS ARR at &gt;120% NRR</strong>.</p>
+<blockquote><p>&quot;We are seeing a trend towards more consolidation, more platformization.&quot; — Nikesh Arora</p></blockquote>
+<h3>2. Only #1 and #2 Capture the Profit Pool</h3>
+<p>Arora applies cold industrial microeconomics to every software category: fragmented #3 and #4 vendors get squeezed to zero while the category consolidators compound free cash flow. He buys or builds only where PANW can own a #1 or #2 profit pool.</p>
+<blockquote><p>&quot;If you look at most industries or most categories, No. 1 and No. 2 get a disproportionate share of the profit pool, and No. 3 and 4 don&#x27;t.&quot; — Nikesh Arora, <em>Fortune</em> (Sept 2026)</p></blockquote>
+<h3>3. AI as Both Threat Multiplier &amp; Enabling Security Layer</h3>
+<p>When skeptics worry AI will compress legacy SaaS seats, Arora flips the thesis cleanly: AI drastically accelerates exploit discovery across 50 years of vulnerable legacy code, making real-time AI-native security the mandatory <strong>enabling layer</strong> for safe enterprise AI deployment.</p>
+<blockquote><p>&quot;We&#x27;ve written bad code for 50 years. And unfortunately, AI is busy finding out all those vulnerabilities in a very short span of time.&quot; — Nikesh Arora (Nov 2026)</p></blockquote>
+<h3>4. Bold, Disciplined M&amp;A as R&amp;D Acceleration</h3>
+<p>Rather than waiting five years to build every adjacent category organically, Arora executes high-velocity strategic M&amp;A and integrates aggressively—from Prisma Cloud and Demisto to <strong>$25B CyberArk (Idira)</strong> in FY26, <strong>Chronosphere</strong> observability, and the <strong>$4.5B all-stock Applied Compute</strong> deal for &gt;100 MW sovereign AI security inference.</p>
+<h3>5. Acting Ahead of the Curve Before Consensus Arrives</h3>
+<p>Arora prides himself on making non-consensus bets early—writing <em>&quot;cloud and AI&quot;</em> in 2018, launching platformization in 2024, acquiring identity leadership in FY26, and locking in dedicated open-weight AI post-training infrastructure in FY27.</p>
+<blockquote><p>&quot;If we already knew the future, it wouldn&#x27;t be called the future.&quot; — Nikesh Arora</p></blockquote></div></article><article class="book-card" id="sheet-0-1">  <div class="ch-meta">    <span class="ch-kicker">1 · SUMMARY</span>    <span class="ch-counter">2 / 4</span>  </div>  <h1 class="ch-title">2. The Palo Alto Networks Strategic Evolution Arc</h1>  <div class="prose"><p>Under Nikesh Arora&#x27;s eight-year leadership, Palo Alto Networks evolved from a $2.3B hardware firewall vendor into a <strong>$14.5B+</strong>, three-pillar AI cybersecurity superpower (<code>NASDAQ: PANW</code>).</p>
+<div class="table-wrap"><table class="book-table"><thead><tr><th>Era</th><th>Core Strategic Shift</th><th>Defining Products &amp; Architecture</th><th>Verified Proof Points</th></tr></thead><tbody><tr><td data-label="Era"><strong>2018–2020</strong> &quot;Cloud &amp; AI&quot; Pivot &amp; M&amp;A Engine</td><td data-label="Core Strategic Shift">Arora joined (Jun 2018), wrote <em>&quot;cloud and AI&quot;</em> on a sheet of paper, and executed rapid cloud-security &amp; SOAR acquisitions.</td><td data-label="Defining Products &amp; Architecture">Prisma Cloud, Cortex XDR/XSOAR, SASE launch</td><td data-label="Verified Proof Points">Broke PANW out of hardware firewall dependence and built Next-Generation Security (NGS) as a standalone growth engine.</td></tr><tr><td data-label="Era"><strong>2021–2023</strong> Autonomous SOC &amp; Zero-Trust Scale</td><td data-label="Core Strategic Shift">Unified cloud, network, and security operations around AI-driven telemetry and real-time automated incident response.</td><td data-label="Defining Products &amp; Architecture">Cortex XSIAM, Prisma Access SASE, software firewalls</td><td data-label="Verified Proof Points">Surpassed $100B market cap; proved AI-native XSIAM could displace legacy SIEMs across Fortune 500 SOCs.</td></tr><tr><td data-label="Era"><strong>2024–2025</strong> The &quot;Platformization&quot; Bet</td><td data-label="Core Strategic Shift">Absorbed near-term free-transition incentives to consolidate enterprise customers across multiple PANW platforms simultaneously.</td><td data-label="Defining Products &amp; Architecture">Multi-platform bundles, Precision AI across all 3 clouds</td><td data-label="Verified Proof Points">Silenced short-term Wall Street skepticism as platformized accounts drove <strong>&gt;120% NRR</strong> and multi-year RPO acceleration.</td></tr><tr><td data-label="Era"><strong>FY26</strong> Identity &amp; Observability Expansion</td><td data-label="Core Strategic Shift">Executed transformational <strong>$25B CyberArk</strong> acquisition (now <strong>Idira</strong>) plus <strong>Chronosphere</strong> observability to secure human, machine, and agent identities.</td><td data-label="Defining Products &amp; Architecture">Idira (CyberArk privileged/agent identity), Chronosphere</td><td data-label="Verified Proof Points">Added a <strong>90.1% gross-margin</strong> identity pillar essential for governing autonomous enterprise AI agents.</td></tr><tr><td data-label="Era"><strong>Q1 FY27 (Nov 2026+)</strong> Three-Segment AI Security Powerhouse</td><td data-label="Core Strategic Shift">Reorganized into <strong>Network &amp; AI Security</strong>, <strong>Cortex</strong>, and <strong>Idira</strong>; announced <strong>$4.5B all-stock Applied Compute</strong> acquisition (&gt;100 MW inference).</td><td data-label="Defining Products &amp; Architecture">XSIAM (~$800M ARR, +65%+), Chronosphere (~4× ARR), Applied Compute</td><td data-label="Verified Proof Points">Q1 FY27 revenue <strong>$3.44B (+39.2% YoY)</strong>; <strong>NGS ARR $9.73B (+66% YoY)</strong>; <strong>RPO $21.0B (+35% YoY)</strong>; record <strong>$1.93B</strong> OCF; FY27 guide raised to <strong>$14.52B–$14.57B</strong>.</td></tr></tbody></table></div></div></article><article class="book-card" id="sheet-0-2">  <div class="ch-meta">    <span class="ch-kicker">1 · SUMMARY</span>    <span class="ch-counter">3 / 4</span>  </div>  <h1 class="ch-title">3. Linguistic Fingerprint: Seven Signature Rhetorical Moves</h1>  <div class="prose"><p>Nikesh Arora speaks with razor-sharp Wall Street fluency, brisk wit, and unapologetic strategic conviction. Having sat on both the operator and investor sides (Google, SoftBank), he anticipates every analyst question before it is asked and answers with punchy economics.</p>
+<h3>1. Punchy One-Line Threat Framing (&quot;50 Years of Bad Code&quot;)</h3>
+<p>Arora cuts through technical cybersecurity jargon in two sentences—making every board member understand instantly why AI expands security budgets rather than shrinking them.</p>
+<h3>2. Reversing Anti-Software Sentiment Into an Enabling-Layer Moat</h3>
+<p>When equity markets rotate out of enterprise software on AI-disruption fears, Arora directly addresses the narrative head-on and carves security out as the indispensable prerequisite.</p>
+<blockquote><p>&quot;Despite the current sentiment about AI and software, we firmly believe that security is an enabling layer that allows innovation to move forward safely and at scale.&quot; — Nikesh Arora</p></blockquote>
+<h3>3. Profit-Pool Microeconomics (#1 and #2 Win Everything)</h3>
+<p>Arora justifies aggressive M&amp;A and platform consolidation in crisp investor language—framing market leadership as the only mathematically rational place to stand.</p>
+<h3>4. Transparent Organic vs. Inorganic Bridges</h3>
+<p>To keep Wall Street trust high through transformational M&amp;A, Arora always reports both headline and pro-forma/ex-acquisition metrics upfront (<strong>+39.2% total / +25% ex-Idira</strong>, <strong>Cortex +53% / +40% pro forma</strong>, <strong>Idira +23% pro forma at 90.1% GM</strong>).</p>
+<h3>5. Cohort Retention Proof (~2/3 of NGS ARR at &gt;120% NRR)</h3>
+<p>Rather than counting raw customer logos, Arora anchors platformization success in recurring-revenue quality: <strong>~2/3 of $9.73B NGS ARR</strong> now comes from platformized accounts expanding at <strong>over 120% net revenue retention</strong>.</p>
+<h3>6. Pre-Empting Margin &amp; Component Cost Headwinds</h3>
+<p>When non-GAAP gross margin ticked down 170 bps to <strong>75.2%</strong> on component costs, Arora addressed it directly and immediately countered with <strong>16-quarter record operating cash flow ($1.93B)</strong> and <strong>29.5% FY27 operating margin</strong> guidance.</p>
+<h3>7. Sovereign AI Infrastructure Boldness</h3>
+<p>With the <strong>$4.5B Applied Compute</strong> deal targeting <strong>&gt;100 MW of inference capacity</strong>, Arora signals that PANW will own its own post-trained open-weight security models rather than paying permanent inference rent to third-party labs.</p></div></article><article class="book-card" id="sheet-0-3">  <div class="ch-meta">    <span class="ch-kicker">1 · SUMMARY</span>    <span class="ch-counter">4 / 4</span>  </div>  <h1 class="ch-title">4. Word Choice Calibration and Executive Communication Format</h1>  <div class="prose"><h3>Word Choice Calibration: Say This, Avoid That</h3>
+<div class="table-wrap"><table class="book-table"><thead><tr><th>Dimension</th><th>High-Frequency Nikesh Arora Phrases</th><th>Anti-Patterns to Eliminate</th></tr></thead><tbody><tr><td data-label="Dimension"><strong>Core Strategy</strong></td><td data-label="High-Frequency Nikesh Arora Phrases">&quot;Platformization,&quot; &quot;consolidation,&quot; &quot;No. 1 and No. 2 capture the profit pool&quot;</td><td data-label="Anti-Patterns to Eliminate">&quot;Best-of-breed point tools,&quot; &quot;niche firewall vendor,&quot; &quot;fragmented portfolio&quot;</td></tr><tr><td data-label="Dimension"><strong>AI Security Thesis</strong></td><td data-label="High-Frequency Nikesh Arora Phrases">&quot;Security is the enabling layer,&quot; &quot;50 years of bad code met by AI exploit discovery,&quot; &quot;Precision AI&quot;</td><td data-label="Anti-Patterns to Eliminate">&quot;AI replaces security seats,&quot; &quot;defensive bolt-on,&quot; &quot;legacy signature rules&quot;</td></tr><tr><td data-label="Dimension"><strong>Three-Pillar Structure</strong></td><td data-label="High-Frequency Nikesh Arora Phrases">&quot;Network &amp; AI Security ($2.28B),&quot; &quot;Cortex ($647M),&quot; &quot;Idira Identity ($353M, 90.1% GM)&quot;</td><td data-label="Anti-Patterns to Eliminate">&quot;Hardware boxes plus add-ons,&quot; &quot;unintegrated acquisitions&quot;</td></tr><tr><td data-label="Dimension"><strong>Recurring Metrics</strong></td><td data-label="High-Frequency Nikesh Arora Phrases">&quot;NGS ARR ($9.73B, +66% YoY),&quot; &quot;RPO ($21.0B, +35% YoY),&quot; &quot;~2/3 platformized at &gt;120% NRR&quot;</td><td data-label="Anti-Patterns to Eliminate">&quot;One-time appliance shipments,&quot; &quot;lumpy billings,&quot; &quot;logo-count vanity&quot;</td></tr><tr><td data-label="Dimension"><strong>M&amp;A Narrative</strong></td><td data-label="High-Frequency Nikesh Arora Phrases">&quot;Category consolidation,&quot; &quot;pro-forma growth acceleration,&quot; &quot;Applied Compute &gt;100 MW sovereign inference&quot;</td><td data-label="Anti-Patterns to Eliminate">&quot;Roll-up strategy,&quot; &quot;buying growth,&quot; &quot;dilutive empire-building&quot;</td></tr><tr><td data-label="Dimension"><strong>Cash &amp; Margins</strong></td><td data-label="High-Frequency Nikesh Arora Phrases">&quot;16-quarter record OCF ($1.93B),&quot; &quot;29.5% FY27 op margin,&quot; &quot;disciplined operating leverage&quot;</td><td data-label="Anti-Patterns to Eliminate">&quot;Growth without cash,&quot; &quot;margin collapse,&quot; &quot;component excuse&quot;</td></tr><tr><td data-label="Dimension"><strong>Product Momentum</strong></td><td data-label="High-Frequency Nikesh Arora Phrases">&quot;XSIAM ~$800M ARR (+65%+),&quot; &quot;Chronosphere ~4× ARR,&quot; &quot;CyberArk identity leadership&quot;</td><td data-label="Anti-Patterns to Eliminate">&quot;Early beta traction,&quot; &quot;legacy SIEM replacement hope&quot;</td></tr><tr><td data-label="Dimension"><strong>Leadership Voice</strong></td><td data-label="High-Frequency Nikesh Arora Phrases">&quot;Crisp,&quot; &quot;investor-fluent,&quot; &quot;proactive,&quot; &quot;ahead of consensus&quot;</td><td data-label="Anti-Patterns to Eliminate">&quot;Tentative,&quot; &quot;overly academic,&quot; &quot;reactive to Wall Street noise&quot;</td></tr></tbody></table></div>
+<h3>Nikesh Arora&#x27;s Executive Communication Format</h3>
+<ol><li><strong>Address the Macro Narrative Head-On in Paragraph One:</strong> Don&#x27;t wait for Q&amp;A—confront the #1 market worry (AI software sentiment, M&amp;A integration, or component costs) directly in the opening remarks.</li><li><strong>Lead With Recurring Quality (NGS ARR &amp; RPO) Before Revenue:</strong> Highlight <strong>$9.73B NGS ARR (+66% YoY, +$630M net new)</strong> and <strong>$21.0B RPO (+35% YoY)</strong> alongside <strong>$3.44B revenue (+39.2% YoY)</strong> to keep focus on multi-year compounding.</li><li><strong>Give Both Headline and Pro-Forma Segment Truth:</strong> Break out <strong>Network &amp; AI Security ($2.28B)</strong>, <strong>Cortex ($647M, +40% pro forma)</strong>, and <strong>Idira ($353M, +23% pro forma, 90.1% GM)</strong> with crystal-clear math.</li><li><strong>Connect Strategic M&amp;A Directly to Architectural Control:</strong> Explain the <strong>$4.5B Applied Compute</strong> deal as securing &gt;100 MW of dedicated open-weight AI post-training and inference so PANW controls its AI destiny and unit economics.</li><li><strong>Raise Full-Year Guidance Across Every Core Pillar:</strong> Close by lifting revenue (<strong>$14.52B–$14.57B</strong>), NGS ARR (<strong>$11.475B–$11.525B</strong>), RPO (<strong>$25.3B–$25.5B</strong>), and EPS (<strong>$4.26–$4.30</strong>) backed by <strong>16-quarter record operating cash flow ($1.93B)</strong>.</li></ol></div></article><article class="book-card" id="sheet-1-0">  <div class="ch-meta">    <span class="ch-kicker">2 · EARNINGS CALL · Q1 FY27</span>    <span class="ch-counter">1 / 3</span>  </div>  <h1 class="ch-title">1. Proof Points</h1>  <div class="prose"><div class="meta-strip"><strong>Quarter:</strong> Q1 FY27 (ended Oct 31, 2026) · <strong>Reported:</strong> Nov 18, 2026 (10-Q Nov 19) · <strong>Sources:</strong> Palo Alto Networks Q1 FY27 Official Earnings Release (<code>investors.paloaltonetworks.com</code>), Form 10-Q (<code>sec.gov</code>), Q1 FY27 Earnings Call Transcript (Nikesh Arora &amp; CFO Dipak Golechha).</div>
+<div class="table-wrap"><table class="book-table"><thead><tr><th>Metric</th><th>Verified Result</th><th>Strategic Significance</th></tr></thead><tbody><tr><td data-label="Metric"><strong>Total Revenue</strong></td><td data-label="Verified Result"><strong>$3.44B</strong> ($3,445M; <strong>+39.2% YoY</strong>)</td><td data-label="Strategic Significance">Accelerated to <strong>+25% YoY ex-Idira (CyberArk)</strong>; broad global strength across Americas ($2.33B, +42%), EMEA ($728M, +40%), APAC ($392M, +26%).</td></tr><tr><td data-label="Metric"><strong>NGS ARR &amp; RPO</strong></td><td data-label="Verified Result"><strong>NGS ARR $9.73B (+66% YoY; +$630M net new)</strong> · <strong>RPO $21.0B (+35% YoY)</strong></td><td data-label="Strategic Significance"><strong>cRPO reached $9.4B</strong>; <strong>platformized customers</strong> now drive <strong>~2/3 of NGS ARR</strong> with <strong>&gt;120% NRR</strong>.</td></tr><tr><td data-label="Metric"><strong>Network &amp; AI Security</strong></td><td data-label="Verified Result"><strong>$2.28B</strong> (new FY27 segment)</td><td data-label="Strategic Significance">Flagship consolidation engine protecting hybrid networks, SASE, and enterprise AI traffic at scale.</td></tr><tr><td data-label="Metric"><strong>Cortex Segment</strong></td><td data-label="Verified Result"><strong>$647M (+53% YoY; +40% pro forma)</strong></td><td data-label="Strategic Significance"><strong>XSIAM ARR hit ~$800M (+65%+ YoY)</strong>; <strong>Chronosphere</strong> observability ARR surged <strong>~4×</strong>.</td></tr><tr><td data-label="Metric"><strong>Idira (CyberArk Identity)</strong></td><td data-label="Verified Result"><strong>$353M (+23% pro forma; 90.1% GM)</strong></td><td data-label="Strategic Significance">Acquired for <strong>$25B in FY26</strong>; elite 90.1% gross margin securing human, machine, and autonomous agent identities.</td></tr><tr><td data-label="Metric"><strong>Profitability &amp; Record Cash</strong></td><td data-label="Verified Result"><strong>$1.05 Non-GAAP EPS</strong> (beat $0.97e) · <strong>$1.93B OCF (16-qtr record)</strong></td><td data-label="Strategic Significance">GAAP EPS <strong>$0.57 (+21.3% YoY)</strong>; GAAP Net Income <strong>$482M</strong>; TTM OCF <strong>$4.71B</strong>; Non-GAAP GM <strong>75.2%</strong> (-170 bps on component costs).</td></tr><tr><td data-label="Metric"><strong>Applied Compute Acquisition</strong></td><td data-label="Verified Result"><strong>$4.5B all-stock deal</strong> (close Q3 FY27)</td><td data-label="Strategic Significance">Brings open-weight AI post-training &amp; inference platform targeting <strong>&gt;100 MW</strong> sovereign AI security inference capacity.</td></tr><tr><td data-label="Metric"><strong>Raised FY27 Guidance</strong></td><td data-label="Verified Result"><strong>Rev $14.52B–$14.57B</strong> (from $14.10B–$14.20B)</td><td data-label="Strategic Significance"><strong>NGS ARR $11.475B–$11.525B</strong> (Q2 $10.20B–$10.22B); <strong>RPO $25.3B–$25.5B</strong>; <strong>Non-GAAP EPS $4.26–$4.30</strong>; <strong>29.5%</strong> Non-GAAP op margin.</td></tr></tbody></table></div></div></article><article class="book-card" id="sheet-1-1">  <div class="ch-meta">    <span class="ch-kicker">2 · EARNINGS CALL · Q1 FY27</span>    <span class="ch-counter">2 / 3</span>  </div>  <h1 class="ch-title">2. Spoken Pitch</h1>  <div class="prose"><div class="delivery-pill"><span class="delivery-dot" aria-hidden="true"></span>Spoken Script · ~2.6 min (393 words)</div><p>Good afternoon, everyone. <strong>Despite the current sentiment about AI and software, we firmly believe that security is an enabling layer that allows innovation to move forward safely and at scale</strong>—because <strong>we&#x27;ve written bad code for 50 years, and AI is busy finding all those vulnerabilities in a very short span of time</strong>. Q1 FY27 proves enterprises are consolidating onto Palo Alto Networks to meet that moment.</p>
+<p><strong>Total revenue grew 39.2% year over year to $3.44 billion—and accelerated 25% even excluding Idira.</strong> Growth was broad-based across every theater: <strong>Americas up 42% to $2.33 billion</strong>, <strong>EMEA up 40% to $728 million</strong>, and <strong>APAC up 26% to $392 million</strong>.</p>
+<p>Our recurring engines are compounding rapidly. <strong>Next-Generation Security ARR surged 66% year over year to $9.73 billion</strong>, adding <strong>$630 million in net new ARR</strong>, while <strong>RPO climbed 35% to $21.0 billion</strong> with <strong>$9.4 billion in current RPO</strong>. <strong>Platformized customers now drive roughly two-thirds of NGS ARR at over 120% net revenue retention.</strong></p>
+<p>Under our new three-segment architecture, every pillar is executing at scale. <strong>Network &amp; AI Security delivered $2.28 billion</strong>. <strong>Cortex surged 53%—40% pro forma—to $647 million</strong>, led by <strong>XSIAM reaching roughly $800 million in ARR at over 65% growth</strong> and <strong>Chronosphere observability quadrupling ARR</strong>. And <strong>Idira—our $25 billion CyberArk identity platform—contributed $353 million, growing 23% pro forma at an exceptional 90.1% gross margin</strong>.</p>
+<p>Operationally, <strong>non-GAAP EPS beat at $1.05</strong>—with <strong>GAAP EPS up 21.3% to $0.57</strong> and <strong>GAAP net income of $482 million</strong>. While non-GAAP gross margin was <strong>75.2%</strong> reflecting component costs, we generated a <strong>16-quarter record $1.93 billion in operating cash flow</strong>, lifting trailing twelve-month cash flow to <strong>$4.71 billion</strong>.</p>
+<p>To lock in our AI unit economics for the next decade, we also announced the <strong>$4.5 billion all-stock acquisition of Applied Compute</strong>, bringing open-weight post-training and a roadmap to <strong>over 100 megawatts of dedicated inference capacity</strong>, expected to close in Q3 FY27.</p>
+<p>Backed by this momentum, we are raising full-year FY27 guidance across every metric: <strong>revenue to $14.52 billion–$14.57 billion</strong>, <strong>NGS ARR to $11.475 billion–$11.525 billion</strong>, <strong>RPO to $25.3 billion–$25.5 billion</strong>, <strong>non-GAAP EPS to $4.26–$4.30</strong>, and <strong>29.5% non-GAAP operating margin</strong>.</p>
+<p>Consolidation is accelerating, and we intend to stay firmly #1. Thank you.</p></div></article><article class="book-card" id="sheet-1-2">  <div class="ch-meta">    <span class="ch-kicker">2 · EARNINGS CALL · Q1 FY27</span>    <span class="ch-counter">3 / 3</span>  </div>  <h1 class="ch-title">3. Word Choices &amp; Style</h1>  <div class="prose"><div class="table-wrap"><table class="book-table"><thead><tr><th>Exact Phrase Used in the Pitch</th><th>Nikesh Arora Style Technique</th><th>Why It Works in Executive Rooms</th></tr></thead><tbody><tr><td data-label="Exact Phrase Used in the Pitch"><em>&quot;Despite the current sentiment about AI and software, we firmly believe that security is an enabling layer&quot;</em></td><td data-label="Nikesh Arora Style Technique"><strong>Macro-Narrative Direct Reversal</strong></td><td data-label="Why It Works in Executive Rooms">Confronts Wall Street&#x27;s anti-SaaS rotation in sentence one and carves cybersecurity out as an AI growth beneficiary.</td></tr><tr><td data-label="Exact Phrase Used in the Pitch"><em>&quot;we&#x27;ve written bad code for 50 years, and AI is busy finding all those vulnerabilities in a very short span of time&quot;</em></td><td data-label="Nikesh Arora Style Technique"><strong>Unforgettable Threat Compression</strong></td><td data-label="Why It Works in Executive Rooms">Explains in 22 plain words why AI expands security demand structurally—making the thesis stick with non-technical boards.</td></tr><tr><td data-label="Exact Phrase Used in the Pitch"><em>&quot;grew 39.2% year over year to $3.44 billion—and accelerated 25% even excluding Idira&quot;</em></td><td data-label="Nikesh Arora Style Technique"><strong>Instant Organic/Inorganic Clarity</strong></td><td data-label="Why It Works in Executive Rooms">Eliminates M&amp;A skepticism before Q&amp;A begins by proving core organic acceleration alongside CyberArk&#x27;s scale.</td></tr><tr><td data-label="Exact Phrase Used in the Pitch"><em>&quot;Platformized customers now drive roughly two-thirds of NGS ARR at over 120% net revenue retention&quot;</em></td><td data-label="Nikesh Arora Style Technique"><strong>Platformization ROI Proof</strong></td><td data-label="Why It Works in Executive Rooms">Validates Arora&#x27;s bold 2024 consolidation pivot with irrefutable expansion math across $9.73B in NGS ARR.</td></tr><tr><td data-label="Exact Phrase Used in the Pitch"><em>&quot;Idira—our $25 billion CyberArk identity platform—contributed $353 million, growing 23% pro forma at an exceptional 90.1% gross margin&quot;</em></td><td data-label="Nikesh Arora Style Technique"><strong>Elite-Margin M&amp;A Validation</strong></td><td data-label="Why It Works in Executive Rooms">Proves the $25B CyberArk deal is accretive, fast-growing, and software-margin rich from its first full integration wave.</td></tr><tr><td data-label="Exact Phrase Used in the Pitch"><em>&quot;While non-GAAP gross margin was 75.2% reflecting component costs, we generated a 16-quarter record $1.93 billion in operating cash flow&quot;</em></td><td data-label="Nikesh Arora Style Technique"><strong>Pre-Emptive Headwind + Cash Pivot</strong></td><td data-label="Why It Works in Executive Rooms">Acknowledges the 170 bps component-cost dip candidly and immediately anchors investors in record cash generation.</td></tr><tr><td data-label="Exact Phrase Used in the Pitch"><em>&quot;all-stock acquisition of Applied Compute, bringing open-weight post-training and a roadmap to over 100 megawatts&quot;</em></td><td data-label="Nikesh Arora Style Technique"><strong>Sovereign AI Control Framing</strong></td><td data-label="Why It Works in Executive Rooms">Explains the $4.5B deal as vertical unit-economics protection rather than an expensive research experiment.</td></tr><tr><td data-label="Exact Phrase Used in the Pitch"><em>&quot;raising full-year FY27 guidance across every metric: revenue to $14.52 billion–$14.57 billion&quot;</em></td><td data-label="Nikesh Arora Style Technique"><strong>Full-Board Guidance Raise</strong></td><td data-label="Why It Works in Executive Rooms">Closes with unshakeable execution confidence across revenue, NGS ARR, RPO, operating margin (29.5%), and EPS.</td></tr></tbody></table></div></div></article>
+  </main>
+
+  <footer class="bottom-bar">
+    <div class="bottom-inner" id="foot-0-0">  <span class="nav-btn is-disabled">← Prev</span>  <div class="nav-center">    <div class="nav-count">1 / 4</div>    <div class="nav-dots"><label class="dot is-cur" for="p-0-0" aria-label="Page 1"></label><label class="dot" for="p-0-1" aria-label="Page 2"></label><label class="dot" for="p-0-2" aria-label="Page 3"></label><label class="dot" for="p-0-3" aria-label="Page 4"></label></div>  </div>  <label class="nav-btn is-next" for="p-0-1">Next →</label></div><div class="bottom-inner" id="foot-0-1">  <label class="nav-btn" for="p-0-0">← Prev</label>  <div class="nav-center">    <div class="nav-count">2 / 4</div>    <div class="nav-dots"><label class="dot" for="p-0-0" aria-label="Page 1"></label><label class="dot is-cur" for="p-0-1" aria-label="Page 2"></label><label class="dot" for="p-0-2" aria-label="Page 3"></label><label class="dot" for="p-0-3" aria-label="Page 4"></label></div>  </div>  <label class="nav-btn is-next" for="p-0-2">Next →</label></div><div class="bottom-inner" id="foot-0-2">  <label class="nav-btn" for="p-0-1">← Prev</label>  <div class="nav-center">    <div class="nav-count">3 / 4</div>    <div class="nav-dots"><label class="dot" for="p-0-0" aria-label="Page 1"></label><label class="dot" for="p-0-1" aria-label="Page 2"></label><label class="dot is-cur" for="p-0-2" aria-label="Page 3"></label><label class="dot" for="p-0-3" aria-label="Page 4"></label></div>  </div>  <label class="nav-btn is-next" for="p-0-3">Next →</label></div><div class="bottom-inner" id="foot-0-3">  <label class="nav-btn" for="p-0-2">← Prev</label>  <div class="nav-center">    <div class="nav-count">4 / 4</div>    <div class="nav-dots"><label class="dot" for="p-0-0" aria-label="Page 1"></label><label class="dot" for="p-0-1" aria-label="Page 2"></label><label class="dot" for="p-0-2" aria-label="Page 3"></label><label class="dot is-cur" for="p-0-3" aria-label="Page 4"></label></div>  </div>  <label class="nav-btn is-next" for="p-1-0">Earnings →</label></div><div class="bottom-inner" id="foot-1-0">  <label class="nav-btn" for="p-0-3">← Summary</label>  <div class="nav-center">    <div class="nav-count">1 / 3</div>    <div class="nav-dots"><label class="dot is-cur" for="p-1-0" aria-label="Page 1"></label><label class="dot" for="p-1-1" aria-label="Page 2"></label><label class="dot" for="p-1-2" aria-label="Page 3"></label></div>  </div>  <label class="nav-btn is-next" for="p-1-1">Next →</label></div><div class="bottom-inner" id="foot-1-1">  <label class="nav-btn" for="p-1-0">← Prev</label>  <div class="nav-center">    <div class="nav-count">2 / 3</div>    <div class="nav-dots"><label class="dot" for="p-1-0" aria-label="Page 1"></label><label class="dot is-cur" for="p-1-1" aria-label="Page 2"></label><label class="dot" for="p-1-2" aria-label="Page 3"></label></div>  </div>  <label class="nav-btn is-next" for="p-1-2">Next →</label></div><div class="bottom-inner" id="foot-1-2">  <label class="nav-btn" for="p-1-1">← Prev</label>  <div class="nav-center">    <div class="nav-count">3 / 3</div>    <div class="nav-dots"><label class="dot" for="p-1-0" aria-label="Page 1"></label><label class="dot" for="p-1-1" aria-label="Page 2"></label><label class="dot is-cur" for="p-1-2" aria-label="Page 3"></label></div>  </div>  <label class="nav-btn is-next" for="p-0-0">Summary →</label></div>
+  </footer>
+</div>
+
+<!-- Optional Progressive Enhancement (Swipe, Arrow Keys, Scroll-to-Top & Persistence when JS is allowed;
+     100% of tabs, chapter pills, Prev/Next, Aa drawer, themes, fonts & text sizes work with ZERO JS!) -->
+<script>
+(function(){
+  var IDS = ["p-0-0", "p-0-1", "p-0-2", "p-0-3", "p-1-0", "p-1-1", "p-1-2"];
+  var KEY = "nikesh_arora_digital_book_css_v1";
+  var groups = ["book_page", "book_theme", "book_font", "book_size"];
+
+  function saveState(){
+    try {
+      var data = {};
+      groups.forEach(function(g){
+        var el = document.querySelector('input[name="'+g+'"]:checked');
+        if(el) data[g] = el.id;
+      });
+      localStorage.setItem(KEY, JSON.stringify(data));
+    } catch(e) {}
+  }
+
+  function restoreState(){
+    try {
+      var raw = localStorage.getItem(KEY);
+      if(!raw) return;
+      var data = JSON.parse(raw);
+      groups.forEach(function(g){
+        if(data[g]){
+          var el = document.getElementById(data[g]);
+          if(el) el.checked = true;
+        }
+      });
+    } catch(e) {}
+  }
+
+  function syncThemeMeta(){
+    var meta = document.getElementById("meta-theme");
+    if(!meta) return;
+    if(document.getElementById("theme-night").checked) meta.setAttribute("content", "#0D1117");
+    else if(document.getElementById("theme-crisp").checked) meta.setAttribute("content", "#F1F3F4");
+    else meta.setAttribute("content", "#EDE9DF");
+  }
+
+  function goDelta(delta){
+    var cur = document.querySelector('input[name="book_page"]:checked');
+    if(!cur) return;
+    var idx = IDS.indexOf(cur.id);
+    if(idx === -1) return;
+    var nxt = idx + delta;
+    if(nxt < 0 || nxt >= IDS.length) return;
+    var target = document.getElementById(IDS[nxt]);
+    if(target){
+      target.checked = true;
+      saveState();
+      window.scrollTo({top: 0, behavior: "smooth"});
+    }
+  }
+
+  restoreState();
+  syncThemeMeta();
+
+  document.querySelectorAll('input[name="book_page"]').forEach(function(inp){
+    inp.addEventListener("change", function(){
+      saveState();
+      window.scrollTo({top: 0, behavior: "smooth"});
+    });
+  });
+
+  document.querySelectorAll('input[name="book_theme"], input[name="book_font"], input[name="book_size"]').forEach(function(inp){
+    inp.addEventListener("change", function(){
+      saveState();
+      syncThemeMeta();
+    });
+  });
+
+  document.addEventListener("keydown", function(e){
+    if(e.key === "ArrowRight") goDelta(1);
+    else if(e.key === "ArrowLeft") goDelta(-1);
+  });
+
+  var sx = 0, sy = 0;
+  var stage = document.getElementById("swipeStage");
+  if(stage){
+    stage.addEventListener("touchstart", function(e){
+      if(e.touches.length === 1){ sx = e.touches[0].clientX; sy = e.touches[0].clientY; }
+    }, {passive: true});
+    stage.addEventListener("touchend", function(e){
+      if(!e.changedTouches.length) return;
+      var dx = e.changedTouches[0].clientX - sx;
+      var dy = e.changedTouches[0].clientY - sy;
+      if(Math.abs(dx) >= 60 && Math.abs(dx) > Math.abs(dy) * 1.5){
+        goDelta(dx < 0 ? 1 : -1);
+      }
+    }, {passive: true});
+  }
+})();
+</script>
+</body>
+</html>

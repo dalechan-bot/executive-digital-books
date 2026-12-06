@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Jensen Huang Digital Book">
+<meta name="theme-color" content="#EDE9DF" id="meta-theme">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20128%20128%22%3E%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2228%22%20fill%3D%22%231E293B%22/%3E%3Crect%20x%3D%2222%22%20y%3D%2220%22%20width%3D%2284%22%20height%3D%2288%22%20rx%3D%2210%22%20fill%3D%22%23FBF9F4%22/%3E%3Crect%20x%3D%2222%22%20y%3D%2220%22%20width%3D%2216%22%20height%3D%2288%22%20rx%3D%224%22%20fill%3D%22%233D7A00%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2238%22%20width%3D%2246%22%20height%3D%228%22%20rx%3D%224%22%20fill%3D%22%231E293B%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2256%22%20width%3D%2238%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%2364748B%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2270%22%20width%3D%2242%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%2364748B%22/%3E%3Ccircle%20cx%3D%2288%22%20cy%3D%2292%22%20r%3D%227%22%20fill%3D%22%231E293B%22/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20128%20128%22%3E%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2228%22%20fill%3D%22%231E293B%22/%3E%3Crect%20x%3D%2222%22%20y%3D%2220%22%20width%3D%2284%22%20height%3D%2288%22%20rx%3D%2210%22%20fill%3D%22%23FBF9F4%22/%3E%3Crect%20x%3D%2222%22%20y%3D%2220%22%20width%3D%2216%22%20height%3D%2288%22%20rx%3D%224%22%20fill%3D%22%233D7A00%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2238%22%20width%3D%2246%22%20height%3D%228%22%20rx%3D%224%22%20fill%3D%22%231E293B%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2256%22%20width%3D%2238%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%2364748B%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2270%22%20width%3D%2242%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%2364748B%22/%3E%3Ccircle%20cx%3D%2288%22%20cy%3D%2292%22%20r%3D%227%22%20fill%3D%22%231E293B%22/%3E%3C/svg%3E">
+<title>Jensen Huang Digital Book — Summary &amp; Q3 FY27</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+  background: #EDE9DF;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Visually hidden state inputs — iOS WKWebView safe (never display:none, never horizontal scroll) */
+.state-input {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  overflow: hidden;
+  border: 0;
+}
+
+/* Base Theme Variables (Paper Default) */
+.book-app {
+  --desk: #EDE9DF;
+  --paper: #FBF9F4;
+  --elev: #F4EFE4;
+  --chrome: rgba(251, 249, 244, 0.96);
+  --ink: #1B2028;
+  --ink2: #4B5563;
+  --muted: #6B7280;
+  --border: #E2DACB;
+  --bstrong: #CFC5B2;
+  --shadow: 0 8px 26px rgba(27, 32, 40, 0.07), 0 1px 2px rgba(27, 32, 40, 0.05);
+  --code: rgba(30, 41, 59, 0.07);
+  --rfont: Charter, "Bitstream Charter", "Iowan Old Style", Georgia, Cambria, serif;
+  --ufont: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --rsize: 17.5px;
+  --accent: #1E293B;
+  --asoft: rgba(30, 41, 59, 0.09);
+  --aborder: rgba(30, 41, 59, 0.25);
+  --acontrast: #FFFFFF;
+
+  min-height: 100vh;
+  background: var(--desk);
+  color: var(--ink);
+  font-family: var(--ufont);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Pure-CSS Theme State Overrides */
+#theme-crisp:checked ~ .book-app {
+  --desk: #F1F3F4;
+  --paper: #FFFFFF;
+  --elev: #F8F9FA;
+  --chrome: rgba(255, 255, 255, 0.96);
+  --ink: #111827;
+  --ink2: #374151;
+  --muted: #6B7280;
+  --border: #E5E7EB;
+  --bstrong: #D1D5DB;
+  --code: #F3F4F6;
+}
+
+#theme-night:checked ~ .book-app {
+  --desk: #0D1117;
+  --paper: #161B22;
+  --elev: #1D242E;
+  --chrome: rgba(22, 27, 34, 0.96);
+  --ink: #E6EDF3;
+  --ink2: #C9D1D9;
+  --muted: #8B949E;
+  --border: #30363D;
+  --bstrong: #484F58;
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --code: rgba(230, 237, 243, 0.09);
+}
+
+/* Pure-CSS Font & Size State Overrides */
+#font-sans:checked ~ .book-app {
+  --rfont: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+#size-s:checked ~ .book-app { --rsize: 15.5px; }
+#size-m:checked ~ .book-app { --rsize: 17.5px; }
+#size-l:checked ~ .book-app { --rsize: 19.5px; }
+#size-xl:checked ~ .book-app { --rsize: 21.5px; }
+
+/* Highlight active Aa setting pills via pure CSS */
+#theme-paper:checked ~ .book-app .lbl-theme-paper,
+#theme-crisp:checked ~ .book-app .lbl-theme-crisp,
+#theme-night:checked ~ .book-app .lbl-theme-night,
+#font-serif:checked ~ .book-app .lbl-font-serif,
+#font-sans:checked ~ .book-app .lbl-font-sans,
+#size-s:checked ~ .book-app .lbl-size-s,
+#size-m:checked ~ .book-app .lbl-size-m,
+#size-l:checked ~ .book-app .lbl-size-l,
+#size-xl:checked ~ .book-app .lbl-size-xl {
+  background: var(--accent);
+  color: var(--acontrast);
+  border-color: var(--accent);
+}
+
+/* Mobile Aa Drawer Toggle via Pure CSS Checkbox */
+#aa-open:checked ~ .book-app .settings-drawer { display: block; }
+#aa-open:checked ~ .book-app .aa-backdrop { display: block; }
+#aa-open:checked ~ .book-app .aa-btn {
+  background: var(--accent);
+  color: var(--acontrast);
+  border-color: var(--accent);
+}
+
+label {
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+label > * {
+  pointer-events: none;
+}
+
+/* Sticky Masthead */
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--chrome);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.mast-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 10px 14px 10px;
+}
+
+.mast-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brand-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--accent);
+  color: var(--acontrast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+
+.brand-text { min-width: 0; }
+
+.brand-title {
+  font-size: 15.5px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.brand-sub {
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.aa-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--bstrong);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+}
+
+/* 2-Tab Segmented Bar with Numbered Badges */
+.tab-bar {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 8px;
+}
+
+.tab-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--elev);
+  color: var(--ink2);
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: all 0.16s;
+}
+
+.tab-num {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: var(--border);
+  color: var(--ink2);
+  font-size: 11.5px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Pure-CSS Aa Drawer + Tap-Outside Backdrop */
+.aa-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(15, 23, 42, 0.22);
+}
+
+.drawer-anchor {
+  position: relative;
+  max-width: 860px;
+  margin: 0 auto;
+  z-index: 60;
+}
+
+.settings-drawer {
+  display: none;
+  position: fixed;
+  right: 14px;
+  top: 56px;
+  z-index: 65;
+  width: 282px;
+  background: var(--paper);
+  border: 1px solid var(--bstrong);
+  border-radius: 14px;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.22);
+  padding: 14px;
+}
+
+.drawer-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.drawer-title {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+}
+
+.drawer-close {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--asoft);
+}
+
+.set-group { margin-bottom: 12px; }
+.set-group:last-child { margin-bottom: 0; }
+.set-label {
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.seg { display: grid; gap: 6px; }
+.seg-2 { grid-template-columns: repeat(2, 1fr); }
+.seg-3 { grid-template-columns: repeat(3, 1fr); }
+.seg-4 { grid-template-columns: repeat(4, 1fr); }
+
+.seg-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 6px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--elev);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink2);
+}
+
+/* Scrollable Chapter Pills (Only active tab's strip is shown) */
+.pills-bar {
+  display: none;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 10px 14px 4px;
+  gap: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.pills-bar::-webkit-scrollbar { display: none; }
+
+.pill-btn {
+  flex-shrink: 0;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--paper);
+  color: var(--ink2);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+
+/* Main Book Stage (ONLY active .book-card displays!) */
+.stage {
+  max-width: 860px;
+  margin: 8px auto 0;
+  padding: 0 14px calc(92px + env(safe-area-inset-bottom));
+}
+
+.book-card {
+  display: none;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-top: 3.5px solid var(--accent);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 20px 18px 24px;
+  min-height: 60vh;
+}
+@media (min-width: 641px) {
+  .book-card { padding: 30px 36px 36px; }
+}
+
+.ch-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.ch-kicker {
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--accent);
+}
+
+.ch-counter {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--elev);
+  border: 1px solid var(--border);
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
+.ch-title {
+  margin: 0 0 16px;
+  font-family: var(--ufont);
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+@media (min-width: 641px) {
+  .ch-title { font-size: 27px; }
+}
+
+/* Editorial Prose */
+.prose {
+  font-family: var(--rfont);
+  font-size: var(--rsize);
+  line-height: 1.72;
+  color: var(--ink);
+}
+.prose p { margin: 0 0 1em; }
+.prose p:last-child { margin-bottom: 0; }
+.prose h3 {
+  font-family: var(--ufont);
+  font-size: calc(var(--rsize) * 0.96);
+  font-weight: 800;
+  line-height: 1.3;
+  margin: 1.35em 0 0.5em;
+  padding-left: 10px;
+  border-left: 3px solid var(--accent);
+  color: var(--ink);
+}
+.prose h3:first-child { margin-top: 0.1em; }
+.prose strong { font-weight: 700; }
+.prose code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.86em;
+  background: var(--code);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+.prose ul, .prose ol { margin: 0.4em 0 1em; padding-left: 1.35em; }
+.prose li { margin-bottom: 0.48em; }
+.prose blockquote {
+  margin: 0.85em 0 1.05em;
+  padding: 12px 14px;
+  border-left: 3px solid var(--accent);
+  background: var(--asoft);
+  border-radius: 0 10px 10px 0;
+  font-style: italic;
+  font-size: calc(var(--rsize) * 0.94);
+  line-height: 1.58;
+}
+.prose blockquote p { margin: 0; }
+
+.meta-strip {
+  font-family: var(--ufont);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink2);
+  background: var(--elev);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 10px;
+  padding: 10px 13px;
+  margin: 0 0 16px;
+}
+
+.delivery-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--ufont);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--asoft);
+  border: 1px solid var(--aborder);
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin: 0 0 14px;
+}
+.delivery-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* Responsive Tables -> Stacked Mobile Cards on <= 640px */
+.table-wrap { margin: 14px 0 18px; font-family: var(--ufont); }
+.book-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.book-table thead th {
+  background: var(--asoft);
+  color: var(--accent);
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-align: left;
+  padding: 11px 13px;
+  border-bottom: 1px solid var(--aborder);
+}
+.book-table tbody td {
+  padding: 11px 13px;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink);
+}
+.book-table tbody tr:last-child td { border-bottom: none; }
+
+@media (max-width: 640px) {
+  .book-table, .book-table tbody, .book-table tr, .book-table td {
+    display: block;
+    width: 100%;
+  }
+  .book-table {
+    border: none;
+    background: transparent;
+    border-radius: 0;
+    overflow: visible;
+  }
+  .book-table thead { display: none; }
+  .book-table tbody tr {
+    background: var(--elev);
+    border: 1px solid var(--border);
+    border-left: 3.5px solid var(--accent);
+    border-radius: 13px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+  .book-table tbody tr:last-child { margin-bottom: 0; }
+  .book-table tbody td {
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--border);
+    font-size: calc(var(--rsize) * 0.88);
+    line-height: 1.5;
+  }
+  .book-table tbody td:first-child {
+    padding-top: 0;
+    font-size: calc(var(--rsize) * 0.94);
+    font-weight: 700;
+  }
+  .book-table tbody td:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+  .book-table tbody td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 10.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    margin-bottom: 3px;
+  }
+}
+
+/* Fixed Thumb-Zone Bottom Bar (Only active page's bar displays!) */
+.bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 45;
+  background: var(--chrome);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+  padding: 9px 14px calc(9px + env(safe-area-inset-bottom));
+}
+
+.bottom-inner {
+  display: none;
+  max-width: 860px;
+  margin: 0 auto;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8.5px 15px;
+  border-radius: 11px;
+  border: 1px solid var(--bstrong);
+  background: var(--paper);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+  justify-self: start;
+  white-space: nowrap;
+}
+
+.nav-btn.is-next {
+  justify-self: end;
+  background: var(--accent);
+  color: var(--acontrast);
+  border-color: var(--accent);
+}
+
+.nav-btn.is-disabled {
+  opacity: 0.36;
+  cursor: default;
+}
+
+.nav-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav-count {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.nav-dots {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--bstrong);
+  display: inline-block;
+}
+
+.dot.is-cur {
+  width: 16px;
+  background: var(--accent);
+}
+
+/* ================================================================
+   GENERATED PURE-CSS STATE MACHINE SELECTORS (ZERO JS REQUIRED!)
+   ================================================================ */
+#p-0-0:checked ~ .book-app,
+#p-0-1:checked ~ .book-app,
+#p-0-2:checked ~ .book-app,
+#p-0-3:checked ~ .book-app { --accent: #1E293B; --asoft: rgba(30, 41, 59, 0.09); --aborder: rgba(30, 41, 59, 0.25); --acontrast: #FFFFFF; }
+#theme-night:checked ~ #p-0-0:checked ~ .book-app,
+#theme-night:checked ~ #p-0-1:checked ~ .book-app,
+#theme-night:checked ~ #p-0-2:checked ~ .book-app,
+#theme-night:checked ~ #p-0-3:checked ~ .book-app { --accent: #94A3B8; --asoft: rgba(148, 163, 184, 0.14); --aborder: rgba(148, 163, 184, 0.34); --acontrast: #0D1117; }
+#p-0-0:checked ~ .book-app .tab-lbl-0,
+#p-0-1:checked ~ .book-app .tab-lbl-0,
+#p-0-2:checked ~ .book-app .tab-lbl-0,
+#p-0-3:checked ~ .book-app .tab-lbl-0 { background: var(--paper); color: var(--ink); border: 1.5px solid var(--accent); box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+#p-0-0:checked ~ .book-app .tab-lbl-0 .tab-num,
+#p-0-1:checked ~ .book-app .tab-lbl-0 .tab-num,
+#p-0-2:checked ~ .book-app .tab-lbl-0 .tab-num,
+#p-0-3:checked ~ .book-app .tab-lbl-0 .tab-num { background: var(--accent); color: var(--acontrast); }
+#p-0-0:checked ~ .book-app .pills-tab-0,
+#p-0-1:checked ~ .book-app .pills-tab-0,
+#p-0-2:checked ~ .book-app .pills-tab-0,
+#p-0-3:checked ~ .book-app .pills-tab-0 { display: flex; }
+#p-0-0:checked ~ .book-app #sheet-0-0 { display: block; }
+#p-0-0:checked ~ .book-app #foot-0-0 { display: grid; }
+#p-0-0:checked ~ .book-app .pill-0-0 { background: var(--accent); color: var(--acontrast); border-color: var(--accent); font-weight: 700; }
+#p-0-1:checked ~ .book-app #sheet-0-1 { display: block; }
+#p-0-1:checked ~ .book-app #foot-0-1 { display: grid; }
+#p-0-1:checked ~ .book-app .pill-0-1 { background: var(--accent); color: var(--acontrast); border-color: var(--accent); font-weight: 700; }
+#p-0-2:checked ~ .book-app #sheet-0-2 { display: block; }
+#p-0-2:checked ~ .book-app #foot-0-2 { display: grid; }
+#p-0-2:checked ~ .book-app .pill-0-2 { background: var(--accent); color: var(--acontrast); border-color: var(--accent); font-weight: 700; }
+#p-0-3:checked ~ .book-app #sheet-0-3 { display: block; }
+#p-0-3:checked ~ .book-app #foot-0-3 { display: grid; }
+#p-0-3:checked ~ .book-app .pill-0-3 { background: var(--accent); color: var(--acontrast); border-color: var(--accent); font-weight: 700; }
+#p-1-0:checked ~ .book-app,
+#p-1-1:checked ~ .book-app,
+#p-1-2:checked ~ .book-app { --accent: #3D7A00; --asoft: rgba(61, 122, 0, 0.10); --aborder: rgba(61, 122, 0, 0.28); --acontrast: #FFFFFF; }
+#theme-night:checked ~ #p-1-0:checked ~ .book-app,
+#theme-night:checked ~ #p-1-1:checked ~ .book-app,
+#theme-night:checked ~ #p-1-2:checked ~ .book-app { --accent: #84CC16; --asoft: rgba(132, 204, 22, 0.14); --aborder: rgba(132, 204, 22, 0.36); --acontrast: #0D1117; }
+#p-1-0:checked ~ .book-app .tab-lbl-1,
+#p-1-1:checked ~ .book-app .tab-lbl-1,
+#p-1-2:checked ~ .book-app .tab-lbl-1 { background: var(--paper); color: var(--ink); border: 1.5px solid var(--accent); box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+#p-1-0:checked ~ .book-app .tab-lbl-1 .tab-num,
+#p-1-1:checked ~ .book-app .tab-lbl-1 .tab-num,
+#p-1-2:checked ~ .book-app .tab-lbl-1 .tab-num { background: var(--accent); color: var(--acontrast); }
+#p-1-0:checked ~ .book-app .pills-tab-1,
+#p-1-1:checked ~ .book-app .pills-tab-1,
+#p-1-2:checked ~ .book-app .pills-tab-1 { display: flex; }
+#p-1-0:checked ~ .book-app #sheet-1-0 { display: block; }
+#p-1-0:checked ~ .book-app #foot-1-0 { display: grid; }
+#p-1-0:checked ~ .book-app .pill-1-0 { background: var(--accent); color: var(--acontrast); border-color: var(--accent); font-weight: 700; }
+#p-1-1:checked ~ .book-app #sheet-1-1 { display: block; }
+#p-1-1:checked ~ .book-app #foot-1-1 { display: grid; }
+#p-1-1:checked ~ .book-app .pill-1-1 { background: var(--accent); color: var(--acontrast); border-color: var(--accent); font-weight: 700; }
+#p-1-2:checked ~ .book-app #sheet-1-2 { display: block; }
+#p-1-2:checked ~ .book-app #foot-1-2 { display: grid; }
+#p-1-2:checked ~ .book-app .pill-1-2 { background: var(--accent); color: var(--acontrast); border-color: var(--accent); font-weight: 700; }
+
+.shelf-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--bstrong);
+  background: var(--elev);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  flex-shrink: 0;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.shelf-back:active { opacity: 0.72; }
+.mast-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+</style>
+</head>
+<body>
+<input class="state-input" type="radio" name="book_theme" id="theme-paper" checked>
+<input class="state-input" type="radio" name="book_theme" id="theme-crisp">
+<input class="state-input" type="radio" name="book_theme" id="theme-night">
+<input class="state-input" type="radio" name="book_font" id="font-serif" checked>
+<input class="state-input" type="radio" name="book_font" id="font-sans">
+<input class="state-input" type="radio" name="book_size" id="size-s">
+<input class="state-input" type="radio" name="book_size" id="size-m" checked>
+<input class="state-input" type="radio" name="book_size" id="size-l">
+<input class="state-input" type="radio" name="book_size" id="size-xl">
+<input class="state-input" type="checkbox" id="aa-open">
+<input class="state-input" type="radio" name="book_page" id="p-0-0" checked>
+<input class="state-input" type="radio" name="book_page" id="p-0-1">
+<input class="state-input" type="radio" name="book_page" id="p-0-2">
+<input class="state-input" type="radio" name="book_page" id="p-0-3">
+<input class="state-input" type="radio" name="book_page" id="p-1-0">
+<input class="state-input" type="radio" name="book_page" id="p-1-1">
+<input class="state-input" type="radio" name="book_page" id="p-1-2">
+
+<div class="book-app" id="bookApp">
+  <label class="aa-backdrop" for="aa-open" aria-label="Close display settings"></label>
+
+  <header class="masthead">
+    <div class="mast-inner">
+      <div class="mast-top">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          </div>
+          <div class="brand-text">
+            <div class="brand-title">Jensen Huang Digital Book</div>
+            <div class="brand-sub">Updated Dec 5, 2026 · Tab 2 auto-refreshes weekly</div>
+          </div>
+        </div>
+        <div class="mast-actions"><a class="shelf-back" href="../" aria-label="Back to Executive Shelf">← Shelf</a><label class="aa-btn" for="aa-open" aria-label="Reader settings">Aa</label></div>
+      </div>
+      <div class="tab-bar" role="tablist">
+        <label class="tab-btn tab-lbl-0" for="p-0-0"><span class="tab-num">1</span><span>Summary</span></label><label class="tab-btn tab-lbl-1" for="p-1-0"><span class="tab-num">2</span><span>Earnings · Q3 FY27</span></label>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-anchor">
+    <div class="settings-drawer" role="dialog" aria-label="Display settings">
+      <div class="drawer-head">
+        <span class="drawer-title">Reader Display</span>
+        <label class="drawer-close" for="aa-open">Done</label>
+      </div>
+      <div class="set-group">
+        <div class="set-label">Theme</div>
+        <div class="seg seg-3">
+          <label class="seg-btn lbl-theme-paper" for="theme-paper">Paper</label>
+          <label class="seg-btn lbl-theme-crisp" for="theme-crisp">Crisp</label>
+          <label class="seg-btn lbl-theme-night" for="theme-night">Night</label>
+        </div>
+      </div>
+      <div class="set-group">
+        <div class="set-label">Typeface</div>
+        <div class="seg seg-2">
+          <label class="seg-btn lbl-font-serif" for="font-serif">Serif</label>
+          <label class="seg-btn lbl-font-sans" for="font-sans">Sans</label>
+        </div>
+      </div>
+      <div class="set-group">
+        <div class="set-label">Text Size</div>
+        <div class="seg seg-4">
+          <label class="seg-btn lbl-size-s" for="size-s">S</label>
+          <label class="seg-btn lbl-size-m" for="size-m">M</label>
+          <label class="seg-btn lbl-size-l" for="size-l">L</label>
+          <label class="seg-btn lbl-size-xl" for="size-xl">XL</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="pills-bar pills-tab-0" aria-label="1 Summary chapters"><label class="pill-btn pill-0-0" for="p-0-0">Business Thinking</label><label class="pill-btn pill-0-1" for="p-0-1">Strategic Evolution Arc</label><label class="pill-btn pill-0-2" for="p-0-2">7 Rhetorical Moves</label><label class="pill-btn pill-0-3" for="p-0-3">Word Choice &amp; Memo</label></nav><nav class="pills-bar pills-tab-1" aria-label="2 Earnings Call chapters"><label class="pill-btn pill-1-0" for="p-1-0">Proof Points</label><label class="pill-btn pill-1-1" for="p-1-1">Spoken Pitch</label><label class="pill-btn pill-1-2" for="p-1-2">Word Choices &amp; Style</label></nav>
+
+  <main class="stage" id="swipeStage">
+    <article class="book-card" id="sheet-0-0">  <div class="ch-meta">    <span class="ch-kicker">1 · SUMMARY</span>    <span class="ch-counter">1 / 4</span>  </div>  <h1 class="ch-title">1. How Jensen Huang Thinks About the Business</h1>  <div class="prose"><p>Jensen Huang does not reason like a conventional semiconductor executive managing quarterly unit margins. He reasons like a systems physicist who treats every constraint in computing—transistors, energy, latency, software—as a single co-designed machine.</p>
+<h3>1. First-Principles &quot;Speed of Light&quot; Physics</h3>
+<p>When scoping an engineering schedule or architecture target, Huang ignores industry benchmarks and asks for the <strong>speed of light</strong>—the theoretical minimum imposed by physics alone. Teams then work backward from that physical limit rather than forward from last year&#x27;s baseline.</p>
+<p>This discipline explains how NVIDIA achieved a <strong>1,000,000× AI computing speedup over 11 years</strong> while Moore&#x27;s Law delivered roughly 100×. Faster iteration cycles also change decision quality: when NVIDIA&#x27;s headquarters architects cut VR rendering time from five hours to ten seconds, they stopped settling for adequate designs and iterated until they reached the optimal one.</p>
+<h3>2. Full-Stack Accelerated Computing Moat</h3>
+<p>Huang rejects the label of chip vendor. As he told GTC Berlin 2026, <em>&quot;What NVIDIA truly is, is an algorithm company that designs silicon to accelerate them.&quot;</em></p>
+<p>NVIDIA&#x27;s moat is <strong>extreme co-design</strong> across every layer: custom GPUs and CPUs, NVLink and Spectrum-X photonics, liquid-cooled racks, system software, <strong>350+ CUDA-X domain libraries</strong>, and open foundation models. Competitors who copy one chip still have to replicate two decades of software libraries used by <strong>11 million+ developers</strong>.</p>
+<h3>3. Creating Zero-Billion-Dollar Markets</h3>
+<p>Most executives size an existing Total Addressable Market before writing a check. Huang reasons from structural computing shifts—like the slowdown of general-purpose CPU scaling—and builds platforms years before commercial demand exists.</p>
+<blockquote><p>&quot;With no more markets to turn to, we decided to build something where we are sure there are no customers.&quot; — Jensen Huang, Caltech Commencement</p></blockquote>
+<p>CUDA (2006), DGX-1 (2016), and Omniverse digital twins all began as zero-billion-dollar markets. By owning the developer standard while the market is zero, NVIDIA defines the rules once the market explodes.</p>
+<h3>4. Flat Organization &amp; Information Velocity</h3>
+<p>Huang views traditional corporate hierarchy as a relic of battlefield chains of command that distorts ground truth. He operates with <strong>40 to 60 direct reports</strong>, skips routine one-on-one status meetings, and opens strategic reviews across ranks so junior engineers and senior VPs share identical context.</p>
+<blockquote><p>&quot;If there is a strategic direction, why do you tell one person? You tell everybody.&quot; — Jensen Huang</p></blockquote>
+<p>Instead of polished monthly status decks, Huang relies on unfiltered <strong>&quot;Top-5 Things&quot; (T5T)</strong> emails to stochastically sample the organization and detect weak signals before small technical defects become existential slips.</p>
+<h3>5. AI Factories &amp; Token Economics</h3>
+<p>Huang permanently reframed data centers from passive IT cost centers into revenue-generating <strong>AI factories</strong>. Just as AC power grids turned fuel into electricity, AI factories take in energy and data and manufacture intelligence tokens at industrial scale.</p>
+<p>Under token economics, buying cheaper, slower silicon destroys unit economics because power envelopes and deployment schedules are fixed. Performance per watt and time-to-token directly determine a customer&#x27;s revenue ceiling.</p></div></article><article class="book-card" id="sheet-0-1">  <div class="ch-meta">    <span class="ch-kicker">1 · SUMMARY</span>    <span class="ch-counter">2 / 4</span>  </div>  <h1 class="ch-title">2. The NVIDIA Strategic Evolution Arc</h1>  <div class="prose"><p>Every era of NVIDIA&#x27;s 33-year trajectory solved a harder parallel-computing bottleneck and reused the resulting software ecosystem to unlock an order-of-magnitude larger market.</p>
+<div class="table-wrap"><table class="book-table"><thead><tr><th>Era</th><th>Core Strategic Shift</th><th>Defining Products &amp; Architecture</th><th>Verified Proof Points</th></tr></thead><tbody><tr><td data-label="Era"><strong>1993–2005</strong> Gaming &amp; Programmable Shading</td><td data-label="Core Strategic Shift">Survived near-bankruptcy to invent the GPU category, offloading 3D transform, lighting, and programmable pixel shading from the CPU.</td><td data-label="Defining Products &amp; Architecture">RIVA 128, GeForce 256, programmable shaders, DirectX hardware acceleration</td><td data-label="Verified Proof Points">RIVA 128 sold 1M units in 4 months (1997); Nasdaq IPO at $12/share (Jan 1999); GeForce 256 launched as world&#x27;s first GPU (Oct 1999); Xbox deal (2000); 3dfx asset acquisition (~$70M, 2001).</td></tr><tr><td data-label="Era"><strong>2006–2015</strong> CUDA &amp; General-Purpose GPU Computing</td><td data-label="Core Strategic Shift">Opened every GeForce and data-center GPU to general-purpose parallel programming—betting early on the end of Dennard scaling.</td><td data-label="Defining Products &amp; Architecture">CUDA platform, GeForce 8800 GTX (G80), cuDNN deep-learning library</td><td data-label="Verified Proof Points">CUDA launched Nov 2006; AlexNet trained on NVIDIA GPUs in 2012, igniting modern deep learning; cuDNN established as the SQL equivalent for neural networks.</td></tr><tr><td data-label="Era"><strong>2016–2023</strong> Data Center Systems &amp; Hopper AI Training</td><td data-label="Core Strategic Shift">Pivoted from discrete chips to complete AI supercomputers, interconnects, and Tensor Core architectures built for large-scale training.</td><td data-label="Defining Products &amp; Architecture">DGX-1 (Pascal), Volta Tensor Cores, Turing RTX, Mellanox InfiniBand, Hopper H100</td><td data-label="Verified Proof Points">Hand-delivered first DGX-1 (1 petaflop, 128GB) to OpenAI (Aug 2016); closed $7B Mellanox acquisition (Apr 2020); Hopper powered the generative AI breakout; crossed $1T market cap (May 2023).</td></tr><tr><td data-label="Era"><strong>2024–2025</strong> Blackwell &amp; Rack-Scale AI Factories</td><td data-label="Core Strategic Shift">Moved the unit of compute from a server to a liquid-cooled rack functioning as one giant GPU on a strict one-year product rhythm.</td><td data-label="Defining Products &amp; Architecture">Blackwell &amp; Blackwell Ultra NVL72, Spectrum-X Ethernet, NVIDIA NIM, Dynamo AI OS</td><td data-label="Verified Proof Points">FY25 revenue hit $130.5B and FY26 reached $215.9B; joined the Dow Jones Industrial Average (2024); became the first company to close above $5T market cap (Oct 2025).</td></tr><tr><td data-label="Era"><strong>2026+</strong> Vera Rubin, Agentic Inference &amp; Physical AI</td><td data-label="Core Strategic Shift">Expanded the AI factory from single-turn LLMs to full autonomous agents, containerized 14-day deployments, silicon-enforced safety, and robotics.</td><td data-label="Defining Products &amp; Architecture">Vera Rubin NVL72, Vera CPU, Spectrum-X Photonics, DSX POD, OpenShell &amp; Sentry, Hyperion, Isaac GR00T</td><td data-label="Verified Proof Points">Q3 FY27 revenue hit $115.8B (+103% YoY); Vera Rubin generated nearly $20B in its debut quarter; 100% cable-free liquid cooling with &lt;5-minute node assembly; pending Hugging Face acquisition.</td></tr></tbody></table></div></div></article><article class="book-card" id="sheet-0-2">  <div class="ch-meta">    <span class="ch-kicker">1 · SUMMARY</span>    <span class="ch-counter">3 / 4</span>  </div>  <h1 class="ch-title">3. Linguistic Fingerprint: Seven Signature Rhetorical Moves</h1>  <div class="prose"><p>Jensen Huang&#x27;s persuasive power does not come from theatrical polish. It comes from making complex computer architecture feel physically inevitable, economically obvious, and unmistakably urgent.</p>
+<h3>1. First-Principles Physics Metaphors</h3>
+<p>Huang anchors business strategy in physical laws—energy, thermodynamics, silicon area, and light—so objections sound like arguments against physics rather than sales pushback.</p>
+<blockquote><p>&quot;AI is a five-layer cake. Energy powers advanced computers that are part of an AI factory that generates tokens, digital intelligence from the models that run on it, that are integrated into every application.&quot; — GTC Berlin 2026</p></blockquote>
+<h3>2. Counterintuitive Economic Reframes (&quot;CEO Math&quot;)</h3>
+<p>He compresses complex total-cost-of-ownership debates into memorable, slightly playful inversions that stick in executive rooms long after the slide deck closes. He calls it <em>&quot;CEO math—not accurate, but correct.&quot;</em></p>
+<ul><li><strong>Efficiency era (Computex 2024):</strong> <em>&quot;The more you buy, the more you save.&quot;</em></li><li><strong>Token-factory era (GTC 2025):</strong> <em>&quot;The more you buy, the more revenue you get.&quot;</em></li><li><strong>Capital-allocation defense (Goldman Sachs Communacopia, Sept 2026):</strong> <em>&quot;I put in one, and a hundred comes back. Is that circular?&quot;</em></li></ul>
+<h3>3. Stacked Architectural Storytelling</h3>
+<p>Huang rarely introduces a product in isolation. He builds a vertical stack from bottom to top—energy, silicon, interconnects, system software, CUDA-X libraries, open models, end industries—so the audience grasps why a point competitor cannot match system-level throughput.</p>
+<h3>4. Crisp Contrast Definitions (&quot;Not X — It&#x27;s Y&quot;)</h3>
+<p>He wins framing battles early by redefining the category in one clean contrast sentence before anyone else can anchor on an outdated mental model.</p>
+<blockquote><p>&quot;AI is not just software technology... AI is a manufacturing industry.&quot; — GTC Berlin 2026</p></blockquote>
+<blockquote><p>&quot;You do not want to just be consuming the AI; you want to be producing the AI.&quot; — GTC Berlin 2026</p></blockquote>
+<h3>5. Whiteboard-Style Causal Chains (&quot;Show Your Reasoning&quot;)</h3>
+<p>Whether addressing Wall Street analysts, Stanford MBAs, or internal engineers, Huang thinks aloud step by step. He walks through the exact chain of cause and effect so the audience arrives at his conclusion on their own.</p>
+<blockquote><p>&quot;If you send me something and you want my input on it, and in my review of it I share with you how I reasoned through it, I&#x27;ve made a contribution to you.&quot; — Stanford GSB</p></blockquote>
+<h3>6. Tangible Physical Scale Anchoring</h3>
+<p>Abstract teraflops mean little to boards and policymakers. Huang translates orders-of-magnitude leaps into vivid physical props and relatable human comparisons.</p>
+<blockquote><p>&quot;In the year 2016, I delivered 1 petaflop and 128GB to a small company called OpenAI. This [RTX Spark] is 1 petaflop and 128GB. The only difference is I can hold this like this, and DGX-1 took two people to carry upstairs.&quot; — GTC Berlin 2026</p></blockquote>
+<h3>7. Enthusiastic Technical Precision Paired With Survival Urgency</h3>
+<p>Huang blends unguarded engineering joy—<em>&quot;Now CUDA makes phone calls&quot;</em> after T-Mobile and Nokia&#x27;s first commercial AI-RAN call—with relentless urgency rooted in NVIDIA&#x27;s near-death RIVA 128 history: <em>&quot;Our company is thirty days from going out of business.&quot;</em> The combination conveys both technical mastery and zero complacency.</p></div></article><article class="book-card" id="sheet-0-3">  <div class="ch-meta">    <span class="ch-kicker">1 · SUMMARY</span>    <span class="ch-counter">4 / 4</span>  </div>  <h1 class="ch-title">4. Word Choice Calibration and Executive Communication Format</h1>  <div class="prose"><h3>Word Choice Calibration: Say This, Avoid That</h3>
+<div class="table-wrap"><table class="book-table"><thead><tr><th>Dimension</th><th>High-Frequency Jensen Phrases</th><th>Anti-Patterns to Eliminate</th></tr></thead><tbody><tr><td data-label="Dimension"><strong>Company Identity</strong></td><td data-label="High-Frequency Jensen Phrases">&quot;Full-stack accelerated computing platform,&quot; &quot;an algorithm company that designs silicon,&quot; &quot;AI infrastructure company&quot;</td><td data-label="Anti-Patterns to Eliminate">&quot;GPU vendor,&quot; &quot;chipmaker,&quot; &quot;hardware supplier&quot;</td></tr><tr><td data-label="Dimension"><strong>Data Centers</strong></td><td data-label="High-Frequency Jensen Phrases">&quot;AI factory,&quot; &quot;token generator,&quot; &quot;one giant GPU,&quot; &quot;production of intelligence&quot;</td><td data-label="Anti-Patterns to Eliminate">&quot;Server farm,&quot; &quot;IT cost center,&quot; &quot;legacy compute cluster&quot;</td></tr><tr><td data-label="Dimension"><strong>Economics &amp; CapEx</strong></td><td data-label="High-Frequency Jensen Phrases">&quot;Tokens per watt,&quot; &quot;time to token,&quot; &quot;the more you buy, the more revenue you get,&quot; &quot;cost of delay&quot;</td><td data-label="Anti-Patterns to Eliminate">&quot;Sticker price per chip,&quot; &quot;hardware depreciation,&quot; &quot;discretionary IT spend&quot;</td></tr><tr><td data-label="Dimension"><strong>Engineering Philosophy</strong></td><td data-label="High-Frequency Jensen Phrases">&quot;Extreme co-design,&quot; &quot;speed of light,&quot; &quot;one-year rhythm,&quot; &quot;from first principles&quot;</td><td data-label="Anti-Patterns to Eliminate">&quot;Incremental roadmap,&quot; &quot;siloed hardware/software handoffs,&quot; &quot;industry-standard cycle&quot;</td></tr><tr><td data-label="Dimension"><strong>Software Moat</strong></td><td data-label="High-Frequency Jensen Phrases">&quot;CUDA-X crown jewels,&quot; &quot;domain-specific libraries,&quot; &quot;open models for sovereign intelligence&quot;</td><td data-label="Anti-Patterns to Eliminate">&quot;Value-add software,&quot; &quot;bundled drivers,&quot; &quot;ecosystem lock-in&quot;</td></tr><tr><td data-label="Dimension"><strong>Agentic &amp; Physical AI</strong></td><td data-label="High-Frequency Jensen Phrases">&quot;Agents are the new form of software,&quot; &quot;sandbox and harness,&quot; &quot;policy enforced in silicon,&quot; &quot;digital twin&quot;</td><td data-label="Anti-Patterns to Eliminate">&quot;Chatbot wrapper,&quot; &quot;experimental automation,&quot; &quot;science-fiction robotics&quot;</td></tr><tr><td data-label="Dimension"><strong>Strategy &amp; Planning</strong></td><td data-label="High-Frequency Jensen Phrases">&quot;Continuous planning,&quot; &quot;ground truth,&quot; &quot;zero-billion-dollar market,&quot; &quot;detect weak signals&quot;</td><td data-label="Anti-Patterns to Eliminate">&quot;Five-year static strategic plan,&quot; &quot;filtered executive summaries,&quot; &quot;chasing mature TAMs&quot;</td></tr><tr><td data-label="Dimension"><strong>Accountability &amp; Culture</strong></td><td data-label="High-Frequency Jensen Phrases">&quot;Intellectual honesty,&quot; &quot;reasoning out loud,&quot; &quot;resilience through pain and suffering&quot;</td><td data-label="Anti-Patterns to Eliminate">&quot;Defensive post-mortems,&quot; &quot;sugarcoated status updates,&quot; &quot;back-channel politics&quot;</td></tr></tbody></table></div>
+<h3>Jensen&#x27;s Executive Communication Format</h3>
+<p>Huang designs internal and external communication to maximize <strong>signal-to-noise ratio</strong> and compress the distance between technical reality and executive action.</p>
+<ol><li><strong>The &quot;Top-5 Things&quot; (T5T) Discipline:</strong> Employees send short, five-bullet updates capturing what they are building, what is shifting in the market, and where friction is emerging. No slide templates, no narrative padding—just raw ground truth so leadership spots weak signals early.</li><li><strong>Reason Out Loud, Never Just Pronounce:</strong> When reviewing a proposal or answering an analyst question, walk through the first-principles logic chain explicitly. Showing <em>how</em> you reasoned teaches the room the mental model instead of forcing blind compliance.</li><li><strong>Broadcast Context to Everyone at Once:</strong> Avoid cascading watered-down messages through five management layers. Deliver strategic direction directly to the widest relevant group so engineers on the floor hear the exact same thesis as senior executives.</li><li><strong>Lead With the Physical Bottleneck, Then the Economic Consequence:</strong> Open executive memos and pitches with the structural shift (power, latency, assembly time, token throughput), quantify the dollar impact of solving it, and close with named production proof points.</li><li><strong>Normalize Public Intellectual Honesty:</strong> Treat misses as shared engineering data rather than private blame. State plainly what failed, why the assumption broke, and how the architecture changed—preserving speed when existential bets need fast course correction.</li></ol></div></article><article class="book-card" id="sheet-1-0">  <div class="ch-meta">    <span class="ch-kicker">2 · EARNINGS CALL · Q3 FY27</span>    <span class="ch-counter">1 / 3</span>  </div>  <h1 class="ch-title">1. Proof Points</h1>  <div class="prose"><div class="meta-strip"><strong>Quarter:</strong> Q3 FY27 (ended Oct 25, 2026) · <strong>Reported:</strong> Nov 17, 2026 · <strong>Sources:</strong> NVIDIA Q3 FY27 Official Press Release, SEC Ex-99.2 CFO Commentary, Q3 FY27 Earnings Call Transcript <em>(Note: Interim CEO &amp; CFO Colette Kress delivered the Nov 17 report during Jensen Huang&#x27;s brief Nov 12–22 departure; NVIDIA&#x27;s Board reinstated Huang as President &amp; CEO on Nov 23, 2026. Page 2 renders the verified Q3 FY27 results in Huang&#x27;s executive speaking voice.)</em></div>
+<div class="table-wrap"><table class="book-table"><thead><tr><th>Metric</th><th>Verified Result</th><th>Strategic Significance</th></tr></thead><tbody><tr><td data-label="Metric"><strong>Total Revenue</strong></td><td data-label="Verified Result"><strong>$115.8B</strong> (+20% QoQ, +103% YoY)</td><td data-label="Strategic Significance">Eleventh consecutive quarter of sequential growth; doubled year-over-year at a &gt;$460B annualized run rate.</td></tr><tr><td data-label="Metric"><strong>Data Center Revenue</strong></td><td data-label="Verified Result"><strong>$107.6B</strong> (+21% QoQ, +110% YoY)</td><td data-label="Strategic Significance">Hyperscale hit <strong>$60.1B</strong> (+71% YoY) while <strong>AI Clouds, Industrial &amp; Enterprise surged 195% YoY to $47.5B</strong>, proving broad diversification beyond hyperscalers.</td></tr><tr><td data-label="Metric"><strong>Vera Rubin NVL72 Ramp</strong></td><td data-label="Verified Result"><strong>Nearly $20B</strong> in first production quarter</td><td data-label="Strategic Significance">Fastest architecture ramp in NVIDIA history; hyperscalers deployed racks into production in ~1 month—half the time of Grace Blackwell.</td></tr><tr><td data-label="Metric"><strong>Networking Franchise</strong></td><td data-label="Verified Result"><strong>Exceeded $21B</strong> in Q3 alone</td><td data-label="Strategic Significance">NVLink, Spectrum-X Ethernet, and BlueField-4 DPU scale cements NVIDIA as the world&#x27;s largest networking platform for AI factories.</td></tr><tr><td data-label="Metric"><strong>Gross Margin &amp; EPS</strong></td><td data-label="Verified Result"><strong>74.8% GAAP / 74.9% Non-GAAP GM</strong>; <strong>$2.68 Non-GAAP EPS</strong> (+111% YoY)</td><td data-label="Strategic Significance">Margins expanded 1.4 pts YoY on Blackwell Ultra mix and held near 75% even as initial Vera Rubin shipments commenced.</td></tr><tr><td data-label="Metric"><strong>Edge Computing &amp; Physical AI</strong></td><td data-label="Verified Result"><strong>$8.2B</strong> (+14% QoQ, +42% YoY)</td><td data-label="Strategic Significance">Powered by Blackwell workstations, RTX Spark laptops, DGX Spark 64GB, Hyperion AV fleets (Mercedes-Benz, Volvo, VW), and Isaac GR00T robotics.</td></tr><tr><td data-label="Metric"><strong>Ecosystem &amp; Open Models</strong></td><td data-label="Verified Result"><strong>Pending Hugging Face acquisition</strong> (18M+ developers, 200K companies)</td><td data-label="Strategic Significance">Pairs open-model distribution with Nemotron, OpenShell + BlueField-4 Sentry agent safety, and up to <strong>2 GW</strong> Australian DSX buildout by 2027.</td></tr><tr><td data-label="Metric"><strong>Cash Flow &amp; Capital Return</strong></td><td data-label="Verified Result"><strong>$43.8B Free Cash Flow</strong>; <strong>$28.1B returned</strong> to shareholders</td><td data-label="Strategic Significance">$22.1B in buybacks and $6.0B in dividends, with <strong>$227.3B</strong> remaining authorization; multi-year supply commitments scaled to <strong>$390B</strong>.</td></tr><tr><td data-label="Metric"><strong>Q4 FY27 &amp; FY28 Outlook</strong></td><td data-label="Verified Result"><strong>$130.0B ± 3%</strong> Q4 revenue (71–72% GM); <strong>FY28 growth raised to ~75%</strong></td><td data-label="Strategic Significance">Q4 assumes zero China Data Center compute revenue; FY28 growth outlook raised from 70% to 75% on verified multi-year demand and supply.</td></tr></tbody></table></div></div></article><article class="book-card" id="sheet-1-1">  <div class="ch-meta">    <span class="ch-kicker">2 · EARNINGS CALL · Q3 FY27</span>    <span class="ch-counter">2 / 3</span>  </div>  <h1 class="ch-title">2. Spoken Pitch</h1>  <div class="prose"><div class="delivery-pill"><span class="delivery-dot" aria-hidden="true"></span>Spoken Script · ~2.8 min (418 words)</div><p>Good afternoon, everyone. Let&#x27;s step back and look at the ground truth of what just happened in the third quarter of fiscal 2027.</p>
+<p>We delivered <strong>$115.8 billion in revenue</strong>—up 20% sequentially and <strong>up 103% from a year ago</strong>. That marks eleven straight quarters of sequential growth, with <strong>74.9% non-GAAP gross margin</strong>, <strong>$43.8 billion in free cash flow</strong>, and <strong>$28.1 billion returned to shareholders</strong>.</p>
+<p>Why is demand accelerating at this scale? Because the world is not buying server refreshes—it is building a brand-new industrial infrastructure: <strong>AI factories</strong> that manufacture digital intelligence.</p>
+<p>Look inside our <strong>$107.6 billion Data Center business</strong>, up 110% year over year. Hyperscale grew 71% to <strong>$60.1 billion</strong>, while <strong>AI Clouds, Industrial, and Enterprise nearly tripled—up 195% year over year to $47.5 billion</strong>. Clouds, enterprises, and sovereign nations are all standing up token production.</p>
+<p>This quarter, <strong>Vera Rubin NVL72</strong> launched into the fastest ramp in NVIDIA&#x27;s history—generating <strong>nearly $20 billion in its first quarter of production</strong>. Because we extreme co-designed the entire rack—zero cables, 100% liquid-cooled—hyperscalers like <strong>CoreWeave, Google Cloud, Microsoft Azure, Oracle Cloud Infrastructure, and Nebius</strong> brought Rubin into production in roughly one month, half the time of Grace Blackwell, with <strong>SpaceXSI</strong> next.</p>
+<p>Alongside the GPU, standalone <strong>Vera CPUs</strong> are scaling at <strong>AWS, Meta, OpenAI, CoreWeave, Oracle, and Nebius</strong> for agent execution. Meanwhile, our networking franchise—NVLink, Spectrum-X, and BlueField-4—<strong>exceeded $21 billion in Q3</strong>, because when you connect 72 GPUs into one giant computer, the network <em>is</em> the computer.</p>
+<p>Above the silicon, we are building the operating system for safe, sovereign AI. We launched <strong>OpenShell</strong> and hardware <strong>Sentry</strong> on BlueField-4, swept <strong>MLPerf Training and Endpoints</strong> while leading MLPerf Inference preview on Rubin, partnered with <strong>Palantir</strong>, and announced our agreement to acquire <strong>Hugging Face</strong>—connecting 18 million developers directly to open models like Nemotron.</p>
+<p>At the edge, <strong>Edge Computing reached $8.2 billion</strong>, up 42% year over year, led by <strong>RTX Spark</strong> laptops, <strong>Mercedes-Benz, Volvo, and Volkswagen</strong> on <strong>Hyperion</strong>, <strong>Agile Robots</strong> on <strong>Jetson Thor</strong>, and <strong>T-Mobile and Nokia&#x27;s</strong> first commercial <strong>AI-RAN</strong> call.</p>
+<p>To support this buildout, we have expanded our multi-year <strong>supply commitments to $390 billion to secure the memory and capacity our customers require</strong>. For Q4—assuming zero Data Center compute revenue from China—we are guiding to <strong>$130.0 billion</strong>, with 71% to 72% gross margins during the Rubin ramp, and we raised our <strong>fiscal 2028 growth outlook to 75%</strong>.</p>
+<p>Every layer of the stack is in full production. Thank you.</p></div></article><article class="book-card" id="sheet-1-2">  <div class="ch-meta">    <span class="ch-kicker">2 · EARNINGS CALL · Q3 FY27</span>    <span class="ch-counter">3 / 3</span>  </div>  <h1 class="ch-title">3. Word Choices &amp; Style</h1>  <div class="prose"><div class="table-wrap"><table class="book-table"><thead><tr><th>Exact Phrase Used in the Pitch</th><th>Jensen Style Technique</th><th>Why It Works in Executive Rooms</th></tr></thead><tbody><tr><td data-label="Exact Phrase Used in the Pitch"><em>&quot;Let&#x27;s step back and look at the ground truth of what just happened&quot;</em></td><td data-label="Jensen Style Technique"><strong>Ground-Truth Reset</strong></td><td data-label="Why It Works in Executive Rooms">Cuts through market noise and governance distractions immediately, anchoring the room in audited financial facts.</td></tr><tr><td data-label="Exact Phrase Used in the Pitch"><em>&quot;the world is not buying server refreshes—it is building a brand-new industrial infrastructure: AI factories&quot;</em></td><td data-label="Jensen Style Technique"><strong>Crisp Contrast Definition (&quot;Not X — It&#x27;s Y&quot;)</strong></td><td data-label="Why It Works in Executive Rooms">Refutes cyclical semiconductor skepticism by reframing CapEx as a secular industrial buildout rather than an IT upgrade cycle.</td></tr><tr><td data-label="Exact Phrase Used in the Pitch"><em>&quot;nearly tripled—up 195% year over year to $47.5 billion&quot;</em></td><td data-label="Jensen Style Technique"><strong>Broadening Proof Point</strong></td><td data-label="Why It Works in Executive Rooms">Directly disarms the hyperscaler concentration bear case with a single concrete non-hyperscale growth metric.</td></tr><tr><td data-label="Exact Phrase Used in the Pitch"><em>&quot;Because we extreme co-designed the entire rack—zero cables, 100% liquid-cooled—hyperscalers... brought Rubin into production in roughly one month, half the time of Grace Blackwell&quot;</em></td><td data-label="Jensen Style Technique"><strong>Whiteboard Causal Chain</strong></td><td data-label="Why It Works in Executive Rooms">Links an engineering design choice directly to customer deployment velocity—showing <em>why</em> Vera Rubin hit nearly $20B in quarter one.</td></tr><tr><td data-label="Exact Phrase Used in the Pitch"><em>&quot;when you connect 72 GPUs into one giant computer, the network is the computer&quot;</em></td><td data-label="Jensen Style Technique"><strong>First-Principles Systems Compression</strong></td><td data-label="Why It Works in Executive Rooms">Explains a &gt;$21B quarterly networking business in one memorable sentence that even non-technical CFOs immediately repeat.</td></tr><tr><td data-label="Exact Phrase Used in the Pitch"><em>&quot;connecting 18 million developers directly to open models like Nemotron&quot;</em></td><td data-label="Jensen Style Technique"><strong>Ecosystem Leverage Framing</strong></td><td data-label="Why It Works in Executive Rooms">Positions the pending Hugging Face acquisition as developer distribution and software stickiness rather than defensive M&amp;A.</td></tr><tr><td data-label="Exact Phrase Used in the Pitch"><em>&quot;we have expanded our multi-year supply commitments to $390 billion to secure the memory and capacity our customers require&quot;</em></td><td data-label="Jensen Style Technique"><strong>Reframing Risk as Conviction</strong></td><td data-label="Why It Works in Executive Rooms">Turns a potential balance-sheet concern into tangible proof of verified multi-year visibility and supply-chain discipline.</td></tr><tr><td data-label="Exact Phrase Used in the Pitch"><em>&quot;assuming zero Data Center compute revenue from China—we are guiding to $130.0 billion&quot;</em></td><td data-label="Jensen Style Technique"><strong>Clean Floor-Setting Precision</strong></td><td data-label="Why It Works in Executive Rooms">Removes geopolitical downside ambiguity upfront so investors view the $130B guide and 75% FY28 outlook as de-risked execution.</td></tr></tbody></table></div></div></article>
+  </main>
+
+  <footer class="bottom-bar">
+    <div class="bottom-inner" id="foot-0-0">  <span class="nav-btn is-disabled">← Prev</span>  <div class="nav-center">    <div class="nav-count">1 / 4</div>    <div class="nav-dots"><label class="dot is-cur" for="p-0-0" aria-label="Page 1"></label><label class="dot" for="p-0-1" aria-label="Page 2"></label><label class="dot" for="p-0-2" aria-label="Page 3"></label><label class="dot" for="p-0-3" aria-label="Page 4"></label></div>  </div>  <label class="nav-btn is-next" for="p-0-1">Next →</label></div><div class="bottom-inner" id="foot-0-1">  <label class="nav-btn" for="p-0-0">← Prev</label>  <div class="nav-center">    <div class="nav-count">2 / 4</div>    <div class="nav-dots"><label class="dot" for="p-0-0" aria-label="Page 1"></label><label class="dot is-cur" for="p-0-1" aria-label="Page 2"></label><label class="dot" for="p-0-2" aria-label="Page 3"></label><label class="dot" for="p-0-3" aria-label="Page 4"></label></div>  </div>  <label class="nav-btn is-next" for="p-0-2">Next →</label></div><div class="bottom-inner" id="foot-0-2">  <label class="nav-btn" for="p-0-1">← Prev</label>  <div class="nav-center">    <div class="nav-count">3 / 4</div>    <div class="nav-dots"><label class="dot" for="p-0-0" aria-label="Page 1"></label><label class="dot" for="p-0-1" aria-label="Page 2"></label><label class="dot is-cur" for="p-0-2" aria-label="Page 3"></label><label class="dot" for="p-0-3" aria-label="Page 4"></label></div>  </div>  <label class="nav-btn is-next" for="p-0-3">Next →</label></div><div class="bottom-inner" id="foot-0-3">  <label class="nav-btn" for="p-0-2">← Prev</label>  <div class="nav-center">    <div class="nav-count">4 / 4</div>    <div class="nav-dots"><label class="dot" for="p-0-0" aria-label="Page 1"></label><label class="dot" for="p-0-1" aria-label="Page 2"></label><label class="dot" for="p-0-2" aria-label="Page 3"></label><label class="dot is-cur" for="p-0-3" aria-label="Page 4"></label></div>  </div>  <label class="nav-btn is-next" for="p-1-0">Earnings →</label></div><div class="bottom-inner" id="foot-1-0">  <label class="nav-btn" for="p-0-3">← Summary</label>  <div class="nav-center">    <div class="nav-count">1 / 3</div>    <div class="nav-dots"><label class="dot is-cur" for="p-1-0" aria-label="Page 1"></label><label class="dot" for="p-1-1" aria-label="Page 2"></label><label class="dot" for="p-1-2" aria-label="Page 3"></label></div>  </div>  <label class="nav-btn is-next" for="p-1-1">Next →</label></div><div class="bottom-inner" id="foot-1-1">  <label class="nav-btn" for="p-1-0">← Prev</label>  <div class="nav-center">    <div class="nav-count">2 / 3</div>    <div class="nav-dots"><label class="dot" for="p-1-0" aria-label="Page 1"></label><label class="dot is-cur" for="p-1-1" aria-label="Page 2"></label><label class="dot" for="p-1-2" aria-label="Page 3"></label></div>  </div>  <label class="nav-btn is-next" for="p-1-2">Next →</label></div><div class="bottom-inner" id="foot-1-2">  <label class="nav-btn" for="p-1-1">← Prev</label>  <div class="nav-center">    <div class="nav-count">3 / 3</div>    <div class="nav-dots"><label class="dot" for="p-1-0" aria-label="Page 1"></label><label class="dot" for="p-1-1" aria-label="Page 2"></label><label class="dot is-cur" for="p-1-2" aria-label="Page 3"></label></div>  </div>  <label class="nav-btn is-next" for="p-0-0">Summary →</label></div>
+  </footer>
+</div>
+
+<!-- Optional Progressive Enhancement (Swipe, Arrow Keys, Scroll-to-Top & Persistence when JS is allowed;
+     100% of tabs, chapter pills, Prev/Next, Aa drawer, themes, fonts & text sizes work with ZERO JS!) -->
+<script>
+(function(){
+  var IDS = ["p-0-0", "p-0-1", "p-0-2", "p-0-3", "p-1-0", "p-1-1", "p-1-2"];
+  var KEY = "jensen_huang_digital_book_css_v1";
+  var groups = ["book_page", "book_theme", "book_font", "book_size"];
+
+  function saveState(){
+    try {
+      var data = {};
+      groups.forEach(function(g){
+        var el = document.querySelector('input[name="'+g+'"]:checked');
+        if(el) data[g] = el.id;
+      });
+      localStorage.setItem(KEY, JSON.stringify(data));
+    } catch(e) {}
+  }
+
+  function restoreState(){
+    try {
+      var raw = localStorage.getItem(KEY);
+      if(!raw) return;
+      var data = JSON.parse(raw);
+      groups.forEach(function(g){
+        if(data[g]){
+          var el = document.getElementById(data[g]);
+          if(el) el.checked = true;
+        }
+      });
+    } catch(e) {}
+  }
+
+  function syncThemeMeta(){
+    var meta = document.getElementById("meta-theme");
+    if(!meta) return;
+    if(document.getElementById("theme-night").checked) meta.setAttribute("content", "#0D1117");
+    else if(document.getElementById("theme-crisp").checked) meta.setAttribute("content", "#F1F3F4");
+    else meta.setAttribute("content", "#EDE9DF");
+  }
+
+  function goDelta(delta){
+    var cur = document.querySelector('input[name="book_page"]:checked');
+    if(!cur) return;
+    var idx = IDS.indexOf(cur.id);
+    if(idx === -1) return;
+    var nxt = idx + delta;
+    if(nxt < 0 || nxt >= IDS.length) return;
+    var target = document.getElementById(IDS[nxt]);
+    if(target){
+      target.checked = true;
+      saveState();
+      window.scrollTo({top: 0, behavior: "smooth"});
+    }
+  }
+
+  restoreState();
+  syncThemeMeta();
+
+  document.querySelectorAll('input[name="book_page"]').forEach(function(inp){
+    inp.addEventListener("change", function(){
+      saveState();
+      window.scrollTo({top: 0, behavior: "smooth"});
+    });
+  });
+
+  document.querySelectorAll('input[name="book_theme"], input[name="book_font"], input[name="book_size"]').forEach(function(inp){
+    inp.addEventListener("change", function(){
+      saveState();
+      syncThemeMeta();
+    });
+  });
+
+  document.addEventListener("keydown", function(e){
+    if(e.key === "ArrowRight") goDelta(1);
+    else if(e.key === "ArrowLeft") goDelta(-1);
+  });
+
+  var sx = 0, sy = 0;
+  var stage = document.getElementById("swipeStage");
+  if(stage){
+    stage.addEventListener("touchstart", function(e){
+      if(e.touches.length === 1){ sx = e.touches[0].clientX; sy = e.touches[0].clientY; }
+    }, {passive: true});
+    stage.addEventListener("touchend", function(e){
+      if(!e.changedTouches.length) return;
+      var dx = e.changedTouches[0].clientX - sx;
+      var dy = e.changedTouches[0].clientY - sy;
+      if(Math.abs(dx) >= 60 && Math.abs(dx) > Math.abs(dy) * 1.5){
+        goDelta(dx < 0 ? 1 : -1);
+      }
+    }, {passive: true});
+  }
+})();
+</script>
+</body>
+</html>

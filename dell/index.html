@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Michael Dell Digital Book">
+<meta name="theme-color" content="#EDE9DF" id="meta-theme">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20128%20128%22%3E%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2228%22%20fill%3D%22%231E293B%22/%3E%3Crect%20x%3D%2222%22%20y%3D%2220%22%20width%3D%2284%22%20height%3D%2288%22%20rx%3D%2210%22%20fill%3D%22%23FBF9F4%22/%3E%3Crect%20x%3D%2222%22%20y%3D%2220%22%20width%3D%2216%22%20height%3D%2288%22%20rx%3D%224%22%20fill%3D%22%230076CE%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2238%22%20width%3D%2246%22%20height%3D%228%22%20rx%3D%224%22%20fill%3D%22%231E293B%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2256%22%20width%3D%2238%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%2364748B%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2270%22%20width%3D%2242%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%2364748B%22/%3E%3Ccircle%20cx%3D%2288%22%20cy%3D%2292%22%20r%3D%227%22%20fill%3D%22%231E293B%22/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20128%20128%22%3E%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2228%22%20fill%3D%22%231E293B%22/%3E%3Crect%20x%3D%2222%22%20y%3D%2220%22%20width%3D%2284%22%20height%3D%2288%22%20rx%3D%2210%22%20fill%3D%22%23FBF9F4%22/%3E%3Crect%20x%3D%2222%22%20y%3D%2220%22%20width%3D%2216%22%20height%3D%2288%22%20rx%3D%224%22%20fill%3D%22%230076CE%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2238%22%20width%3D%2246%22%20height%3D%228%22%20rx%3D%224%22%20fill%3D%22%231E293B%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2256%22%20width%3D%2238%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%2364748B%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2270%22%20width%3D%2242%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%2364748B%22/%3E%3Ccircle%20cx%3D%2288%22%20cy%3D%2292%22%20r%3D%227%22%20fill%3D%22%231E293B%22/%3E%3C/svg%3E">
+<title>Michael Dell Digital Book — Summary &amp; Q3 FY27</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+  background: #EDE9DF;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Visually hidden state inputs — iOS WKWebView safe (never display:none, never horizontal scroll) */
+.state-input {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  overflow: hidden;
+  border: 0;
+}
+
+/* Base Theme Variables (Paper Default) */
+.book-app {
+  --desk: #EDE9DF;
+  --paper: #FBF9F4;
+  --elev: #F4EFE4;
+  --chrome: rgba(251, 249, 244, 0.96);
+  --ink: #1B2028;
+  --ink2: #4B5563;
+  --muted: #6B7280;
+  --border: #E2DACB;
+  --bstrong: #CFC5B2;
+  --shadow: 0 8px 26px rgba(27, 32, 40, 0.07), 0 1px 2px rgba(27, 32, 40, 0.05);
+  --code: rgba(30, 41, 59, 0.07);
+  --rfont: Charter, "Bitstream Charter", "Iowan Old Style", Georgia, Cambria, serif;
+  --ufont: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --rsize: 17.5px;
+  --accent: #1E293B;
+  --asoft: rgba(30, 41, 59, 0.09);
+  --aborder: rgba(30, 41, 59, 0.25);
+  --acontrast: #FFFFFF;
+
+  min-height: 100vh;
+  background: var(--desk);
+  color: var(--ink);
+  font-family: var(--ufont);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Pure-CSS Theme State Overrides */
+#theme-crisp:checked ~ .book-app {
+  --desk: #F1F3F4;
+  --paper: #FFFFFF;
+  --elev: #F8F9FA;
+  --chrome: rgba(255, 255, 255, 0.96);
+  --ink: #111827;
+  --ink2: #374151;
+  --muted: #6B7280;
+  --border: #E5E7EB;
+  --bstrong: #D1D5DB;
+  --code: #F3F4F6;
+}
+
+#theme-night:checked ~ .book-app {
+  --desk: #0D1117;
+  --paper: #161B22;
+  --elev: #1D242E;
+  --chrome: rgba(22, 27, 34, 0.96);
+  --ink: #E6EDF3;
+  --ink2: #C9D1D9;
+  --muted: #8B949E;
+  --border: #30363D;
+  --bstrong: #484F58;
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --code: rgba(230, 237, 243, 0.09);
+}
+
+/* Pure-CSS Font & Size State Overrides */
+#font-sans:checked ~ .book-app {
+  --rfont: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+#size-s:checked ~ .book-app { --rsize: 15.5px; }
+#size-m:checked ~ .book-app { --rsize: 17.5px; }
+#size-l:checked ~ .book-app { --rsize: 19.5px; }
+#size-xl:checked ~ .book-app { --rsize: 21.5px; }
+
+/* Highlight active Aa setting pills via pure CSS */
+#theme-paper:checked ~ .book-app .lbl-theme-paper,
+#theme-crisp:checked ~ .book-app .lbl-theme-crisp,
+#theme-night:checked ~ .book-app .lbl-theme-night,
+#font-serif:checked ~ .book-app .lbl-font-serif,
+#font-sans:checked ~ .book-app .lbl-font-sans,
+#size-s:checked ~ .book-app .lbl-size-s,
+#size-m:checked ~ .book-app .lbl-size-m,
+#size-l:checked ~ .book-app .lbl-size-l,
+#size-xl:checked ~ .book-app .lbl-size-xl {
+  background: var(--accent);
+  color: var(--acontrast);
+  border-color: var(--accent);
+}
+
+/* Mobile Aa Drawer Toggle via Pure CSS Checkbox */
+#aa-open:checked ~ .book-app .settings-drawer { display: block; }
+#aa-open:checked ~ .book-app .aa-backdrop { display: block; }
+#aa-open:checked ~ .book-app .aa-btn {
+  background: var(--accent);
+  color: var(--acontrast);
+  border-color: var(--accent);
+}
+
+label {
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+label > * {
+  pointer-events: none;
+}
+
+/* Sticky Masthead */
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--chrome);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.mast-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 10px 14px 10px;
+}
+
+.mast-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brand-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--accent);
+  color: var(--acontrast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+
+.brand-text { min-width: 0; }
+
+.brand-title {
+  font-size: 15.5px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.brand-sub {
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.aa-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--bstrong);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+}
+
+/* 2-Tab Segmented Bar with Numbered Badges */
+.tab-bar {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 8px;
+}
+
+.tab-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--elev);
+  color: var(--ink2);
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: all 0.16s;
+}
+
+.tab-num {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: var(--border);
+  color: var(--ink2);
+  font-size: 11.5px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Pure-CSS Aa Drawer + Tap-Outside Backdrop */
+.aa-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(15, 23, 42, 0.22);
+}
+
+.drawer-anchor {
+  position: relative;
+  max-width: 860px;
+  margin: 0 auto;
+  z-index: 60;
+}
+
+.settings-drawer {
+  display: none;
+  position: fixed;
+  right: 14px;
+  top: 56px;
+  z-index: 65;
+  width: 282px;
+  background: var(--paper);
+  border: 1px solid var(--bstrong);
+  border-radius: 14px;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.22);
+  padding: 14px;
+}
+
+.drawer-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.drawer-title {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+}
+
+.drawer-close {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--asoft);
+}
+
+.set-group { margin-bottom: 12px; }
+.set-group:last-child { margin-bottom: 0; }
+.set-label {
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.seg { display: grid; gap: 6px; }
+.seg-2 { grid-template-columns: repeat(2, 1fr); }
+.seg-3 { grid-template-columns: repeat(3, 1fr); }
+.seg-4 { grid-template-columns: repeat(4, 1fr); }
+
+.seg-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 6px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--elev);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink2);
+}
+
+/* Scrollable Chapter Pills (Only active tab's strip is shown) */
+.pills-bar {
+  display: none;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 10px 14px 4px;
+  gap: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.pills-bar::-webkit-scrollbar { display: none; }
+
+.pill-btn {
+  flex-shrink: 0;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--paper);
+  color: var(--ink2);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+
+/* Main Book Stage (ONLY active .book-card displays!) */
+.stage {
+  max-width: 860px;
+  margin: 8px auto 0;
+  padding: 0 14px calc(92px + env(safe-area-inset-bottom));
+}
+
+.book-card {
+  display: none;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-top: 3.5px solid var(--accent);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 20px 18px 24px;
+  min-height: 60vh;
+}
+@media (min-width: 641px) {
+  .book-card { padding: 30px 36px 36px; }
+}
+
+.ch-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.ch-kicker {
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--accent);
+}
+
+.ch-counter {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--elev);
+  border: 1px solid var(--border);
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
+.ch-title {
+  margin: 0 0 16px;
+  font-family: var(--ufont);
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+@media (min-width: 641px) {
+  .ch-title { font-size: 27px; }
+}
+
+/* Editorial Prose */
+.prose {
+  font-family: var(--rfont);
+  font-size: var(--rsize);
+  line-height: 1.72;
+  color: var(--ink);
+}
+.prose p { margin: 0 0 1em; }
+.prose p:last-child { margin-bottom: 0; }
+.prose h3 {
+  font-family: var(--ufont);
+  font-size: calc(var(--rsize) * 0.96);
+  font-weight: 800;
+  line-height: 1.3;
+  margin: 1.35em 0 0.5em;
+  padding-left: 10px;
+  border-left: 3px solid var(--accent);
+  color: var(--ink);
+}
+.prose h3:first-child { margin-top: 0.1em; }
+.prose strong { font-weight: 700; }
+.prose code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.86em;
+  background: var(--code);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+.prose ul, .prose ol { margin: 0.4em 0 1em; padding-left: 1.35em; }
+.prose li { margin-bottom: 0.48em; }
+.prose blockquote {
+  margin: 0.85em 0 1.05em;
+  padding: 12px 14px;
+  border-left: 3px solid var(--accent);
+  background: var(--asoft);
+  border-radius: 0 10px 10px 0;
+  font-style: italic;
+  font-size: calc(var(--rsize) * 0.94);
+  line-height: 1.58;
+}
+.prose blockquote p { margin: 0; }
+
+.meta-strip {
+  font-family: var(--ufont);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink2);
+  background: var(--elev);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 10px;
+  padding: 10px 13px;
+  margin: 0 0 16px;
+}
+
+.delivery-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--ufont);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--asoft);
+  border: 1px solid var(--aborder);
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin: 0 0 14px;
+}
+.delivery-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* Responsive Tables -> Stacked Mobile Cards on <= 640px */
+.table-wrap { margin: 14px 0 18px; font-family: var(--ufont); }
+.book-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.book-table thead th {
+  background: var(--asoft);
+  color: var(--accent);
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-align: left;
+  padding: 11px 13px;
+  border-bottom: 1px solid var(--aborder);
+}
+.book-table tbody td {
+  padding: 11px 13px;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink);
+}
+.book-table tbody tr:last-child td { border-bottom: none; }
+
+@media (max-width: 640px) {
+  .book-table, .book-table tbody, .book-table tr, .book-table td {
+    display: block;
+    width: 100%;
+  }
+  .book-table {
+    border: none;
+    background: transparent;
+    border-radius: 0;
+    overflow: visible;
+  }
+  .book-table thead { display: none; }
+  .book-table tbody tr {
+    background: var(--elev);
+    border: 1px solid var(--border);
+    border-left: 3.5px solid var(--accent);
+    border-radius: 13px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+  .book-table tbody tr:last-child { margin-bottom: 0; }
+  .book-table tbody td {
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--border);
+    font-size: calc(var(--rsize) * 0.88);
+    line-height: 1.5;
+  }
+  .book-table tbody td:first-child {
+    padding-top: 0;
+    font-size: calc(var(--rsize) * 0.94);
+    font-weight: 700;
+  }
+  .book-table tbody td:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+  .book-table tbody td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 10.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    margin-bottom: 3px;
+  }
+}
+
+/* Fixed Thumb-Zone Bottom Bar (Only active page's bar displays!) */
+.bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 45;
+  background: var(--chrome);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+  padding: 9px 14px calc(9px + env(safe-area-inset-bottom));
+}
+
+.bottom-inner {
+  display: none;
+  max-width: 860px;
+  margin: 0 auto;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8.5px 15px;
+  border-radius: 11px;
+  border: 1px solid var(--bstrong);
+  background: var(--paper);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+  justify-self: start;
+  white-space: nowrap;
+}
+
+.nav-btn.is-next {
+  justify-self: end;
+  background: var(--accent);
+  color: var(--acontrast);
+  border-color: var(--accent);
+}
+
+.nav-btn.is-disabled {
+  opacity: 0.36;
+  cursor: default;
+}
+
+.nav-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav-count {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.nav-dots {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--bstrong);
+  display: inline-block;
+}
+
+.dot.is-cur {
+  width: 16px;
+  background: var(--accent);
+}
+
+/* ================================================================
+   GENERATED PURE-CSS STATE MACHINE SELECTORS (ZERO JS REQUIRED!)
+   ================================================================ */
+#p-0-0:checked ~ .book-app,
+#p-0-1:checked ~ .book-app,
+#p-0-2:checked ~ .book-app,
+#p-0-3:checked ~ .book-app { --accent: #1E293B; --asoft: rgba(30, 41, 59, 0.09); --aborder: rgba(30, 41, 59, 0.25); --acontrast: #FFFFFF; }
+#theme-night:checked ~ #p-0-0:checked ~ .book-app,
+#theme-night:checked ~ #p-0-1:checked ~ .book-app,
+#theme-night:checked ~ #p-0-2:checked ~ .book-app,
+#theme-night:checked ~ #p-0-3:checked ~ .book-app { --accent: #94A3B8; --asoft: rgba(148, 163, 184, 0.14); --aborder: rgba(148, 163, 184, 0.34); --acontrast: #0D1117; }
+#p-0-0:checked ~ .book-app .tab-lbl-0,
+#p-0-1:checked ~ .book-app .tab-lbl-0,
+#p-0-2:checked ~ .book-app .tab-lbl-0,
+#p-0-3:checked ~ .book-app .tab-lbl-0 { background: var(--paper); color: var(--ink); border: 1.5px solid var(--accent); box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+#p-0-0:checked ~ .book-app .tab-lbl-0 .tab-num,
+#p-0-1:checked ~ .book-app .tab-lbl-0 .tab-num,
+#p-0-2:checked ~ .book-app .tab-lbl-0 .tab-num,
+#p-0-3:checked ~ .book-app .tab-lbl-0 .tab-num { background: var(--accent); color: var(--acontrast); }
+#p-0-0:checked ~ .book-app .pills-tab-0,
+#p-0-1:checked ~ .book-app .pills-tab-0,
+#p-0-2:checked ~ .book-app .pills-tab-0,
+#p-0-3:checked ~ .book-app .pills-tab-0 { display: flex; }
+#p-0-0:checked ~ .book-app #sheet-0-0 { display: block; }
+#p-0-0:checked ~ .book-app #foot-0-0 { display: grid; }
+#p-0-0:checked ~ .book-app .pill-0-0 { background: var(--accent); color: var(--acontrast); border-color: var(--accent); font-weight: 700; }
+#p-0-1:checked ~ .book-app #sheet-0-1 { display: block; }
+#p-0-1:checked ~ .book-app #foot-0-1 { display: grid; }
+#p-0-1:checked ~ .book-app .pill-0-1 { background: var(--accent); color: var(--acontrast); border-color: var(--accent); font-weight: 700; }
+#p-0-2:checked ~ .book-app #sheet-0-2 { display: block; }
+#p-0-2:checked ~ .book-app #foot-0-2 { display: grid; }
+#p-0-2:checked ~ .book-app .pill-0-2 { background: var(--accent); color: var(--acontrast); border-color: var(--accent); font-weight: 700; }
+#p-0-3:checked ~ .book-app #sheet-0-3 { display: block; }
+#p-0-3:checked ~ .book-app #foot-0-3 { display: grid; }
+#p-0-3:checked ~ .book-app .pill-0-3 { background: var(--accent); color: var(--acontrast); border-color: var(--accent); font-weight: 700; }
+#p-1-0:checked ~ .book-app,
+#p-1-1:checked ~ .book-app,
+#p-1-2:checked ~ .book-app { --accent: #0076CE; --asoft: rgba(0, 118, 206, 0.09); --aborder: rgba(0, 118, 206, 0.28); --acontrast: #FFFFFF; }
+#theme-night:checked ~ #p-1-0:checked ~ .book-app,
+#theme-night:checked ~ #p-1-1:checked ~ .book-app,
+#theme-night:checked ~ #p-1-2:checked ~ .book-app { --accent: #38BDF8; --asoft: rgba(56, 189, 248, 0.14); --aborder: rgba(56, 189, 248, 0.36); --acontrast: #0D1117; }
+#p-1-0:checked ~ .book-app .tab-lbl-1,
+#p-1-1:checked ~ .book-app .tab-lbl-1,
+#p-1-2:checked ~ .book-app .tab-lbl-1 { background: var(--paper); color: var(--ink); border: 1.5px solid var(--accent); box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+#p-1-0:checked ~ .book-app .tab-lbl-1 .tab-num,
+#p-1-1:checked ~ .book-app .tab-lbl-1 .tab-num,
+#p-1-2:checked ~ .book-app .tab-lbl-1 .tab-num { background: var(--accent); color: var(--acontrast); }
+#p-1-0:checked ~ .book-app .pills-tab-1,
+#p-1-1:checked ~ .book-app .pills-tab-1,
+#p-1-2:checked ~ .book-app .pills-tab-1 { display: flex; }
+#p-1-0:checked ~ .book-app #sheet-1-0 { display: block; }
+#p-1-0:checked ~ .book-app #foot-1-0 { display: grid; }
+#p-1-0:checked ~ .book-app .pill-1-0 { background: var(--accent); color: var(--acontrast); border-color: var(--accent); font-weight: 700; }
+#p-1-1:checked ~ .book-app #sheet-1-1 { display: block; }
+#p-1-1:checked ~ .book-app #foot-1-1 { display: grid; }
+#p-1-1:checked ~ .book-app .pill-1-1 { background: var(--accent); color: var(--acontrast); border-color: var(--accent); font-weight: 700; }
+#p-1-2:checked ~ .book-app #sheet-1-2 { display: block; }
+#p-1-2:checked ~ .book-app #foot-1-2 { display: grid; }
+#p-1-2:checked ~ .book-app .pill-1-2 { background: var(--accent); color: var(--acontrast); border-color: var(--accent); font-weight: 700; }
+
+.shelf-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--bstrong);
+  background: var(--elev);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  flex-shrink: 0;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.shelf-back:active { opacity: 0.72; }
+.mast-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+</style>
+</head>
+<body>
+<input class="state-input" type="radio" name="book_theme" id="theme-paper" checked>
+<input class="state-input" type="radio" name="book_theme" id="theme-crisp">
+<input class="state-input" type="radio" name="book_theme" id="theme-night">
+<input class="state-input" type="radio" name="book_font" id="font-serif" checked>
+<input class="state-input" type="radio" name="book_font" id="font-sans">
+<input class="state-input" type="radio" name="book_size" id="size-s">
+<input class="state-input" type="radio" name="book_size" id="size-m" checked>
+<input class="state-input" type="radio" name="book_size" id="size-l">
+<input class="state-input" type="radio" name="book_size" id="size-xl">
+<input class="state-input" type="checkbox" id="aa-open">
+<input class="state-input" type="radio" name="book_page" id="p-0-0" checked>
+<input class="state-input" type="radio" name="book_page" id="p-0-1">
+<input class="state-input" type="radio" name="book_page" id="p-0-2">
+<input class="state-input" type="radio" name="book_page" id="p-0-3">
+<input class="state-input" type="radio" name="book_page" id="p-1-0">
+<input class="state-input" type="radio" name="book_page" id="p-1-1">
+<input class="state-input" type="radio" name="book_page" id="p-1-2">
+
+<div class="book-app" id="bookApp">
+  <label class="aa-backdrop" for="aa-open" aria-label="Close display settings"></label>
+
+  <header class="masthead">
+    <div class="mast-inner">
+      <div class="mast-top">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          </div>
+          <div class="brand-text">
+            <div class="brand-title">Michael Dell Digital Book</div>
+            <div class="brand-sub">Updated Dec 5, 2026 · Tab 2 auto-refreshes weekly</div>
+          </div>
+        </div>
+        <div class="mast-actions"><a class="shelf-back" href="../" aria-label="Back to Executive Shelf">← Shelf</a><label class="aa-btn" for="aa-open" aria-label="Reader settings">Aa</label></div>
+      </div>
+      <div class="tab-bar" role="tablist">
+        <label class="tab-btn tab-lbl-0" for="p-0-0"><span class="tab-num">1</span><span>Summary</span></label><label class="tab-btn tab-lbl-1" for="p-1-0"><span class="tab-num">2</span><span>Earnings · Q3 FY27</span></label>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-anchor">
+    <div class="settings-drawer" role="dialog" aria-label="Display settings">
+      <div class="drawer-head">
+        <span class="drawer-title">Reader Display</span>
+        <label class="drawer-close" for="aa-open">Done</label>
+      </div>
+      <div class="set-group">
+        <div class="set-label">Theme</div>
+        <div class="seg seg-3">
+          <label class="seg-btn lbl-theme-paper" for="theme-paper">Paper</label>
+          <label class="seg-btn lbl-theme-crisp" for="theme-crisp">Crisp</label>
+          <label class="seg-btn lbl-theme-night" for="theme-night">Night</label>
+        </div>
+      </div>
+      <div class="set-group">
+        <div class="set-label">Typeface</div>
+        <div class="seg seg-2">
+          <label class="seg-btn lbl-font-serif" for="font-serif">Serif</label>
+          <label class="seg-btn lbl-font-sans" for="font-sans">Sans</label>
+        </div>
+      </div>
+      <div class="set-group">
+        <div class="set-label">Text Size</div>
+        <div class="seg seg-4">
+          <label class="seg-btn lbl-size-s" for="size-s">S</label>
+          <label class="seg-btn lbl-size-m" for="size-m">M</label>
+          <label class="seg-btn lbl-size-l" for="size-l">L</label>
+          <label class="seg-btn lbl-size-xl" for="size-xl">XL</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="pills-bar pills-tab-0" aria-label="1 Summary chapters"><label class="pill-btn pill-0-0" for="p-0-0">Business Thinking</label><label class="pill-btn pill-0-1" for="p-0-1">Strategic Evolution Arc</label><label class="pill-btn pill-0-2" for="p-0-2">7 Rhetorical Moves</label><label class="pill-btn pill-0-3" for="p-0-3">Word Choice &amp; Memo</label></nav><nav class="pills-bar pills-tab-1" aria-label="2 Earnings Call chapters"><label class="pill-btn pill-1-0" for="p-1-0">Proof Points</label><label class="pill-btn pill-1-1" for="p-1-1">Spoken Pitch</label><label class="pill-btn pill-1-2" for="p-1-2">Word Choices &amp; Style</label></nav>
+
+  <main class="stage" id="swipeStage">
+    <article class="book-card" id="sheet-0-0">  <div class="ch-meta">    <span class="ch-kicker">1 · SUMMARY</span>    <span class="ch-counter">1 / 4</span>  </div>  <h1 class="ch-title">1. How Michael Dell Thinks About the Business</h1>  <div class="prose"><p>Michael Dell—who founded Dell from his University of Texas dorm room in 1984 with $1,000 and still leads the company 42 years later—thinks like an industrial supply-chain grandmaster and bold capital allocator. He wins by cutting out friction, building direct customer intimacy, balancing growth with profit and share, and executing physical infrastructure delivery faster than anyone on earth.</p>
+<h3>1. &quot;Play Nice, But Win&quot;</h3>
+<p>Dell pairs a calm, affable, relationship-first demeanor with fierce competitive intensity. Whether fending off activist raids during the 2013 LBO or capturing enterprise AI rack-scale leadership, he never picks gratuitous public fights—he simply out-executes rivals on engineering, logistics, and price.</p>
+<blockquote><p>&quot;Play nice, but win.&quot; — Michael Dell</p></blockquote>
+<h3>2. Balance Growth, Profit &amp; Market Share</h3>
+<p>Drawing hard lessons from Dell&#x27;s mid-2000s stumble, Dell refuses to let short-term margin harvesting starve market share—or let undisciplined share grabs wreck operating leverage. Every quarter is calibrated across all three dimensions simultaneously.</p>
+<blockquote><p>&quot;For a few years we&#x27;d been prioritizing profit over growth and share, and a company&#x27;s success is always a balance between those three.&quot; — Michael Dell</p></blockquote>
+<h3>3. Supply-Chain Velocity &amp; Turnkey Rack Execution</h3>
+<p>Dell&#x27;s original 1984 superpower—direct-to-customer build-to-order speed—has been reborn for the AI Factory era. Rather than shipping loose server boxes, Dell delivers pre-cabled, liquid-cooled, factory-validated AI racks that stand up in <strong>within 6 hours of delivery</strong>, backed by strict order vetting for <strong>capital, land, and power</strong>.</p>
+<h3>4. Bold Reinvention &amp; 60-Year Founder Horizon</h3>
+<p>Having taken Dell private in a $25B LBO (2013), acquired EMC/VMware for $67B (2016), returned to NYSE (2018), and spun off VMware (2021), Dell embraces big, uncomfortable bets while refusing to let setbacks paralyze leadership.</p>
+<blockquote><p>&quot;Daring to fail is the only path to meaningful growth.&quot; — Michael Dell</p></blockquote>
+<blockquote><p>&quot;My goal is to be CEO for 60 years.&quot; — Michael Dell</p></blockquote>
+<h3>5. Operating Leverage &amp; Shareholder Cash Discipline</h3>
+<p>Even while revenue more than doubled YoY to <strong>$54.9B</strong> in Q3 FY27, Dell drove <strong>Non-GAAP OpEx down to 7% of revenue—a 42-year low</strong>—converting industrial scale directly into <strong>$10.8B YTD operating cash flow</strong> and a <strong>$25.0B</strong> share-repurchase authorization.</p></div></article><article class="book-card" id="sheet-0-1">  <div class="ch-meta">    <span class="ch-kicker">1 · SUMMARY</span>    <span class="ch-counter">2 / 4</span>  </div>  <h1 class="ch-title">2. The Dell Technologies Strategic Evolution Arc</h1>  <div class="prose"><p>Over 42 years, Michael Dell reinvented the same company four times—from dorm-room PC assembly to a <strong>$202B</strong> enterprise AI infrastructure powerhouse (<code>NYSE: DELL</code>).</p>
+<div class="table-wrap"><table class="book-table"><thead><tr><th>Era</th><th>Core Strategic Shift</th><th>Defining Products &amp; Architecture</th><th>Verified Proof Points</th></tr></thead><tbody><tr><td data-label="Era"><strong>1984–2004</strong> Direct Model &amp; PC Dominance</td><td data-label="Core Strategic Shift">Eliminated retail middlemen with direct build-to-order manufacturing and negative working-capital velocity.</td><td data-label="Defining Products &amp; Architecture">Custom-configured PCs, OptiPlex, PowerEdge servers</td><td data-label="Verified Proof Points">Became the world&#x27;s #1 PC maker and the youngest Fortune 500 CEO in history (age 27).</td></tr><tr><td data-label="Era"><strong>2007–2013</strong> Turnaround &amp; $25B Private LBO</td><td data-label="Core Strategic Shift">Returned as CEO; won a fierce proxy battle against Carl Icahn to take Dell private and rebuild beyond commodity PCs.</td><td data-label="Defining Products &amp; Architecture">Private restructuring, enterprise server &amp; services expansion</td><td data-label="Verified Proof Points">Freed Dell from short-term Wall Street quarters to execute long-term infrastructure M&amp;A.</td></tr><tr><td data-label="Era"><strong>2016–2021</strong> $67B EMC Merger &amp; Balance-Sheet Reset</td><td data-label="Core Strategic Shift">Executed the largest tech acquisition in history (EMC + VMware) to become an end-to-end data-center titan, then returned public and deleveraged.</td><td data-label="Defining Products &amp; Architecture">PowerStore, PowerScale, VxRail, VMware spin-off (2021)</td><td data-label="Verified Proof Points">Achieved investment-grade balance sheet while locking in #1 enterprise storage and server positions.</td></tr><tr><td data-label="Era"><strong>2023–2025</strong> Dell AI Factory &amp; Liquid-Cooled Racks</td><td data-label="Core Strategic Shift">Pivoted ISG engineering toward turnkey GPU/AI clusters, partnering deeply with NVIDIA, AMD, and neoclouds/enterprises.</td><td data-label="Defining Products &amp; Architecture">PowerEdge XE AI servers, Dell AI Factory, direct liquid cooling</td><td data-label="Verified Proof Points">Built a multi-billion-dollar AI server pipeline while keeping commercial PC leadership intact.</td></tr><tr><td data-label="Era"><strong>FY27 (2026+)</strong> $202B AI Infrastructure Inflection</td><td data-label="Core Strategic Shift">Delivered strongest quarter in 42-year history (<strong>Q3 FY27: $54.9B, +103% YoY</strong>); AI backlog hit <strong>$132.3B</strong> across <strong>7,500+ Dell AI Factory</strong> customers.</td><td data-label="Defining Products &amp; Architecture">Pre-tested AI racks (6-hr standup), ISG $42.0B (+198% YoY), 7% OpEx</td><td data-label="Verified Proof Points">Raised FY27 revenue guide to <strong>$202.0B (+78% YoY)</strong>, AI servers to <strong>$78.0B (+216% YoY)</strong>, Non-GAAP EPS to <strong>$29.68</strong>; <strong>$25B</strong> new buyback.</td></tr></tbody></table></div></div></article><article class="book-card" id="sheet-0-2">  <div class="ch-meta">    <span class="ch-kicker">1 · SUMMARY</span>    <span class="ch-counter">3 / 4</span>  </div>  <h1 class="ch-title">3. Linguistic Fingerprint: Seven Signature Rhetorical Moves</h1>  <div class="prose"><p>Michael Dell speaks with Texas pragmatism, folksy clarity, and ironclad financial discipline. He never hides behind consultant jargon—he talks plainly about customers, backlog quality, execution speed, and learning from mistakes.</p>
+<h3>1. Down-to-Earth Folky Proverbs That Cut Through Spin</h3>
+<p>Dell compresses deep organizational truth into memorable, disarmingly simple aphorisms that stick in every boardroom.</p>
+<blockquote><p>&quot;You can&#x27;t take the stripes off a tiger. If you&#x27;re born a dog, you don&#x27;t die a cat.&quot; — Michael Dell, <em>Play Nice But Win</em></p></blockquote>
+<h3>2. Unflinching Resilience After Failure</h3>
+<p>Rather than portraying a spotless highlight reel, Dell openly treats setbacks as tuition—projecting seasoned founder confidence during volatile market cycles.</p>
+<blockquote><p>&quot;How successful you are is really a function of how well you deal with failure—and how much you learn from it.&quot; — Michael Dell</p></blockquote>
+<h3>3. Backlog Quality Proof (&quot;Vetted for Capital, Land &amp; Power&quot;)</h3>
+<p>When Wall Street worries about double-ordering or vaporware AI pipelines, Dell counters immediately with operational rigor: every dollar of Dell&#x27;s <strong>$132.3B AI backlog</strong> and <strong>$60.2B Q3 orders</strong> is vetted for <strong>capital, land, and power</strong>.</p>
+<h3>4. Physical Speed-to-Revenue Metric (&quot;Within 6 Hours&quot;)</h3>
+<p>Dell translates complex liquid-cooled systems engineering into one crisp customer ROI proof point: pre-tested racks stood up <strong>within 6 hours of delivery</strong> so customers start monetizing tokens immediately.</p>
+<h3>5. Historic Operating-Leverage Yardsticks</h3>
+<p>With 42 years of operating history, Dell uses multi-decade benchmarks (<em>&quot;strongest quarter in our 42-year history&quot;</em>, <em>&quot;Non-GAAP OpEx fell to 7% of revenue—a 42-year low&quot;</em>) to show unprecedented scale efficiency.</p>
+<h3>6. Broad-Based Infrastructure Pull-Through Framing</h3>
+<p>He emphasizes that AI servers aren&#x27;t isolated low-margin boxes—they pull through <strong>Traditional Servers &amp; Networking ($15.0B, +235% YoY)</strong> and <strong>Storage ($4.9B, +24% YoY)</strong>, driving <strong>ISG operating income up 308% to $7.1B</strong>.</p>
+<h3>7. Direct Capital-Return Conviction</h3>
+<p>Dell pairs massive top-line growth with aggressive shareholder returns—announcing a record <strong>$4.9B returned in Q3</strong> plus a <strong>$25.0B new share-repurchase authorization</strong> as proof of durable cash generation.</p></div></article><article class="book-card" id="sheet-0-3">  <div class="ch-meta">    <span class="ch-kicker">1 · SUMMARY</span>    <span class="ch-counter">4 / 4</span>  </div>  <h1 class="ch-title">4. Word Choice Calibration and Executive Communication Format</h1>  <div class="prose"><h3>Word Choice Calibration: Say This, Avoid That</h3>
+<div class="table-wrap"><table class="book-table"><thead><tr><th>Dimension</th><th>High-Frequency Michael Dell Phrases</th><th>Anti-Patterns to Eliminate</th></tr></thead><tbody><tr><td data-label="Dimension"><strong>Competitive Ethos</strong></td><td data-label="High-Frequency Michael Dell Phrases">&quot;Play nice, but win,&quot; &quot;balance growth, profit, and share,&quot; &quot;failure is not an option&quot;</td><td data-label="Anti-Patterns to Eliminate">&quot;Win at all costs,&quot; &quot;arrogant dominance,&quot; &quot;sacrificing share for margin&quot;</td></tr><tr><td data-label="Dimension"><strong>AI Positioning</strong></td><td data-label="High-Frequency Michael Dell Phrases">&quot;Dell AI Factory (7,500+ customers),&quot; &quot;turnkey liquid-cooled racks,&quot; &quot;stood up within 6 hours&quot;</td><td data-label="Anti-Patterns to Eliminate">&quot;Commodity server OEM,&quot; &quot;box-shipper,&quot; &quot;low-margin hardware reseller&quot;</td></tr><tr><td data-label="Dimension"><strong>Backlog Rigor</strong></td><td data-label="High-Frequency Michael Dell Phrases">&quot;$132.3B AI backlog,&quot; &quot;vetted for capital, land, and power,&quot; &quot;$60.2B Q3 orders&quot;</td><td data-label="Anti-Patterns to Eliminate">&quot;Unverified LOIs,&quot; &quot;soft pipeline,&quot; &quot;speculative bookings&quot;</td></tr><tr><td data-label="Dimension"><strong>Pull-Through Moat</strong></td><td data-label="High-Frequency Michael Dell Phrases">&quot;AI pulling through traditional servers (+235%), networking, and storage (+24%)&quot;</td><td data-label="Anti-Patterns to Eliminate">&quot;Single-product dependence,&quot; &quot;dilutive AI server mix&quot;</td></tr><tr><td data-label="Dimension"><strong>Operating Discipline</strong></td><td data-label="High-Frequency Michael Dell Phrases">&quot;42-year low OpEx at 7% of revenue,&quot; &quot;strongest quarter in 42-year history,&quot; &quot;ISG op inc +308%&quot;</td><td data-label="Anti-Patterns to Eliminate">&quot;Bloated overhead,&quot; &quot;scaling costs linearly,&quot; &quot;margin squeeze&quot;</td></tr><tr><td data-label="Dimension"><strong>Capital Allocation</strong></td><td data-label="High-Frequency Michael Dell Phrases">&quot;$10.8B YTD OCF,&quot; &quot;record $4.9B returned,&quot; &quot;$25.0B buyback authorization&quot;</td><td data-label="Anti-Patterns to Eliminate">&quot;Hoarding cash,&quot; &quot;dilutive acquisitions,&quot; &quot;ignoring shareholders&quot;</td></tr><tr><td data-label="Dimension"><strong>Founder Horizon</strong></td><td data-label="High-Frequency Michael Dell Phrases">&quot;CEO for 60 years,&quot; &quot;daring to fail,&quot; &quot;learn faster than competitors&quot;</td><td data-label="Anti-Patterns to Eliminate">&quot;Short-term financial engineering,&quot; &quot;quarter-to-quarter reaction&quot;</td></tr><tr><td data-label="Dimension"><strong>Enterprise Trust</strong></td><td data-label="High-Frequency Michael Dell Phrases">&quot;Direct customer relationships,&quot; &quot;end-to-end lifecycle services,&quot; &quot;global supply-chain engine&quot;</td><td data-label="Anti-Patterns to Eliminate">&quot;Transactional channel dump,&quot; &quot;hands-off vendor&quot;</td></tr></tbody></table></div>
+<h3>Michael Dell&#x27;s Executive Communication Format</h3>
+<ol><li><strong>Open With Historic Scale + Full-Year Conviction:</strong> Lead with the headline record (<strong>$54.9B, +103% YoY</strong>) and immediately link it to raised full-year visibility (<strong>$202.0B FY27 revenue, $78.0B AI servers</strong>).</li><li><strong>Prove Backlog Quality Before Analysts Ask:</strong> State order volume (<strong>$60.2B Q3</strong>) and backlog (<strong>$132.3B</strong>) alongside the physical vetting criteria (<strong>capital, land, and power</strong>).</li><li><strong>Show the Entire ISG Pull-Through Stack:</strong> Present AI Servers ($22.0B), Traditional Servers &amp; Networking ($15.0B), and Storage ($4.9B) together so investors see the <strong>+308% ISG operating income</strong> explosion.</li><li><strong>Highlight Relentless Cost Discipline (7% OpEx):</strong> Prove that hyper-growth is creating <em>more</em> operating leverage, not bloat, while maintaining steady CSG cash flow ($12.9B, +3% YoY).</li><li><strong>Close With Tangible Cash Return:</strong> Anchor investor alignment in YTD operating cash flow (<strong>$10.8B</strong>), record quarterly returns (<strong>$4.9B</strong>), and the <strong>$25.0B</strong> buyback authorization.</li></ol></div></article><article class="book-card" id="sheet-1-0">  <div class="ch-meta">    <span class="ch-kicker">2 · EARNINGS CALL · Q3 FY27</span>    <span class="ch-counter">1 / 3</span>  </div>  <h1 class="ch-title">1. Proof Points</h1>  <div class="prose"><div class="meta-strip"><strong>Quarter:</strong> Q3 FY27 (ended Oct 30, 2026) · <strong>Reported:</strong> Nov 24, 2026 · <strong>Sources:</strong> Dell Technologies Q3 FY27 Official Earnings Release (<code>investors.delltechnologies.com</code>), Q3 FY27 Earnings Call Transcript (Michael Dell, COO Jeff Clarke &amp; CFO).</div>
+<div class="table-wrap"><table class="book-table"><thead><tr><th>Metric</th><th>Verified Result</th><th>Strategic Significance</th></tr></thead><tbody><tr><td data-label="Metric"><strong>Total Revenue</strong></td><td data-label="Verified Result"><strong>$54.9B</strong> ($54,937M; <strong>+103% YoY</strong>)</td><td data-label="Strategic Significance">Strongest quarter in Dell&#x27;s <strong>42-year history</strong>, more than doubling revenue year over year.</td></tr><tr><td data-label="Metric"><strong>ISG Segment Revenue</strong></td><td data-label="Verified Result"><strong>$42.0B</strong> ($41.97B; <strong>+198% YoY</strong>)</td><td data-label="Strategic Significance"><strong>AI-Optimized Servers $22.0B (+291% YoY)</strong>; <strong>Traditional Servers &amp; Networking $15.0B (+235% YoY)</strong>; <strong>Storage $4.9B (+24% YoY)</strong>.</td></tr><tr><td data-label="Metric"><strong>ISG Operating Income</strong></td><td data-label="Verified Result"><strong>$7.1B (+308% YoY)</strong></td><td data-label="Strategic Significance">Proves AI rack-scale demand plus traditional server/storage pull-through is driving explosive profit expansion.</td></tr><tr><td data-label="Metric"><strong>Record AI Backlog &amp; Orders</strong></td><td data-label="Verified Result"><strong>$132.3B AI Backlog</strong> · <strong>$60.2B Q3 Orders</strong></td><td data-label="Strategic Significance">Orders rigorously <strong>vetted for capital, land, and power</strong>; <strong>7,500+ Dell AI Factory</strong> customers; pre-tested racks stood up <strong>within 6 hours</strong>.</td></tr><tr><td data-label="Metric"><strong>CSG Segment (Client)</strong></td><td data-label="Verified Result"><strong>$12.9B (+3% YoY)</strong> · <strong>$704M op income</strong></td><td data-label="Strategic Significance">Steady commercial PC cash engine complementing ISG&#x27;s hyper-growth trajectory.</td></tr><tr><td data-label="Metric"><strong>Operating Leverage &amp; EPS</strong></td><td data-label="Verified Result"><strong>Non-GAAP OpEx 7% of sales (42-yr low)</strong> · <strong>$9.45 Non-GAAP EPS</strong></td><td data-label="Strategic Significance">GAAP Operating Income <strong>$7.44B</strong>; GAAP Net Income <strong>$5.67B</strong>; GAAP Diluted EPS <strong>$8.82 (+287% YoY)</strong>.</td></tr><tr><td data-label="Metric"><strong>Cash Flow &amp; Buyback</strong></td><td data-label="Verified Result"><strong>$10.8B YTD OCF</strong> · <strong>$4.9B Q3 returned</strong></td><td data-label="Strategic Significance">Record quarterly capital return paired with a new <strong>$25.0B share-repurchase authorization</strong>.</td></tr><tr><td data-label="Metric"><strong>Raised Q4 &amp; FY27 Outlook</strong></td><td data-label="Verified Result"><strong>Q4 $56.25B ± $0.5B</strong> · <strong>FY27 $202.0B (+78% YoY)</strong></td><td data-label="Strategic Significance">FY27 raised from $192B → <strong>$202.0B</strong>; AI servers <strong>$74B → $78.0B (+216% YoY)</strong>; FY27 Non-GAAP EPS <strong>$25.50 → $29.68</strong> (Q4 <strong>$8.40 ± $0.10</strong>).</td></tr></tbody></table></div></div></article><article class="book-card" id="sheet-1-1">  <div class="ch-meta">    <span class="ch-kicker">2 · EARNINGS CALL · Q3 FY27</span>    <span class="ch-counter">2 / 3</span>  </div>  <h1 class="ch-title">2. Spoken Pitch</h1>  <div class="prose"><div class="delivery-pill"><span class="delivery-dot" aria-hidden="true"></span>Spoken Script · ~2.3 min (347 words)</div><p>Good afternoon, everyone. The third quarter of fiscal 2027 was the <strong>strongest quarter in Dell&#x27;s 42-year history</strong>—proof of what happens when you combine direct customer intimacy, world-class supply-chain velocity, and relentless operating discipline.</p>
+<p><strong>Total revenue more than doubled—up 103% year over year to $54.9 billion.</strong> Even more striking is our earnings power: <strong>GAAP operating income reached $7.44 billion</strong>, <strong>GAAP diluted EPS surged 287% to $8.82</strong>, and <strong>non-GAAP diluted EPS hit $9.45</strong> as we drove <strong>non-GAAP operating expenses down to 7% of revenue—a 42-year low</strong>.</p>
+<p>Our <strong>Infrastructure Solutions Group</strong> is firing on every cylinder, growing <strong>198% year over year to $42.0 billion</strong> with <strong>ISG operating income soaring 308% to $7.1 billion</strong>. <strong>AI-optimized servers jumped 291% to $22.0 billion</strong>—and crucially, AI is pulling through the entire data center: <strong>traditional servers and networking surged 235% to $15.0 billion</strong>, and <strong>storage grew 24% to $4.9 billion</strong>.</p>
+<p>Customer demand is accelerating and rock-solid. We booked <strong>$60.2 billion in Q3 AI orders</strong>, pushing our <strong>AI backlog to a record $132.3 billion</strong>—and every order is <strong>vetted for capital, land, and power</strong>. Over <strong>7,500 customers</strong> are now building with <strong>Dell AI Factory</strong>, choosing us because we deliver complete, factory-validated racks that <strong>stand up within six hours of delivery</strong>.</p>
+<p>In <strong>Client Solutions Group</strong>, revenue grew <strong>3% to $12.9 billion</strong> with <strong>$704 million in operating income</strong>, giving us a durable commercial anchor alongside ISG&#x27;s breakout.</p>
+<p>That scale translates directly into cash for shareholders: <strong>year-to-date operating cash flow reached $10.8 billion</strong>, we returned a <strong>record $4.9 billion in Q3</strong>, and our Board approved a new <strong>$25.0 billion share-repurchase authorization</strong>.</p>
+<p>Given our visibility, we are raising full-year fiscal 2027 guidance across the board: <strong>revenue up to $202.0 billion—up 78% year over year</strong>—<strong>AI server shipments raised to $78.0 billion, up 216%</strong>, and <strong>non-GAAP EPS lifted to $29.68</strong>, starting with <strong>Q4 revenue of $56.25 billion</strong> and <strong>non-GAAP EPS of $8.40</strong>.</p>
+<p>At Dell, we play nice, we execute relentlessly, and we win. Thank you.</p></div></article><article class="book-card" id="sheet-1-2">  <div class="ch-meta">    <span class="ch-kicker">2 · EARNINGS CALL · Q3 FY27</span>    <span class="ch-counter">3 / 3</span>  </div>  <h1 class="ch-title">3. Word Choices &amp; Style</h1>  <div class="prose"><div class="table-wrap"><table class="book-table"><thead><tr><th>Exact Phrase Used in the Pitch</th><th>Michael Dell Style Technique</th><th>Why It Works in Executive Rooms</th></tr></thead><tbody><tr><td data-label="Exact Phrase Used in the Pitch"><em>&quot;the strongest quarter in Dell&#x27;s 42-year history&quot;</em></td><td data-label="Michael Dell Style Technique"><strong>Founder-Longevity Anchor</strong></td><td data-label="Why It Works in Executive Rooms">Uses four decades of operating credibility to frame Q3 FY27 not as a cyclical bounce, but a historic inflection.</td></tr><tr><td data-label="Exact Phrase Used in the Pitch"><em>&quot;drove non-GAAP operating expenses down to 7% of revenue—a 42-year low&quot;</em></td><td data-label="Michael Dell Style Technique"><strong>Industrial Operating-Leverage Proof</strong></td><td data-label="Why It Works in Executive Rooms">Proves Dell is scaling to $200B+ without organizational bloat—turning top-line doubling into massive EPS expansion.</td></tr><tr><td data-label="Exact Phrase Used in the Pitch"><em>&quot;AI is pulling through the entire data center: traditional servers and networking surged 235%... and storage grew 24%&quot;</em></td><td data-label="Michael Dell Style Technique"><strong>Full-Stack Pull-Through Rebuttal</strong></td><td data-label="Why It Works in Executive Rooms">Crushes the bear claim that AI servers are thin-margin pass-through boxes by linking them directly to <strong>+308% ISG profit</strong>.</td></tr><tr><td data-label="Exact Phrase Used in the Pitch"><em>&quot;AI backlog to a record $132.3 billion—and every order is vetted for capital, land, and power&quot;</em></td><td data-label="Michael Dell Style Technique"><strong>Anti-Bubble Backlog Qualification</strong></td><td data-label="Why It Works in Executive Rooms">Neutralizes investor fear of double-ordering by stating the exact physical gatekeepers Dell verifies before booking.</td></tr><tr><td data-label="Exact Phrase Used in the Pitch"><em>&quot;complete, factory-validated racks that stand up within six hours of delivery&quot;</em></td><td data-label="Michael Dell Style Technique"><strong>Tangible Speed-to-Value Moat</strong></td><td data-label="Why It Works in Executive Rooms">Quantifies Dell&#x27;s engineering and supply-chain superiority in a single metric every hyperscaler and enterprise CIO loves.</td></tr><tr><td data-label="Exact Phrase Used in the Pitch"><em>&quot;returned a record $4.9 billion in Q3, and our Board approved a new $25.0 billion share-repurchase authorization&quot;</em></td><td data-label="Michael Dell Style Technique"><strong>Shareholder-Alignment Proof</strong></td><td data-label="Why It Works in Executive Rooms">Signals deep founder conviction that Dell&#x27;s earnings power and cash conversion are structurally underappreciated.</td></tr><tr><td data-label="Exact Phrase Used in the Pitch"><em>&quot;revenue up to $202.0 billion—up 78% year over year—AI server shipments raised to $78.0 billion&quot;</em></td><td data-label="Michael Dell Style Technique"><strong>Full-Year Raise Conviction</strong></td><td data-label="Why It Works in Executive Rooms">Elevates the conversation from one blowout quarter to a $200B+ multi-year enterprise infrastructure franchise.</td></tr><tr><td data-label="Exact Phrase Used in the Pitch"><em>&quot;we play nice, we execute relentlessly, and we win&quot;</em></td><td data-label="Michael Dell Style Technique"><strong>Signature Personal Ethos Close</strong></td><td data-label="Why It Works in Executive Rooms">Closes in Michael Dell&#x27;s unmistakable, plainspoken voice—confident, competitive, and zero corporate fluff.</td></tr></tbody></table></div></div></article>
+  </main>
+
+  <footer class="bottom-bar">
+    <div class="bottom-inner" id="foot-0-0">  <span class="nav-btn is-disabled">← Prev</span>  <div class="nav-center">    <div class="nav-count">1 / 4</div>    <div class="nav-dots"><label class="dot is-cur" for="p-0-0" aria-label="Page 1"></label><label class="dot" for="p-0-1" aria-label="Page 2"></label><label class="dot" for="p-0-2" aria-label="Page 3"></label><label class="dot" for="p-0-3" aria-label="Page 4"></label></div>  </div>  <label class="nav-btn is-next" for="p-0-1">Next →</label></div><div class="bottom-inner" id="foot-0-1">  <label class="nav-btn" for="p-0-0">← Prev</label>  <div class="nav-center">    <div class="nav-count">2 / 4</div>    <div class="nav-dots"><label class="dot" for="p-0-0" aria-label="Page 1"></label><label class="dot is-cur" for="p-0-1" aria-label="Page 2"></label><label class="dot" for="p-0-2" aria-label="Page 3"></label><label class="dot" for="p-0-3" aria-label="Page 4"></label></div>  </div>  <label class="nav-btn is-next" for="p-0-2">Next →</label></div><div class="bottom-inner" id="foot-0-2">  <label class="nav-btn" for="p-0-1">← Prev</label>  <div class="nav-center">    <div class="nav-count">3 / 4</div>    <div class="nav-dots"><label class="dot" for="p-0-0" aria-label="Page 1"></label><label class="dot" for="p-0-1" aria-label="Page 2"></label><label class="dot is-cur" for="p-0-2" aria-label="Page 3"></label><label class="dot" for="p-0-3" aria-label="Page 4"></label></div>  </div>  <label class="nav-btn is-next" for="p-0-3">Next →</label></div><div class="bottom-inner" id="foot-0-3">  <label class="nav-btn" for="p-0-2">← Prev</label>  <div class="nav-center">    <div class="nav-count">4 / 4</div>    <div class="nav-dots"><label class="dot" for="p-0-0" aria-label="Page 1"></label><label class="dot" for="p-0-1" aria-label="Page 2"></label><label class="dot" for="p-0-2" aria-label="Page 3"></label><label class="dot is-cur" for="p-0-3" aria-label="Page 4"></label></div>  </div>  <label class="nav-btn is-next" for="p-1-0">Earnings →</label></div><div class="bottom-inner" id="foot-1-0">  <label class="nav-btn" for="p-0-3">← Summary</label>  <div class="nav-center">    <div class="nav-count">1 / 3</div>    <div class="nav-dots"><label class="dot is-cur" for="p-1-0" aria-label="Page 1"></label><label class="dot" for="p-1-1" aria-label="Page 2"></label><label class="dot" for="p-1-2" aria-label="Page 3"></label></div>  </div>  <label class="nav-btn is-next" for="p-1-1">Next →</label></div><div class="bottom-inner" id="foot-1-1">  <label class="nav-btn" for="p-1-0">← Prev</label>  <div class="nav-center">    <div class="nav-count">2 / 3</div>    <div class="nav-dots"><label class="dot" for="p-1-0" aria-label="Page 1"></label><label class="dot is-cur" for="p-1-1" aria-label="Page 2"></label><label class="dot" for="p-1-2" aria-label="Page 3"></label></div>  </div>  <label class="nav-btn is-next" for="p-1-2">Next →</label></div><div class="bottom-inner" id="foot-1-2">  <label class="nav-btn" for="p-1-1">← Prev</label>  <div class="nav-center">    <div class="nav-count">3 / 3</div>    <div class="nav-dots"><label class="dot" for="p-1-0" aria-label="Page 1"></label><label class="dot" for="p-1-1" aria-label="Page 2"></label><label class="dot is-cur" for="p-1-2" aria-label="Page 3"></label></div>  </div>  <label class="nav-btn is-next" for="p-0-0">Summary →</label></div>
+  </footer>
+</div>
+
+<!-- Optional Progressive Enhancement (Swipe, Arrow Keys, Scroll-to-Top & Persistence when JS is allowed;
+     100% of tabs, chapter pills, Prev/Next, Aa drawer, themes, fonts & text sizes work with ZERO JS!) -->
+<script>
+(function(){
+  var IDS = ["p-0-0", "p-0-1", "p-0-2", "p-0-3", "p-1-0", "p-1-1", "p-1-2"];
+  var KEY = "michael_dell_digital_book_css_v1";
+  var groups = ["book_page", "book_theme", "book_font", "book_size"];
+
+  function saveState(){
+    try {
+      var data = {};
+      groups.forEach(function(g){
+        var el = document.querySelector('input[name="'+g+'"]:checked');
+        if(el) data[g] = el.id;
+      });
+      localStorage.setItem(KEY, JSON.stringify(data));
+    } catch(e) {}
+  }
+
+  function restoreState(){
+    try {
+      var raw = localStorage.getItem(KEY);
+      if(!raw) return;
+      var data = JSON.parse(raw);
+      groups.forEach(function(g){
+        if(data[g]){
+          var el = document.getElementById(data[g]);
+          if(el) el.checked = true;
+        }
+      });
+    } catch(e) {}
+  }
+
+  function syncThemeMeta(){
+    var meta = document.getElementById("meta-theme");
+    if(!meta) return;
+    if(document.getElementById("theme-night").checked) meta.setAttribute("content", "#0D1117");
+    else if(document.getElementById("theme-crisp").checked) meta.setAttribute("content", "#F1F3F4");
+    else meta.setAttribute("content", "#EDE9DF");
+  }
+
+  function goDelta(delta){
+    var cur = document.querySelector('input[name="book_page"]:checked');
+    if(!cur) return;
+    var idx = IDS.indexOf(cur.id);
+    if(idx === -1) return;
+    var nxt = idx + delta;
+    if(nxt < 0 || nxt >= IDS.length) return;
+    var target = document.getElementById(IDS[nxt]);
+    if(target){
+      target.checked = true;
+      saveState();
+      window.scrollTo({top: 0, behavior: "smooth"});
+    }
+  }
+
+  restoreState();
+  syncThemeMeta();
+
+  document.querySelectorAll('input[name="book_page"]').forEach(function(inp){
+    inp.addEventListener("change", function(){
+      saveState();
+      window.scrollTo({top: 0, behavior: "smooth"});
+    });
+  });
+
+  document.querySelectorAll('input[name="book_theme"], input[name="book_font"], input[name="book_size"]').forEach(function(inp){
+    inp.addEventListener("change", function(){
+      saveState();
+      syncThemeMeta();
+    });
+  });
+
+  document.addEventListener("keydown", function(e){
+    if(e.key === "ArrowRight") goDelta(1);
+    else if(e.key === "ArrowLeft") goDelta(-1);
+  });
+
+  var sx = 0, sy = 0;
+  var stage = document.getElementById("swipeStage");
+  if(stage){
+    stage.addEventListener("touchstart", function(e){
+      if(e.touches.length === 1){ sx = e.touches[0].clientX; sy = e.touches[0].clientY; }
+    }, {passive: true});
+    stage.addEventListener("touchend", function(e){
+      if(!e.changedTouches.length) return;
+      var dx = e.changedTouches[0].clientX - sx;
+      var dy = e.changedTouches[0].clientY - sy;
+      if(Math.abs(dx) >= 60 && Math.abs(dx) > Math.abs(dy) * 1.5){
+        goDelta(dx < 0 ? 1 : -1);
+      }
+    }, {passive: true});
+  }
+})();
+</script>
+</body>
+</html>

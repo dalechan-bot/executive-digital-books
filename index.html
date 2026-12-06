@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Exec Books">
+<meta name="theme-color" content="#EDE9DF" id="meta-theme">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20128%20128%22%3E%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2228%22%20fill%3D%22%231E293B%22/%3E%3Crect%20x%3D%2220%22%20y%3D%2222%22%20width%3D%2224%22%20height%3D%2284%22%20rx%3D%225%22%20fill%3D%22%2384CC16%22/%3E%3Crect%20x%3D%2252%22%20y%3D%2222%22%20width%3D%2224%22%20height%3D%2284%22%20rx%3D%225%22%20fill%3D%22%2360A5FA%22/%3E%3Crect%20x%3D%2284%22%20y%3D%2222%22%20width%3D%2224%22%20height%3D%2284%22%20rx%3D%225%22%20fill%3D%22%23FB923C%22/%3E%3Crect%20x%3D%2226%22%20y%3D%2234%22%20width%3D%2212%22%20height%3D%224%22%20rx%3D%222%22%20fill%3D%22%230D1117%22%20opacity%3D%220.5%22/%3E%3Crect%20x%3D%2258%22%20y%3D%2234%22%20width%3D%2212%22%20height%3D%224%22%20rx%3D%222%22%20fill%3D%22%230D1117%22%20opacity%3D%220.5%22/%3E%3Crect%20x%3D%2290%22%20y%3D%2234%22%20width%3D%2212%22%20height%3D%224%22%20rx%3D%222%22%20fill%3D%22%230D1117%22%20opacity%3D%220.5%22/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20128%20128%22%3E%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2228%22%20fill%3D%22%231E293B%22/%3E%3Crect%20x%3D%2220%22%20y%3D%2222%22%20width%3D%2224%22%20height%3D%2284%22%20rx%3D%225%22%20fill%3D%22%2384CC16%22/%3E%3Crect%20x%3D%2252%22%20y%3D%2222%22%20width%3D%2224%22%20height%3D%2284%22%20rx%3D%225%22%20fill%3D%22%2360A5FA%22/%3E%3Crect%20x%3D%2284%22%20y%3D%2222%22%20width%3D%2224%22%20height%3D%2284%22%20rx%3D%225%22%20fill%3D%22%23FB923C%22/%3E%3Crect%20x%3D%2226%22%20y%3D%2234%22%20width%3D%2212%22%20height%3D%224%22%20rx%3D%222%22%20fill%3D%22%230D1117%22%20opacity%3D%220.5%22/%3E%3Crect%20x%3D%2258%22%20y%3D%2234%22%20width%3D%2212%22%20height%3D%224%22%20rx%3D%222%22%20fill%3D%22%230D1117%22%20opacity%3D%220.5%22/%3E%3Crect%20x%3D%2290%22%20y%3D%2234%22%20width%3D%2212%22%20height%3D%224%22%20rx%3D%222%22%20fill%3D%22%230D1117%22%20opacity%3D%220.5%22/%3E%3C/svg%3E">
+<title>Executive Digital Books — 8 CEO Playbooks</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+:root {
+  --desk: #EDE9DF;
+  --paper: #FBF9F4;
+  --elev: #F4EFE4;
+  --chrome: rgba(251, 249, 244, 0.94);
+  --ink: #1B2028;
+  --ink2: #4B5563;
+  --muted: #6B7280;
+  --border: #E2DACB;
+  --bstrong: #CFC5B2;
+  --shadow: 0 6px 20px rgba(27, 32, 40, 0.06), 0 1px 2px rgba(27, 32, 40, 0.04);
+  --ufont: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --rfont: Charter, "Bitstream Charter", "Iowan Old Style", Georgia, serif;
+}
+html[data-theme="night"] {
+  --desk: #0D1117;
+  --paper: #161B22;
+  --elev: #1D242E;
+  --chrome: rgba(22, 27, 34, 0.94);
+  --ink: #E6EDF3;
+  --ink2: #C9D1D9;
+  --muted: #8B949E;
+  --border: #30363D;
+  --bstrong: #484F58;
+  --shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+}
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--desk);
+  color: var(--ink);
+  font-family: var(--ufont);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--chrome);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: max(12px, env(safe-area-inset-top)) 16px 12px;
+}
+.top-inner {
+  max-width: 920px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #1E293B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 7px;
+  flex-shrink: 0;
+}
+.brand-mark i {
+  display: block;
+  width: 5px;
+  height: 20px;
+  border-radius: 2px;
+}
+.brand-title {
+  font-size: 16.5px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.brand-sub {
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-top: 1px;
+}
+.mode-btn {
+  appearance: none;
+  border: 1px solid var(--bstrong);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 10px;
+  padding: 7px 11px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+  touch-action: manipulation;
+}
+.wrap {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 16px 14px calc(36px + env(safe-area-inset-bottom));
+}
+.tip-banner {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  font-size: 12.5px;
+  line-height: 1.48;
+  color: var(--ink2);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.tip-banner strong { color: var(--ink); }
+.shelf-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+@media (min-width: 640px) {
+  .shelf-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+}
+.book-tile {
+  display: flex;
+  text-decoration: none;
+  color: inherit;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform 0.14s ease, border-color 0.14s ease;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.book-tile:active { transform: scale(0.985); }
+.tile-spine {
+  width: 7px;
+  flex-shrink: 0;
+  background: var(--card-accent);
+}
+html[data-theme="night"] .tile-spine { background: var(--card-accent-dark); }
+.tile-body {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 15px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.tile-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.tile-company {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--card-accent);
+}
+html[data-theme="night"] .tile-company { color: var(--card-accent-dark); }
+.tile-qtr {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--elev);
+  border: 1px solid var(--border);
+  color: var(--ink2);
+  white-space: nowrap;
+}
+.tile-leader {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.tile-tag {
+  font-family: var(--rfont);
+  font-size: 14px;
+  color: var(--ink2);
+  line-height: 1.38;
+}
+.tile-metric {
+  margin-top: 6px;
+  padding: 7px 9px;
+  border-radius: 9px;
+  background: var(--elev);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.35;
+}
+.tile-foot {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+}
+.tile-ticker {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--muted);
+  font-weight: 600;
+}
+.tile-open {
+  font-weight: 800;
+  color: var(--card-accent);
+}
+html[data-theme="night"] .tile-open { color: var(--card-accent-dark); }
+.foot-note {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="top-inner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <i style="background:#84CC16"></i>
+        <i style="background:#60A5FA"></i>
+        <i style="background:#FB923C"></i>
+      </div>
+      <div>
+        <div class="brand-title">Executive Digital Books</div>
+        <div class="brand-sub">8 CEO Playbooks · Updated Dec 6, 2026</div>
+      </div>
+    </div>
+    <button class="mode-btn" id="themeToggle" type="button">Night</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="tip-banner">
+    <div><strong>iPhone Tip:</strong> Tap Safari's <strong>Share → Add to Home Screen</strong> once for full-screen app mode, working tabs, swipe navigation, Night mode, and native iOS word <strong>Translate</strong>.</div>
+  </div>
+  <section class="shelf-grid" aria-label="Executive Digital Books">
+    <a class="book-tile" href="./nvidia/" style="--card-accent:#3D7A00;--card-accent-dark:#84CC16">  <div class="tile-spine"></div>  <div class="tile-body">    <div class="tile-top">      <span class="tile-company">NVIDIA</span>      <span class="tile-qtr">Q3 FY27</span>    </div>    <div class="tile-leader">Jensen Huang</div>    <div class="tile-tag">Accelerated Computing &amp; AI Factories</div>    <div class="tile-metric">Total Revenue: $115.8B (+20% QoQ, +103% YoY)</div>    <div class="tile-foot">      <span class="tile-ticker">NASDAQ: NVDA</span>      <span class="tile-open">Read Book →</span>    </div>  </div></a><a class="book-tile" href="./amd/" style="--card-accent:#B91C1C;--card-accent-dark:#F87171">  <div class="tile-spine"></div>  <div class="tile-body">    <div class="tile-top">      <span class="tile-company">AMD</span>      <span class="tile-qtr">Q3 2026</span>    </div>    <div class="tile-leader">Dr. Lisa Su</div>    <div class="tile-tag">Open Ecosystem, Chiplets &amp; Helios AI</div>    <div class="tile-metric">Total Revenue: $13.4B ($13,377M; +16% QoQ, +45% YoY)</div>    <div class="tile-foot">      <span class="tile-ticker">NASDAQ: AMD</span>      <span class="tile-open">Read Book →</span>    </div>  </div></a><a class="book-tile" href="./microsoft/" style="--card-accent:#0067B8;--card-accent-dark:#60A5FA">  <div class="tile-spine"></div>  <div class="tile-body">    <div class="tile-top">      <span class="tile-company">Microsoft</span>      <span class="tile-qtr">Q1 FY27</span>    </div>    <div class="tile-leader">Satya Nadella</div>    <div class="tile-tag">Agents &amp; Infra, Azure &amp; Multi-Model Foundry</div>    <div class="tile-metric">Total Revenue: $92.3B (+19% YoY)</div>    <div class="tile-foot">      <span class="tile-ticker">NASDAQ: MSFT</span>      <span class="tile-open">Read Book →</span>    </div>  </div></a><a class="book-tile" href="./aws/" style="--card-accent:#B45309;--card-accent-dark:#FBBF24">  <div class="tile-spine"></div>  <div class="tile-body">    <div class="tile-top">      <span class="tile-company">AWS</span>      <span class="tile-qtr">Q3 2026 + re:Invent</span>    </div>    <div class="tile-leader">Matt Garman</div>    <div class="tile-tag">Capacity, Inference &amp; Deterministic Trust</div>    <div class="tile-metric">AWS Revenue &amp; Run Rate: $46.0B (+39% YoY) · $184B annualized run rate</div>    <div class="tile-foot">      <span class="tile-ticker">NASDAQ: AMZN</span>      <span class="tile-open">Read Book →</span>    </div>  </div></a><a class="book-tile" href="./anthropic/" style="--card-accent:#A84A28;--card-accent-dark:#FB923C">  <div class="tile-spine"></div>  <div class="tile-body">    <div class="tile-top">      <span class="tile-company">Anthropic</span>      <span class="tile-qtr">Q3 2026 / IPO</span>    </div>    <div class="tile-leader">Dario Amodei</div>    <div class="tile-tag">Empirical Scaling, Claude &amp; Safety Stewardship</div>    <div class="tile-metric">Historic Nasdaq IPO (ANT): $83/sh · $81.3B raised (+$26B anchors) · ~$1.5T FDV</div>    <div class="tile-foot">      <span class="tile-ticker">NASDAQ: ANT</span>      <span class="tile-open">Read Book →</span>    </div>  </div></a><a class="book-tile" href="./spacex/" style="--card-accent:#1D4ED8;--card-accent-dark:#60A5FA">  <div class="tile-spine"></div>  <div class="tile-body">    <div class="tile-top">      <span class="tile-company">SpaceX</span>      <span class="tile-qtr">Q3 2026</span>    </div>    <div class="tile-leader">Elon Musk</div>    <div class="tile-tag">Super Intelligence, Starlink &amp; Starship</div>    <div class="tile-metric">Total Revenue: $14.6B ($14.58B; +161% YoY)</div>    <div class="tile-foot">      <span class="tile-ticker">NASDAQ: SPCX</span>      <span class="tile-open">Read Book →</span>    </div>  </div></a><a class="book-tile" href="./dell/" style="--card-accent:#0076CE;--card-accent-dark:#38BDF8">  <div class="tile-spine"></div>  <div class="tile-body">    <div class="tile-top">      <span class="tile-company">Dell Technologies</span>      <span class="tile-qtr">Q3 FY27</span>    </div>    <div class="tile-leader">Michael Dell</div>    <div class="tile-tag">Dell AI Factory &amp; Turnkey Rack Velocity</div>    <div class="tile-metric">Total Revenue: $54.9B ($54,937M; +103% YoY)</div>    <div class="tile-foot">      <span class="tile-ticker">NYSE: DELL</span>      <span class="tile-open">Read Book →</span>    </div>  </div></a><a class="book-tile" href="./paloalto/" style="--card-accent:#C2410C;--card-accent-dark:#FB923C">  <div class="tile-spine"></div>  <div class="tile-body">    <div class="tile-top">      <span class="tile-company">Palo Alto Networks</span>      <span class="tile-qtr">Q1 FY27</span>    </div>    <div class="tile-leader">Nikesh Arora</div>    <div class="tile-tag">Platformization, Cortex &amp; Idira Identity</div>    <div class="tile-metric">Total Revenue: $3.44B ($3,445M; +39.2% YoY)</div>    <div class="tile-foot">      <span class="tile-ticker">NASDAQ: PANW</span>      <span class="tile-open">Read Book →</span>    </div>  </div></a>
+  </section>
+  <div class="foot-note">Tab 1 Evergreen Summary + Tab 2 Weekly Auto-Refreshed Earnings Call · 100% Static Mobile Web App</div>
+</main>
+
+<script>
+(function(){
+  var KEY = "exec_shelf_theme";
+  var btn = document.getElementById("themeToggle");
+  var meta = document.getElementById("meta-theme");
+  function apply(mode){
+    if(mode === "night"){
+      document.documentElement.setAttribute("data-theme", "night");
+      btn.textContent = "Paper";
+      meta.setAttribute("content", "#0D1117");
+    } else {
+      document.documentElement.removeAttribute("data-theme");
+      btn.textContent = "Night";
+      meta.setAttribute("content", "#EDE9DF");
+    }
+  }
+  var cur = "paper";
+  try { cur = localStorage.getItem(KEY) || "paper"; } catch(e) {}
+  apply(cur);
+  btn.addEventListener("click", function(){
+    cur = cur === "night" ? "paper" : "night";
+    try { localStorage.setItem(KEY, cur); } catch(e) {}
+    apply(cur);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Elon Musk Digital Book">
+<meta name="theme-color" content="#EDE9DF" id="meta-theme">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20128%20128%22%3E%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2228%22%20fill%3D%22%231E293B%22/%3E%3Crect%20x%3D%2222%22%20y%3D%2220%22%20width%3D%2284%22%20height%3D%2288%22%20rx%3D%2210%22%20fill%3D%22%23FBF9F4%22/%3E%3Crect%20x%3D%2222%22%20y%3D%2220%22%20width%3D%2216%22%20height%3D%2288%22%20rx%3D%224%22%20fill%3D%22%231D4ED8%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2238%22%20width%3D%2246%22%20height%3D%228%22%20rx%3D%224%22%20fill%3D%22%231E293B%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2256%22%20width%3D%2238%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%2364748B%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2270%22%20width%3D%2242%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%2364748B%22/%3E%3Ccircle%20cx%3D%2288%22%20cy%3D%2292%22%20r%3D%227%22%20fill%3D%22%231E293B%22/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20128%20128%22%3E%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2228%22%20fill%3D%22%231E293B%22/%3E%3Crect%20x%3D%2222%22%20y%3D%2220%22%20width%3D%2284%22%20height%3D%2288%22%20rx%3D%2210%22%20fill%3D%22%23FBF9F4%22/%3E%3Crect%20x%3D%2222%22%20y%3D%2220%22%20width%3D%2216%22%20height%3D%2288%22%20rx%3D%224%22%20fill%3D%22%231D4ED8%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2238%22%20width%3D%2246%22%20height%3D%228%22%20rx%3D%224%22%20fill%3D%22%231E293B%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2256%22%20width%3D%2238%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%2364748B%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2270%22%20width%3D%2242%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%2364748B%22/%3E%3Ccircle%20cx%3D%2288%22%20cy%3D%2292%22%20r%3D%227%22%20fill%3D%22%231E293B%22/%3E%3C/svg%3E">
+<title>Elon Musk Digital Book — Summary &amp; Q3 2026</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+  background: #EDE9DF;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Visually hidden state inputs — iOS WKWebView safe (never display:none, never horizontal scroll) */
+.state-input {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  overflow: hidden;
+  border: 0;
+}
+
+/* Base Theme Variables (Paper Default) */
+.book-app {
+  --desk: #EDE9DF;
+  --paper: #FBF9F4;
+  --elev: #F4EFE4;
+  --chrome: rgba(251, 249, 244, 0.96);
+  --ink: #1B2028;
+  --ink2: #4B5563;
+  --muted: #6B7280;
+  --border: #E2DACB;
+  --bstrong: #CFC5B2;
+  --shadow: 0 8px 26px rgba(27, 32, 40, 0.07), 0 1px 2px rgba(27, 32, 40, 0.05);
+  --code: rgba(30, 41, 59, 0.07);
+  --rfont: Charter, "Bitstream Charter", "Iowan Old Style", Georgia, Cambria, serif;
+  --ufont: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --rsize: 17.5px;
+  --accent: #1E293B;
+  --asoft: rgba(30, 41, 59, 0.09);
+  --aborder: rgba(30, 41, 59, 0.25);
+  --acontrast: #FFFFFF;
+
+  min-height: 100vh;
+  background: var(--desk);
+  color: var(--ink);
+  font-family: var(--ufont);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Pure-CSS Theme State Overrides */
+#theme-crisp:checked ~ .book-app {
+  --desk: #F1F3F4;
+  --paper: #FFFFFF;
+  --elev: #F8F9FA;
+  --chrome: rgba(255, 255, 255, 0.96);
+  --ink: #111827;
+  --ink2: #374151;
+  --muted: #6B7280;
+  --border: #E5E7EB;
+  --bstrong: #D1D5DB;
+  --code: #F3F4F6;
+}
+
+#theme-night:checked ~ .book-app {
+  --desk: #0D1117;
+  --paper: #161B22;
+  --elev: #1D242E;
+  --chrome: rgba(22, 27, 34, 0.96);
+  --ink: #E6EDF3;
+  --ink2: #C9D1D9;
+  --muted: #8B949E;
+  --border: #30363D;
+  --bstrong: #484F58;
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --code: rgba(230, 237, 243, 0.09);
+}
+
+/* Pure-CSS Font & Size State Overrides */
+#font-sans:checked ~ .book-app {
+  --rfont: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+#size-s:checked ~ .book-app { --rsize: 15.5px; }
+#size-m:checked ~ .book-app { --rsize: 17.5px; }
+#size-l:checked ~ .book-app { --rsize: 19.5px; }
+#size-xl:checked ~ .book-app { --rsize: 21.5px; }
+
+/* Highlight active Aa setting pills via pure CSS */
+#theme-paper:checked ~ .book-app .lbl-theme-paper,
+#theme-crisp:checked ~ .book-app .lbl-theme-crisp,
+#theme-night:checked ~ .book-app .lbl-theme-night,
+#font-serif:checked ~ .book-app .lbl-font-serif,
+#font-sans:checked ~ .book-app .lbl-font-sans,
+#size-s:checked ~ .book-app .lbl-size-s,
+#size-m:checked ~ .book-app .lbl-size-m,
+#size-l:checked ~ .book-app .lbl-size-l,
+#size-xl:checked ~ .book-app .lbl-size-xl {
+  background: var(--accent);
+  color: var(--acontrast);
+  border-color: var(--accent);
+}
+
+/* Mobile Aa Drawer Toggle via Pure CSS Checkbox */
+#aa-open:checked ~ .book-app .settings-drawer { display: block; }
+#aa-open:checked ~ .book-app .aa-backdrop { display: block; }
+#aa-open:checked ~ .book-app .aa-btn {
+  background: var(--accent);
+  color: var(--acontrast);
+  border-color: var(--accent);
+}
+
+label {
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+label > * {
+  pointer-events: none;
+}
+
+/* Sticky Masthead */
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--chrome);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.mast-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 10px 14px 10px;
+}
+
+.mast-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brand-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--accent);
+  color: var(--acontrast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+
+.brand-text { min-width: 0; }
+
+.brand-title {
+  font-size: 15.5px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.brand-sub {
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.aa-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--bstrong);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+}
+
+/* 2-Tab Segmented Bar with Numbered Badges */
+.tab-bar {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 8px;
+}
+
+.tab-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--elev);
+  color: var(--ink2);
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: all 0.16s;
+}
+
+.tab-num {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: var(--border);
+  color: var(--ink2);
+  font-size: 11.5px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Pure-CSS Aa Drawer + Tap-Outside Backdrop */
+.aa-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(15, 23, 42, 0.22);
+}
+
+.drawer-anchor {
+  position: relative;
+  max-width: 860px;
+  margin: 0 auto;
+  z-index: 60;
+}
+
+.settings-drawer {
+  display: none;
+  position: fixed;
+  right: 14px;
+  top: 56px;
+  z-index: 65;
+  width: 282px;
+  background: var(--paper);
+  border: 1px solid var(--bstrong);
+  border-radius: 14px;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.22);
+  padding: 14px;
+}
+
+.drawer-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.drawer-title {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+}
+
+.drawer-close {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--asoft);
+}
+
+.set-group { margin-bottom: 12px; }
+.set-group:last-child { margin-bottom: 0; }
+.set-label {
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.seg { display: grid; gap: 6px; }
+.seg-2 { grid-template-columns: repeat(2, 1fr); }
+.seg-3 { grid-template-columns: repeat(3, 1fr); }
+.seg-4 { grid-template-columns: repeat(4, 1fr); }
+
+.seg-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 6px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--elev);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink2);
+}
+
+/* Scrollable Chapter Pills (Only active tab's strip is shown) */
+.pills-bar {
+  display: none;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 10px 14px 4px;
+  gap: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.pills-bar::-webkit-scrollbar { display: none; }
+
+.pill-btn {
+  flex-shrink: 0;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--paper);
+  color: var(--ink2);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+
+/* Main Book Stage (ONLY active .book-card displays!) */
+.stage {
+  max-width: 860px;
+  margin: 8px auto 0;
+  padding: 0 14px calc(92px + env(safe-area-inset-bottom));
+}
+
+.book-card {
+  display: none;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-top: 3.5px solid var(--accent);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 20px 18px 24px;
+  min-height: 60vh;
+}
+@media (min-width: 641px) {
+  .book-card { padding: 30px 36px 36px; }
+}
+
+.ch-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.ch-kicker {
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--accent);
+}
+
+.ch-counter {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--elev);
+  border: 1px solid var(--border);
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
+.ch-title {
+  margin: 0 0 16px;
+  font-family: var(--ufont);
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+@media (min-width: 641px) {
+  .ch-title { font-size: 27px; }
+}
+
+/* Editorial Prose */
+.prose {
+  font-family: var(--rfont);
+  font-size: var(--rsize);
+  line-height: 1.72;
+  color: var(--ink);
+}
+.prose p { margin: 0 0 1em; }
+.prose p:last-child { margin-bottom: 0; }
+.prose h3 {
+  font-family: var(--ufont);
+  font-size: calc(var(--rsize) * 0.96);
+  font-weight: 800;
+  line-height: 1.3;
+  margin: 1.35em 0 0.5em;
+  padding-left: 10px;
+  border-left: 3px solid var(--accent);
+  color: var(--ink);
+}
+.prose h3:first-child { margin-top: 0.1em; }
+.prose strong { font-weight: 700; }
+.prose code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.86em;
+  background: var(--code);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+.prose ul, .prose ol { margin: 0.4em 0 1em; padding-left: 1.35em; }
+.prose li { margin-bottom: 0.48em; }
+.prose blockquote {
+  margin: 0.85em 0 1.05em;
+  padding: 12px 14px;
+  border-left: 3px solid var(--accent);
+  background: var(--asoft);
+  border-radius: 0 10px 10px 0;
+  font-style: italic;
+  font-size: calc(var(--rsize) * 0.94);
+  line-height: 1.58;
+}
+.prose blockquote p { margin: 0; }
+
+.meta-strip {
+  font-family: var(--ufont);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink2);
+  background: var(--elev);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 10px;
+  padding: 10px 13px;
+  margin: 0 0 16px;
+}
+
+.delivery-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--ufont);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--asoft);
+  border: 1px solid var(--aborder);
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin: 0 0 14px;
+}
+.delivery-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* Responsive Tables -> Stacked Mobile Cards on <= 640px */
+.table-wrap { margin: 14px 0 18px; font-family: var(--ufont); }
+.book-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.book-table thead th {
+  background: var(--asoft);
+  color: var(--accent);
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-align: left;
+  padding: 11px 13px;
+  border-bottom: 1px solid var(--aborder);
+}
+.book-table tbody td {
+  padding: 11px 13px;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink);
+}
+.book-table tbody tr:last-child td { border-bottom: none; }
+
+@media (max-width: 640px) {
+  .book-table, .book-table tbody, .book-table tr, .book-table td {
+    display: block;
+    width: 100%;
+  }
+  .book-table {
+    border: none;
+    background: transparent;
+    border-radius: 0;
+    overflow: visible;
+  }
+  .book-table thead { display: none; }
+  .book-table tbody tr {
+    background: var(--elev);
+    border: 1px solid var(--border);
+    border-left: 3.5px solid var(--accent);
+    border-radius: 13px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+  .book-table tbody tr:last-child { margin-bottom: 0; }
+  .book-table tbody td {
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--border);
+    font-size: calc(var(--rsize) * 0.88);
+    line-height: 1.5;
+  }
+  .book-table tbody td:first-child {
+    padding-top: 0;
+    font-size: calc(var(--rsize) * 0.94);
+    font-weight: 700;
+  }
+  .book-table tbody td:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+  .book-table tbody td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 10.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    margin-bottom: 3px;
+  }
+}
+
+/* Fixed Thumb-Zone Bottom Bar (Only active page's bar displays!) */
+.bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 45;
+  background: var(--chrome);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+  padding: 9px 14px calc(9px + env(safe-area-inset-bottom));
+}
+
+.bottom-inner {
+  display: none;
+  max-width: 860px;
+  margin: 0 auto;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8.5px 15px;
+  border-radius: 11px;
+  border: 1px solid var(--bstrong);
+  background: var(--paper);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+  justify-self: start;
+  white-space: nowrap;
+}
+
+.nav-btn.is-next {
+  justify-self: end;
+  background: var(--accent);
+  color: var(--acontrast);
+  border-color: var(--accent);
+}
+
+.nav-btn.is-disabled {
+  opacity: 0.36;
+  cursor: default;
+}
+
+.nav-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav-count {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.nav-dots {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--bstrong);
+  display: inline-block;
+}
+
+.dot.is-cur {
+  width: 16px;
+  background: var(--accent);
+}
+
+/* ================================================================
+   GENERATED PURE-CSS STATE MACHINE SELECTORS (ZERO JS REQUIRED!)
+   ================================================================ */
+#p-0-0:checked ~ .book-app,
+#p-0-1:checked ~ .book-app,
+#p-0-2:checked ~ .book-app,
+#p-0-3:checked ~ .book-app { --accent: #1E293B; --asoft: rgba(30, 41, 59, 0.09); --aborder: rgba(30, 41, 59, 0.25); --acontrast: #FFFFFF; }
+#theme-night:checked ~ #p-0-0:checked ~ .book-app,
+#theme-night:checked ~ #p-0-1:checked ~ .book-app,
+#theme-night:checked ~ #p-0-2:checked ~ .book-app,
+#theme-night:checked ~ #p-0-3:checked ~ .book-app { --accent: #94A3B8; --asoft: rgba(148, 163, 184, 0.14); --aborder: rgba(148, 163, 184, 0.34); --acontrast: #0D1117; }
+#p-0-0:checked ~ .book-app .tab-lbl-0,
+#p-0-1:checked ~ .book-app .tab-lbl-0,
+#p-0-2:checked ~ .book-app .tab-lbl-0,
+#p-0-3:checked ~ .book-app .tab-lbl-0 { background: var(--paper); color: var(--ink); border: 1.5px solid var(--accent); box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+#p-0-0:checked ~ .book-app .tab-lbl-0 .tab-num,
+#p-0-1:checked ~ .book-app .tab-lbl-0 .tab-num,
+#p-0-2:checked ~ .book-app .tab-lbl-0 .tab-num,
+#p-0-3:checked ~ .book-app .tab-lbl-0 .tab-num { background: var(--accent); color: var(--acontrast); }
+#p-0-0:checked ~ .book-app .pills-tab-0,
+#p-0-1:checked ~ .book-app .pills-tab-0,
+#p-0-2:checked ~ .book-app .pills-tab-0,
+#p-0-3:checked ~ .book-app .pills-tab-0 { display: flex; }
+#p-0-0:checked ~ .book-app #sheet-0-0 { display: block; }
+#p-0-0:checked ~ .book-app #foot-0-0 { display: grid; }
+#p-0-0:checked ~ .book-app .pill-0-0 { background: var(--accent); color: var(--acontrast); border-color: var(--accent); font-weight: 700; }
+#p-0-1:checked ~ .book-app #sheet-0-1 { display: block; }
+#p-0-1:checked ~ .book-app #foot-0-1 { display: grid; }
+#p-0-1:checked ~ .book-app .pill-0-1 { background: var(--accent); color: var(--acontrast); border-color: var(--accent); font-weight: 700; }
+#p-0-2:checked ~ .book-app #sheet-0-2 { display: block; }
+#p-0-2:checked ~ .book-app #foot-0-2 { display: grid; }
+#p-0-2:checked ~ .book-app .pill-0-2 { background: var(--accent); color: var(--acontrast); border-color: var(--accent); font-weight: 700; }
+#p-0-3:checked ~ .book-app #sheet-0-3 { display: block; }
+#p-0-3:checked ~ .book-app #foot-0-3 { display: grid; }
+#p-0-3:checked ~ .book-app .pill-0-3 { background: var(--accent); color: var(--acontrast); border-color: var(--accent); font-weight: 700; }
+#p-1-0:checked ~ .book-app,
+#p-1-1:checked ~ .book-app,
+#p-1-2:checked ~ .book-app { --accent: #1D4ED8; --asoft: rgba(29, 78, 216, 0.09); --aborder: rgba(29, 78, 216, 0.28); --acontrast: #FFFFFF; }
+#theme-night:checked ~ #p-1-0:checked ~ .book-app,
+#theme-night:checked ~ #p-1-1:checked ~ .book-app,
+#theme-night:checked ~ #p-1-2:checked ~ .book-app { --accent: #60A5FA; --asoft: rgba(96, 165, 250, 0.14); --aborder: rgba(96, 165, 250, 0.36); --acontrast: #0D1117; }
+#p-1-0:checked ~ .book-app .tab-lbl-1,
+#p-1-1:checked ~ .book-app .tab-lbl-1,
+#p-1-2:checked ~ .book-app .tab-lbl-1 { background: var(--paper); color: var(--ink); border: 1.5px solid var(--accent); box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+#p-1-0:checked ~ .book-app .tab-lbl-1 .tab-num,
+#p-1-1:checked ~ .book-app .tab-lbl-1 .tab-num,
+#p-1-2:checked ~ .book-app .tab-lbl-1 .tab-num { background: var(--accent); color: var(--acontrast); }
+#p-1-0:checked ~ .book-app .pills-tab-1,
+#p-1-1:checked ~ .book-app .pills-tab-1,
+#p-1-2:checked ~ .book-app .pills-tab-1 { display: flex; }
+#p-1-0:checked ~ .book-app #sheet-1-0 { display: block; }
+#p-1-0:checked ~ .book-app #foot-1-0 { display: grid; }
+#p-1-0:checked ~ .book-app .pill-1-0 { background: var(--accent); color: var(--acontrast); border-color: var(--accent); font-weight: 700; }
+#p-1-1:checked ~ .book-app #sheet-1-1 { display: block; }
+#p-1-1:checked ~ .book-app #foot-1-1 { display: grid; }
+#p-1-1:checked ~ .book-app .pill-1-1 { background: var(--accent); color: var(--acontrast); border-color: var(--accent); font-weight: 700; }
+#p-1-2:checked ~ .book-app #sheet-1-2 { display: block; }
+#p-1-2:checked ~ .book-app #foot-1-2 { display: grid; }
+#p-1-2:checked ~ .book-app .pill-1-2 { background: var(--accent); color: var(--acontrast); border-color: var(--accent); font-weight: 700; }
+
+.shelf-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--bstrong);
+  background: var(--elev);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  flex-shrink: 0;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.shelf-back:active { opacity: 0.72; }
+.mast-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+</style>
+</head>
+<body>
+<input class="state-input" type="radio" name="book_theme" id="theme-paper" checked>
+<input class="state-input" type="radio" name="book_theme" id="theme-crisp">
+<input class="state-input" type="radio" name="book_theme" id="theme-night">
+<input class="state-input" type="radio" name="book_font" id="font-serif" checked>
+<input class="state-input" type="radio" name="book_font" id="font-sans">
+<input class="state-input" type="radio" name="book_size" id="size-s">
+<input class="state-input" type="radio" name="book_size" id="size-m" checked>
+<input class="state-input" type="radio" name="book_size" id="size-l">
+<input class="state-input" type="radio" name="book_size" id="size-xl">
+<input class="state-input" type="checkbox" id="aa-open">
+<input class="state-input" type="radio" name="book_page" id="p-0-0" checked>
+<input class="state-input" type="radio" name="book_page" id="p-0-1">
+<input class="state-input" type="radio" name="book_page" id="p-0-2">
+<input class="state-input" type="radio" name="book_page" id="p-0-3">
+<input class="state-input" type="radio" name="book_page" id="p-1-0">
+<input class="state-input" type="radio" name="book_page" id="p-1-1">
+<input class="state-input" type="radio" name="book_page" id="p-1-2">
+
+<div class="book-app" id="bookApp">
+  <label class="aa-backdrop" for="aa-open" aria-label="Close display settings"></label>
+
+  <header class="masthead">
+    <div class="mast-inner">
+      <div class="mast-top">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          </div>
+          <div class="brand-text">
+            <div class="brand-title">Elon Musk Digital Book</div>
+            <div class="brand-sub">Updated Dec 5, 2026 · Tab 2 auto-refreshes weekly</div>
+          </div>
+        </div>
+        <div class="mast-actions"><a class="shelf-back" href="../" aria-label="Back to Executive Shelf">← Shelf</a><label class="aa-btn" for="aa-open" aria-label="Reader settings">Aa</label></div>
+      </div>
+      <div class="tab-bar" role="tablist">
+        <label class="tab-btn tab-lbl-0" for="p-0-0"><span class="tab-num">1</span><span>Summary</span></label><label class="tab-btn tab-lbl-1" for="p-1-0"><span class="tab-num">2</span><span>Earnings · Q3 2026</span></label>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-anchor">
+    <div class="settings-drawer" role="dialog" aria-label="Display settings">
+      <div class="drawer-head">
+        <span class="drawer-title">Reader Display</span>
+        <label class="drawer-close" for="aa-open">Done</label>
+      </div>
+      <div class="set-group">
+        <div class="set-label">Theme</div>
+        <div class="seg seg-3">
+          <label class="seg-btn lbl-theme-paper" for="theme-paper">Paper</label>
+          <label class="seg-btn lbl-theme-crisp" for="theme-crisp">Crisp</label>
+          <label class="seg-btn lbl-theme-night" for="theme-night">Night</label>
+        </div>
+      </div>
+      <div class="set-group">
+        <div class="set-label">Typeface</div>
+        <div class="seg seg-2">
+          <label class="seg-btn lbl-font-serif" for="font-serif">Serif</label>
+          <label class="seg-btn lbl-font-sans" for="font-sans">Sans</label>
+        </div>
+      </div>
+      <div class="set-group">
+        <div class="set-label">Text Size</div>
+        <div class="seg seg-4">
+          <label class="seg-btn lbl-size-s" for="size-s">S</label>
+          <label class="seg-btn lbl-size-m" for="size-m">M</label>
+          <label class="seg-btn lbl-size-l" for="size-l">L</label>
+          <label class="seg-btn lbl-size-xl" for="size-xl">XL</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="pills-bar pills-tab-0" aria-label="1 Summary chapters"><label class="pill-btn pill-0-0" for="p-0-0">Business Thinking</label><label class="pill-btn pill-0-1" for="p-0-1">Strategic Evolution Arc</label><label class="pill-btn pill-0-2" for="p-0-2">7 Rhetorical Moves</label><label class="pill-btn pill-0-3" for="p-0-3">Word Choice &amp; Memo</label></nav><nav class="pills-bar pills-tab-1" aria-label="2 Earnings Call chapters"><label class="pill-btn pill-1-0" for="p-1-0">Proof Points</label><label class="pill-btn pill-1-1" for="p-1-1">Spoken Pitch</label><label class="pill-btn pill-1-2" for="p-1-2">Word Choices &amp; Style</label></nav>
+
+  <main class="stage" id="swipeStage">
+    <article class="book-card" id="sheet-0-0">  <div class="ch-meta">    <span class="ch-kicker">1 · SUMMARY</span>    <span class="ch-counter">1 / 4</span>  </div>  <h1 class="ch-title">1. How Elon Musk Thinks About the Business</h1>  <div class="prose"><p>Elon Musk—founder and CEO of SpaceX (<code>NASDAQ: SPCX</code>), which merged orbital launch, global satellite connectivity (Starlink), and frontier AI compute (Super Intelligence / xAI / Cursor) into a single vertically integrated colossus—thinks from physics upward. He ignores legacy aerospace cost curves and optimizes directly against raw material limits, reusability, and gigawatt-scale compute velocity.</p>
+<h3>1. First-Principles Physics Over Analogy</h3>
+<p>Musk rejects industry benchmarks (&quot;rockets always cost $200M&quot;) as intellectual laziness. By decomposing rockets, satellites, and AI data centers to their constituent raw materials and laws of physics, SpaceX uncovered orders-of-magnitude cost reductions that legacy primes dismissed as impossible.</p>
+<blockquote><p>&quot;Boil things down to their fundamental truths and reason up from there, as opposed to reasoning by analogy.&quot; — Elon Musk</p></blockquote>
+<h3>2. The Five-Step Algorithm &amp; Radical Simplification</h3>
+<p>Across Starbase and Colossus, Musk enforces an unforgiving engineering discipline: question every requirement, delete parts and processes aggressively, simplify, accelerate cycle time, and automate last. Complexity is treated as an existential defect.</p>
+<blockquote><p>&quot;The best part is no part. The best process is no process.&quot; — Elon Musk, Starbase</p></blockquote>
+<h3>3. Reusability &amp; Vertically Integrated Flywheels</h3>
+<p>SpaceX does not separate launch, satellites, and compute into disconnected businesses—they compound each other. Rapidly reusable <strong>Falcon 9</strong> and <strong>Starship</strong> deploy <strong>Starlink V3</strong> satellites at ~10× prior downlink capacity, generating <strong>45% operating margins</strong> that help fund <strong>Super Intelligence</strong> and next-generation silicon (<strong>Terafab</strong>).</p>
+<h3>4. Compute, Connectivity &amp; Launch Convergence</h3>
+<p>By acquiring <strong>xAI/Grok</strong> (Feb 2026) and <strong>Cursor</strong> (Aug 2026) while scaling Colossus neocloud capacity for hyperscalers and frontier labs, Musk transformed SpaceX from an orbital transport monopoly into a three-pillar frontier infrastructure giant where demand massively outstrips supply.</p>
+<blockquote><p>&quot;We could rent out our compute several times over.&quot; — Elon Musk, Q3 2026 Earnings Call</p></blockquote>
+<h3>5. Civilizational Scale &amp; Relentless Hardware Iteration</h3>
+<p>Musk sets goals so audacious that incremental thinking breaks—forcing teams to iterate hardware in public, accept controlled test failures early, and compress decade-long aerospace timelines into months.</p>
+<blockquote><p>&quot;Making life multi-planetary in order to safeguard the existence of humanity.&quot; — Elon Musk</p></blockquote></div></article><article class="book-card" id="sheet-0-1">  <div class="ch-meta">    <span class="ch-kicker">1 · SUMMARY</span>    <span class="ch-counter">2 / 4</span>  </div>  <h1 class="ch-title">2. The SpaceX Strategic Evolution Arc</h1>  <div class="prose"><p>Over 24 years, SpaceX transformed from a bootstrapped orbital startup nearly bankrupt in 2008 into a $1.78T+ public frontier-technology titan spanning Launch, Starlink, and Super Intelligence (<code>NASDAQ: SPCX</code>).</p>
+<div class="table-wrap"><table class="book-table"><thead><tr><th>Era</th><th>Core Strategic Shift</th><th>Defining Products &amp; Architecture</th><th>Verified Proof Points</th></tr></thead><tbody><tr><td data-label="Era"><strong>2002–2012</strong> First-Principles Launch Survival</td><td data-label="Core Strategic Shift">Built low-cost liquid rockets in-house; survived three Falcon 1 failures to win NASA Commercial Cargo contracts.</td><td data-label="Defining Products &amp; Architecture">Falcon 1, Falcon 9, Dragon spacecraft</td><td data-label="Verified Proof Points">First privately developed liquid rocket to reach orbit (2008); first commercial spacecraft to dock with the ISS (2012).</td></tr><tr><td data-label="Era"><strong>2015–2019</strong> Orbital Booster Reusability</td><td data-label="Core Strategic Shift">Cracked propulsive vertical landing, turning single-use orbital boosters into rapidly reusable commercial aircraft.</td><td data-label="Defining Products &amp; Architecture">Falcon 9 landing &amp; reuse, Falcon Heavy, Crew Dragon</td><td data-label="Verified Proof Points">Slashed launch costs dramatically and captured dominant share of global commercial orbital mass-to-orbit.</td></tr><tr><td data-label="Era"><strong>2020–2024</strong> Starlink Constellation &amp; Global Cash Engine</td><td data-label="Core Strategic Shift">Used internal excess launch cadence to deploy thousands of LEO broadband satellites—creating a high-margin recurring telecom business.</td><td data-label="Defining Products &amp; Architecture">Starlink LEO satellites, Direct-to-Cell, Starship prototypes</td><td data-label="Verified Proof Points">Scaled to millions of global subscribers across maritime, aviation, and consumer broadband; 170 orbital missions achieved by 2025.</td></tr><tr><td data-label="Era"><strong>Feb–Aug 2026</strong> Super Intelligence Merger &amp; Record IPO</td><td data-label="Core Strategic Shift">Acquired <strong>xAI/Grok</strong> (Feb 2, 2026) and <strong>Cursor</strong> (Aug 2026); completed historic <strong>June 12, 2026 Nasdaq IPO (<code>SPCX</code>)</strong> at <strong>$135/sh ($1.78T valuation, $86.2B raised)</strong>.</td><td data-label="Defining Products &amp; Architecture">Colossus AI neocloud, Grok, Cursor, Starlink V3</td><td data-label="Verified Proof Points">Combined space infrastructure, global connectivity, and frontier AI compute under one $89.9B-cash public balance sheet.</td></tr><tr><td data-label="Era"><strong>Q3 2026+</strong> First Public Profit &amp; Starship Revenue Era</td><td data-label="Core Strategic Shift">Delivered first public quarterly net profit (<strong>$4.40B</strong>); flew <strong>first revenue-generating Starship mission</strong> (26 Starlink V3 sats); formed <strong>Terafab</strong> chip venture &amp; Tesla-SpaceX merger committees.</td><td data-label="Defining Products &amp; Architecture">Starship V3 operational missions, <strong>11,154</strong> satellites, <strong>13.6M</strong> Starlink subs, <strong>22M</strong> Starlink Mobile</td><td data-label="Verified Proof Points">Q3 revenue <strong>$14.6B (+161% YoY)</strong>; SI <strong>$7.56B (+830% YoY, 52% of sales)</strong>; Adj. EBITDA <strong>$8.8B (+306% YoY)</strong>; Q1 2027 revenue projected at <strong>$33B–$37B</strong>.</td></tr></tbody></table></div></div></article><article class="book-card" id="sheet-0-2">  <div class="ch-meta">    <span class="ch-kicker">1 · SUMMARY</span>    <span class="ch-counter">3 / 4</span>  </div>  <h1 class="ch-title">3. Linguistic Fingerprint: Seven Signature Rhetorical Moves</h1>  <div class="prose"><p>Elon Musk communicates with blunt, deadpan technical candor—oscillating between dry humor, stark physics constraints, and sweeping civilizational ambition. He rarely uses polished Wall Street euphemisms; he states engineering realities plainly.</p>
+<h3>1. First-Principles Deconstruction</h3>
+<p>When challenged on timelines, costs, or capital intensity, Musk strips away financial jargon and returns to physical bottlenecks—megawatts, payload mass, wafer capacity, and GPU clusters.</p>
+<h3>2. Unapologetic Optimism Over Cynical Precision</h3>
+<p>Musk openly defends setting aggressive targets, arguing that relentless constructive ambition produces breakthroughs that cautious consensus never attempts.</p>
+<blockquote><p>&quot;I&#x27;d rather be optimistic and wrong than pessimistic and right.&quot; — Elon Musk</p></blockquote>
+<h3>3. Dry, Self-Deprecating Engineering Wit</h3>
+<p>He punctures solemn aerospace or Wall Street formality with razor-sharp one-liners that keep audiences deeply engaged while reinforcing mission focus.</p>
+<blockquote><p>&quot;I&#x27;ve said I want to die on Mars. Just not on impact.&quot; — Elon Musk</p></blockquote>
+<h3>4. Supply-Demand Scarcity Directness</h3>
+<p>Rather than hedging demand commentary with cautious caveats, Musk states customer appetite in one blunt sentence (<em>&quot;We could rent out our compute several times over&quot;</em>) and backs it with marquee contracts (<strong>Anthropic up to $120.5B</strong>, <strong>Google $920M/month</strong>).</p>
+<h3>5. Order-of-Magnitude Engineering Comparisons</h3>
+<p>Musk frames new hardware generations by step-function multipliers rather than incremental percentages—highlighting that <strong>Starship deploying 26 Starlink V3 satellites</strong> delivers <strong>~10× Falcon 9 downlink capacity per flight</strong>.</p>
+<h3>6. Reverence for Hard Engineering Craft</h3>
+<p>He frames deep technical execution not as corporate management, but as the primary creative force that bends physical reality.</p>
+<blockquote><p>&quot;Engineering is the closest thing to magic that exists in the world.&quot; — Elon Musk</p></blockquote>
+<h3>7. Aggressive CapEx-as-Moat Justification</h3>
+<p>Facing <strong>$19.6B in quarterly CapEx</strong> ($48.1B 9M CapEx, -$35B FCF), Musk treats capital deployment as a race to lock in gigawatt-scale compute and sovereign silicon (<strong>Terafab</strong> Austin) while holding <strong>$89.9B in cash and securities</strong>.</p></div></article><article class="book-card" id="sheet-0-3">  <div class="ch-meta">    <span class="ch-kicker">1 · SUMMARY</span>    <span class="ch-counter">4 / 4</span>  </div>  <h1 class="ch-title">4. Word Choice Calibration and Executive Communication Format</h1>  <div class="prose"><h3>Word Choice Calibration: Say This, Avoid That</h3>
+<div class="table-wrap"><table class="book-table"><thead><tr><th>Dimension</th><th>High-Frequency Elon Musk Phrases</th><th>Anti-Patterns to Eliminate</th></tr></thead><tbody><tr><td data-label="Dimension"><strong>Problem Solving</strong></td><td data-label="High-Frequency Elon Musk Phrases">&quot;First principles,&quot; &quot;physics limits,&quot; &quot;boil down to fundamental truths&quot;</td><td data-label="Anti-Patterns to Eliminate">&quot;Industry best practices,&quot; &quot;reasoning by analogy,&quot; &quot;committee consensus&quot;</td></tr><tr><td data-label="Dimension"><strong>Engineering Discipline</strong></td><td data-label="High-Frequency Elon Musk Phrases">&quot;The best part is no part,&quot; &quot;delete requirements,&quot; &quot;rapid hardware iteration&quot;</td><td data-label="Anti-Patterns to Eliminate">&quot;Gold-plated specs,&quot; &quot;bureaucratic sign-off,&quot; &quot;waterfall aerospace schedule&quot;</td></tr><tr><td data-label="Dimension"><strong>Super Intelligence (SI)</strong></td><td data-label="High-Frequency Elon Musk Phrases">&quot;Rent out our compute several times over,&quot; &quot;gigawatt-scale neocloud,&quot; &quot;Grok + Cursor + Colossus&quot;</td><td data-label="Anti-Patterns to Eliminate">&quot;Side AI project,&quot; &quot;speculative GPU hoarding,&quot; &quot;unproven monetization&quot;</td></tr><tr><td data-label="Dimension"><strong>Starlink Connectivity</strong></td><td data-label="High-Frequency Elon Musk Phrases">&quot;45% operating margin cash engine,&quot; &quot;13.6M subscribers,&quot; &quot;22M Starlink Mobile,&quot; &quot;3,800+ aircraft&quot;</td><td data-label="Anti-Patterns to Eliminate">&quot;Niche rural ISP,&quot; &quot;capital-burning constellation,&quot; &quot;commodity telecom&quot;</td></tr><tr><td data-label="Dimension"><strong>Launch &amp; Starship</strong></td><td data-label="High-Frequency Elon Musk Phrases">&quot;First revenue-generating Starship mission,&quot; &quot;10× Falcon 9 downlink capacity,&quot; &quot;fully reusable&quot;</td><td data-label="Anti-Patterns to Eliminate">&quot;Experimental rocket,&quot; &quot;expendable launch vehicle,&quot; &quot;government contractor&quot;</td></tr><tr><td data-label="Dimension"><strong>Financial Scale</strong></td><td data-label="High-Frequency Elon Musk Phrases">&quot;First public net profit ($4.40B),&quot; &quot;$8.8B Adjusted EBITDA (+306% YoY),&quot; &quot;$89.9B cash fortress&quot;</td><td data-label="Anti-Patterns to Eliminate">&quot;Perpetual cash burner,&quot; &quot;subsidized space hobby,&quot; &quot;fragile balance sheet&quot;</td></tr><tr><td data-label="Dimension"><strong>Future Convergence</strong></td><td data-label="High-Frequency Elon Musk Phrases">&quot;Terafab Austin chip venture,&quot; &quot;Q1 2027 $33B–$37B trajectory,&quot; &quot;multi-planetary civilization&quot;</td><td data-label="Anti-Patterns to Eliminate">&quot;Quarterly smoothing,&quot; &quot;narrow single-product company,&quot; &quot;incremental guidance&quot;</td></tr><tr><td data-label="Dimension"><strong>Tone &amp; Delivery</strong></td><td data-label="High-Frequency Elon Musk Phrases">&quot;Direct,&quot; &quot;physics-grounded,&quot; &quot;dry humor,&quot; &quot;unapologetically ambitious&quot;</td><td data-label="Anti-Patterns to Eliminate">&quot;PR-sanitized fluff,&quot; &quot;defensive corporate-speak,&quot; &quot;over-scripted cliches&quot;</td></tr></tbody></table></div>
+<h3>Elon Musk&#x27;s Executive Communication Format</h3>
+<ol><li><strong>Lead With Physical Milestones Before Accounting Lines:</strong> Open updates with tangible hardware and deployment breakthroughs—first revenue-generating Starship V3 flight, 11,154 satellites in orbit, and multi-gigawatt Colossus compute online.</li><li><strong>Present the Three Engines Clearly (SI, Connectivity, Space):</strong> Show how each pillar stands on its own economics—<strong>Super Intelligence ($7.56B, +830% YoY)</strong>, <strong>Starlink ($5.25B, 45% op margin)</strong>, and <strong>Space Launch ($1.8B, 35 Q3 launches)</strong>—while reinforcing the whole.</li><li><strong>Quantify Demand Scarcity With Named Anchor Contracts:</strong> Pair massive CapEx ($19.6B Q3; $48.1B 9M) directly with contracted hyperscaler and frontier-lab demand (Anthropic up to $120.5B, Google $920M/mo) and $89.9B balance-sheet cash.</li><li><strong>Use Order-of-Magnitude Multipliers, Not Footnotes:</strong> Express breakthroughs in step changes (~10× downlink capacity on Starship V3, +306% Adjusted EBITDA, Q1 2027 revenue surging to $33B–$37B).</li><li><strong>Cut Every Unnecessary Word:</strong> Keep memos terse, physics-first, and focused strictly on bottlenecks, cycle time, and technical truth.</li></ol></div></article><article class="book-card" id="sheet-1-0">  <div class="ch-meta">    <span class="ch-kicker">2 · EARNINGS CALL · Q3 2026</span>    <span class="ch-counter">1 / 3</span>  </div>  <h1 class="ch-title">1. Proof Points</h1>  <div class="prose"><div class="meta-strip"><strong>Quarter:</strong> Q3 2026 (first full quarter post June 12, 2026 Nasdaq <code>SPCX</code> IPO) · <strong>Reported:</strong> Oct 20, 2026 · <strong>Sources:</strong> SpaceX Q3 2026 Earnings Release &amp; 10-Q (<code>sec.gov</code>), Q3 2026 Earnings Call Transcript (Elon Musk &amp; SpaceX CFO).</div>
+<div class="table-wrap"><table class="book-table"><thead><tr><th>Metric</th><th>Verified Result</th><th>Strategic Significance</th></tr></thead><tbody><tr><td data-label="Metric"><strong>Total Revenue</strong></td><td data-label="Verified Result"><strong>$14.6B</strong> ($14.58B; <strong>+161% YoY</strong>)</td><td data-label="Strategic Significance">Nine-month 2026 revenue reached <strong>$27.1B</strong>, already far surpassing full-year 2025 ($18.67B).</td></tr><tr><td data-label="Metric"><strong>First Public Net Profit</strong></td><td data-label="Verified Result"><strong>$4.40B Net Income ($0.35 Diluted EPS)</strong></td><td data-label="Strategic Significance">Swung cleanly from -$1.1B loss; <strong>Operating Income $2.8B</strong>; <strong>Adjusted EBITDA $8.8B (+306% YoY)</strong>.</td></tr><tr><td data-label="Metric"><strong>Super Intelligence (SI)</strong></td><td data-label="Verified Result"><strong>$7.56B (+830% YoY; 52% of sales)</strong> · <strong>$431M op profit</strong></td><td data-label="Strategic Significance">Combines <strong>xAI/Grok</strong> (Feb 2026), <strong>Cursor</strong> (Aug 2026) &amp; <strong>Colossus</strong> neocloud; anchor deals incl. <strong>Anthropic (up to $120.5B)</strong> &amp; <strong>Google ($920M/mo)</strong>.</td></tr><tr><td data-label="Metric"><strong>Connectivity (Starlink)</strong></td><td data-label="Verified Result"><strong>$5.25B (+69% YoY)</strong> · <strong>$2.37B op inc (45% margin)</strong></td><td data-label="Strategic Significance"><strong>13.6M</strong> consumer subs (+89% YoY), <strong>$69 ARPU</strong> (up from $66 QoQ), <strong>3,800+</strong> aircraft, <strong>11,154</strong> satellites, <strong>22M</strong> Starlink Mobile users.</td></tr><tr><td data-label="Metric"><strong>Space (Orbital Launch)</strong></td><td data-label="Verified Result"><strong>$1.8B (+84% QoQ, +6% YoY)</strong> · <strong>35 Q3 launches</strong></td><td data-label="Strategic Significance">12 customer missions incl. NASA&#x27;s <strong>Nancy Grace Roman Space Telescope</strong>; <strong>first revenue-generating Starship mission</strong> deployed 26 Starlink V3 sats (<strong>~10×</strong> Falcon 9 downlink capacity).</td></tr><tr><td data-label="Metric"><strong>Balance Sheet &amp; CapEx</strong></td><td data-label="Verified Result"><strong>$89.9B cash/securities</strong> · <strong>$19.6B Q3 CapEx</strong></td><td data-label="Strategic Significance">$16.4B of Q3 CapEx went to SI compute (9M CapEx <strong>$48.1B</strong>, -$35B FCF), funded by June 2026 IPO (<strong>$86.2B raised</strong> at $135/sh, $1.78T valuation).</td></tr><tr><td data-label="Metric"><strong>Q1 2027 Outlook</strong></td><td data-label="Verified Result"><strong>Projected $33B–$37B quarterly revenue</strong></td><td data-label="Strategic Significance">Reflects massive contracted Colossus AI compute clusters coming online alongside rapid Starlink V3 expansion.</td></tr><tr><td data-label="Metric"><strong>Strategic Vertical Moves</strong></td><td data-label="Verified Result"><strong>Terafab</strong> Austin chip venture · <strong>Tesla-SpaceX</strong> committees</td><td data-label="Strategic Significance">Joint Tesla/SpaceX/xAI silicon initiative to break foundry bottlenecks; merger committees formed Oct 2026 to evaluate strategic combination.</td></tr></tbody></table></div></div></article><article class="book-card" id="sheet-1-1">  <div class="ch-meta">    <span class="ch-kicker">2 · EARNINGS CALL · Q3 2026</span>    <span class="ch-counter">2 / 3</span>  </div>  <h1 class="ch-title">2. Spoken Pitch</h1>  <div class="prose"><div class="delivery-pill"><span class="delivery-dot" aria-hidden="true"></span>Spoken Script · ~2.4 min (364 words)</div><p>Good afternoon, everyone. Q3 2026 was our first full quarter as a public company under <strong><code>NASDAQ: SPCX</code></strong>, and it validates a simple physics-driven thesis: when you combine reusable orbital launch, global satellite connectivity, and gigawatt-scale AI compute under one roof, the compounding speed is extraordinary.</p>
+<p><strong>Total revenue surged 161% year over year to $14.6 billion</strong>, bringing nine-month revenue to <strong>$27.1 billion</strong>—already well above all of 2025. We delivered our <strong>first public quarterly net profit of $4.40 billion, or $0.35 per diluted share</strong>, flipping from a $1.1 billion loss, with <strong>$2.8 billion in operating income</strong> and <strong>Adjusted EBITDA skyrocketing 306% to $8.8 billion</strong>.</p>
+<p>Our fastest-growing engine is <strong>Super Intelligence</strong>, unifying <strong>xAI and Grok, Cursor, and our Colossus neocloud</strong>. SI revenue jumped <strong>830% year over year to $7.56 billion—already 52% of total SpaceX revenue</strong>—while generating <strong>$431 million in operating profit</strong>. Demand is overwhelming: <strong>we could rent out our compute several times over</strong>, anchored by multi-year contracts including <strong>Anthropic for up to $120.5 billion</strong> and <strong>Google at $920 million per month</strong>.</p>
+<p>Meanwhile, <strong>Starlink Connectivity</strong> is an astonishing cash machine. Revenue rose <strong>69% year over year to $5.25 billion</strong>, generating <strong>$2.37 billion in operating income at a 45% operating margin</strong>. We now serve <strong>13.6 million consumer subscribers—up 89% year over year</strong>—with <strong>ARPU expanding to $69</strong>, alongside <strong>over 3,800 connected aircraft</strong>, <strong>22 million Starlink Mobile users</strong>, and <strong>11,154 satellites in orbit</strong>.</p>
+<p>In <strong>Space</strong>, revenue jumped <strong>84% sequentially to $1.8 billion</strong> across <strong>35 Q3 launches</strong>, including NASA&#x27;s <strong>Nancy Grace Roman Space Telescope</strong>. Most importantly, we flew our <strong>first revenue-generating Starship mission</strong>, deploying <strong>26 Starlink V3 satellites</strong>—delivering roughly <strong>10× the downlink capacity of a Falcon 9 launch</strong>.</p>
+<p>Backed by <strong>$89.9 billion in cash and securities</strong>, we invested <strong>$19.6 billion in Q3 CapEx</strong>—$16.4 billion into Super Intelligence—while advancing our <strong>Terafab Austin chip venture</strong> and evaluating strategic alignment through newly formed <strong>Tesla-SpaceX merger committees</strong>.</p>
+<p>As contracted Colossus clusters energize, we project <strong>Q1 2027 revenue to reach $33 billion to $37 billion</strong>. Engineering really is the closest thing to magic—and we are just getting started.</p>
+<p>Thank you.</p></div></article><article class="book-card" id="sheet-1-2">  <div class="ch-meta">    <span class="ch-kicker">2 · EARNINGS CALL · Q3 2026</span>    <span class="ch-counter">3 / 3</span>  </div>  <h1 class="ch-title">3. Word Choices &amp; Style</h1>  <div class="prose"><div class="table-wrap"><table class="book-table"><thead><tr><th>Exact Phrase Used in the Pitch</th><th>Elon Musk Style Technique</th><th>Why It Works in Executive Rooms</th></tr></thead><tbody><tr><td data-label="Exact Phrase Used in the Pitch"><em>&quot;when you combine reusable orbital launch, global satellite connectivity, and gigawatt-scale AI compute under one roof&quot;</em></td><td data-label="Elon Musk Style Technique"><strong>Three-Pillar Flywheel Framing</strong></td><td data-label="Why It Works in Executive Rooms">Explains SpaceX&#x27;s $1.78T+ public valuation instantly by showing how Space, Starlink, and SI reinforce each other.</td></tr><tr><td data-label="Exact Phrase Used in the Pitch"><em>&quot;first public quarterly net profit of $4.40 billion, or $0.35 per diluted share&quot;</em></td><td data-label="Elon Musk Style Technique"><strong>Profitability Proof on Debut</strong></td><td data-label="Why It Works in Executive Rooms">Silences skeptics who dismissed post-IPO SpaceX as a capital-burning moonshot on its very first full public quarter.</td></tr><tr><td data-label="Exact Phrase Used in the Pitch"><em>&quot;Adjusted EBITDA skyrocketing 306% to $8.8 billion&quot;</em></td><td data-label="Elon Musk Style Technique"><strong>Cash-Engine Operating Power</strong></td><td data-label="Why It Works in Executive Rooms">Demonstrates immense underlying earnings power funding the massive Colossus infrastructure buildout.</td></tr><tr><td data-label="Exact Phrase Used in the Pitch"><em>&quot;we could rent out our compute several times over, anchored by multi-year contracts including Anthropic for up to $120.5 billion&quot;</em></td><td data-label="Elon Musk Style Technique"><strong>Blunt Scarcity + Named Contracts</strong></td><td data-label="Why It Works in Executive Rooms">Replaces vague &quot;strong demand&quot; cliches with plainspoken scarcity backed by massive tier-1 customer commitments.</td></tr><tr><td data-label="Exact Phrase Used in the Pitch"><em>&quot;Starlink Connectivity is an astonishing cash machine... $2.37 billion in operating income at a 45% operating margin&quot;</em></td><td data-label="Elon Musk Style Technique"><strong>High-Margin Utility Proof</strong></td><td data-label="Why It Works in Executive Rooms">Anchors Starlink as a high-ARPU ($69), expanding-margin global telecom monopoly rather than a capital sink.</td></tr><tr><td data-label="Exact Phrase Used in the Pitch"><em>&quot;first revenue-generating Starship mission, deploying 26 Starlink V3 satellites—delivering roughly 10× the downlink capacity&quot;</em></td><td data-label="Elon Musk Style Technique"><strong>Order-of-Magnitude Hardware Step</strong></td><td data-label="Why It Works in Executive Rooms">Proves Starship has crossed from experimental R&amp;D into commercial unit-economics disruption.</td></tr><tr><td data-label="Exact Phrase Used in the Pitch"><em>&quot;Backed by $89.9 billion in cash and securities, we invested $19.6 billion in Q3 CapEx&quot;</em></td><td data-label="Elon Musk Style Technique"><strong>Fortress Balance Sheet Counterweight</strong></td><td data-label="Why It Works in Executive Rooms">Reassures public investors on -$35B 9M FCF by leading with the $89.9B cash fortress supporting gigawatt AI scale.</td></tr><tr><td data-label="Exact Phrase Used in the Pitch"><em>&quot;project Q1 2027 revenue to reach $33 billion to $37 billion&quot;</em></td><td data-label="Elon Musk Style Technique"><strong>Trajectory Shock Anchor</strong></td><td data-label="Why It Works in Executive Rooms">Gives Wall Street an unmistakable near-term revenue ramp—more than doubling Q3&#x27;s $14.6B run rate in two quarters.</td></tr></tbody></table></div></div></article>
+  </main>
+
+  <footer class="bottom-bar">
+    <div class="bottom-inner" id="foot-0-0">  <span class="nav-btn is-disabled">← Prev</span>  <div class="nav-center">    <div class="nav-count">1 / 4</div>    <div class="nav-dots"><label class="dot is-cur" for="p-0-0" aria-label="Page 1"></label><label class="dot" for="p-0-1" aria-label="Page 2"></label><label class="dot" for="p-0-2" aria-label="Page 3"></label><label class="dot" for="p-0-3" aria-label="Page 4"></label></div>  </div>  <label class="nav-btn is-next" for="p-0-1">Next →</label></div><div class="bottom-inner" id="foot-0-1">  <label class="nav-btn" for="p-0-0">← Prev</label>  <div class="nav-center">    <div class="nav-count">2 / 4</div>    <div class="nav-dots"><label class="dot" for="p-0-0" aria-label="Page 1"></label><label class="dot is-cur" for="p-0-1" aria-label="Page 2"></label><label class="dot" for="p-0-2" aria-label="Page 3"></label><label class="dot" for="p-0-3" aria-label="Page 4"></label></div>  </div>  <label class="nav-btn is-next" for="p-0-2">Next →</label></div><div class="bottom-inner" id="foot-0-2">  <label class="nav-btn" for="p-0-1">← Prev</label>  <div class="nav-center">    <div class="nav-count">3 / 4</div>    <div class="nav-dots"><label class="dot" for="p-0-0" aria-label="Page 1"></label><label class="dot" for="p-0-1" aria-label="Page 2"></label><label class="dot is-cur" for="p-0-2" aria-label="Page 3"></label><label class="dot" for="p-0-3" aria-label="Page 4"></label></div>  </div>  <label class="nav-btn is-next" for="p-0-3">Next →</label></div><div class="bottom-inner" id="foot-0-3">  <label class="nav-btn" for="p-0-2">← Prev</label>  <div class="nav-center">    <div class="nav-count">4 / 4</div>    <div class="nav-dots"><label class="dot" for="p-0-0" aria-label="Page 1"></label><label class="dot" for="p-0-1" aria-label="Page 2"></label><label class="dot" for="p-0-2" aria-label="Page 3"></label><label class="dot is-cur" for="p-0-3" aria-label="Page 4"></label></div>  </div>  <label class="nav-btn is-next" for="p-1-0">Earnings →</label></div><div class="bottom-inner" id="foot-1-0">  <label class="nav-btn" for="p-0-3">← Summary</label>  <div class="nav-center">    <div class="nav-count">1 / 3</div>    <div class="nav-dots"><label class="dot is-cur" for="p-1-0" aria-label="Page 1"></label><label class="dot" for="p-1-1" aria-label="Page 2"></label><label class="dot" for="p-1-2" aria-label="Page 3"></label></div>  </div>  <label class="nav-btn is-next" for="p-1-1">Next →</label></div><div class="bottom-inner" id="foot-1-1">  <label class="nav-btn" for="p-1-0">← Prev</label>  <div class="nav-center">    <div class="nav-count">2 / 3</div>    <div class="nav-dots"><label class="dot" for="p-1-0" aria-label="Page 1"></label><label class="dot is-cur" for="p-1-1" aria-label="Page 2"></label><label class="dot" for="p-1-2" aria-label="Page 3"></label></div>  </div>  <label class="nav-btn is-next" for="p-1-2">Next →</label></div><div class="bottom-inner" id="foot-1-2">  <label class="nav-btn" for="p-1-1">← Prev</label>  <div class="nav-center">    <div class="nav-count">3 / 3</div>    <div class="nav-dots"><label class="dot" for="p-1-0" aria-label="Page 1"></label><label class="dot" for="p-1-1" aria-label="Page 2"></label><label class="dot is-cur" for="p-1-2" aria-label="Page 3"></label></div>  </div>  <label class="nav-btn is-next" for="p-0-0">Summary →</label></div>
+  </footer>
+</div>
+
+<!-- Optional Progressive Enhancement (Swipe, Arrow Keys, Scroll-to-Top & Persistence when JS is allowed;
+     100% of tabs, chapter pills, Prev/Next, Aa drawer, themes, fonts & text sizes work with ZERO JS!) -->
+<script>
+(function(){
+  var IDS = ["p-0-0", "p-0-1", "p-0-2", "p-0-3", "p-1-0", "p-1-1", "p-1-2"];
+  var KEY = "elon_musk_digital_book_css_v1";
+  var groups = ["book_page", "book_theme", "book_font", "book_size"];
+
+  function saveState(){
+    try {
+      var data = {};
+      groups.forEach(function(g){
+        var el = document.querySelector('input[name="'+g+'"]:checked');
+        if(el) data[g] = el.id;
+      });
+      localStorage.setItem(KEY, JSON.stringify(data));
+    } catch(e) {}
+  }
+
+  function restoreState(){
+    try {
+      var raw = localStorage.getItem(KEY);
+      if(!raw) return;
+      var data = JSON.parse(raw);
+      groups.forEach(function(g){
+        if(data[g]){
+          var el = document.getElementById(data[g]);
+          if(el) el.checked = true;
+        }
+      });
+    } catch(e) {}
+  }
+
+  function syncThemeMeta(){
+    var meta = document.getElementById("meta-theme");
+    if(!meta) return;
+    if(document.getElementById("theme-night").checked) meta.setAttribute("content", "#0D1117");
+    else if(document.getElementById("theme-crisp").checked) meta.setAttribute("content", "#F1F3F4");
+    else meta.setAttribute("content", "#EDE9DF");
+  }
+
+  function goDelta(delta){
+    var cur = document.querySelector('input[name="book_page"]:checked');
+    if(!cur) return;
+    var idx = IDS.indexOf(cur.id);
+    if(idx === -1) return;
+    var nxt = idx + delta;
+    if(nxt < 0 || nxt >= IDS.length) return;
+    var target = document.getElementById(IDS[nxt]);
+    if(target){
+      target.checked = true;
+      saveState();
+      window.scrollTo({top: 0, behavior: "smooth"});
+    }
+  }
+
+  restoreState();
+  syncThemeMeta();
+
+  document.querySelectorAll('input[name="book_page"]').forEach(function(inp){
+    inp.addEventListener("change", function(){
+      saveState();
+      window.scrollTo({top: 0, behavior: "smooth"});
+    });
+  });
+
+  document.querySelectorAll('input[name="book_theme"], input[name="book_font"], input[name="book_size"]').forEach(function(inp){
+    inp.addEventListener("change", function(){
+      saveState();
+      syncThemeMeta();
+    });
+  });
+
+  document.addEventListener("keydown", function(e){
+    if(e.key === "ArrowRight") goDelta(1);
+    else if(e.key === "ArrowLeft") goDelta(-1);
+  });
+
+  var sx = 0, sy = 0;
+  var stage = document.getElementById("swipeStage");
+  if(stage){
+    stage.addEventListener("touchstart", function(e){
+      if(e.touches.length === 1){ sx = e.touches[0].clientX; sy = e.touches[0].clientY; }
+    }, {passive: true});
+    stage.addEventListener("touchend", function(e){
+      if(!e.changedTouches.length) return;
+      var dx = e.changedTouches[0].clientX - sx;
+      var dy = e.changedTouches[0].clientY - sy;
+      if(Math.abs(dx) >= 60 && Math.abs(dx) > Math.abs(dy) * 1.5){
+        goDelta(dx < 0 ? 1 : -1);
+      }
+    }, {passive: true});
+  }
+})();
+</script>
+</body>
+</html>
